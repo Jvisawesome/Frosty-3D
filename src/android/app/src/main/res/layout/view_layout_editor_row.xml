@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/layout_editor_row_label"
+        android:layout_width="64dp"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="14sp"
+        tools:text="Width" />
+
+    <TextView
+        android:id="@+id/layout_editor_row_minus"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/layout_editor_decrease"
+        android:gravity="center"
+        android:text="−"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="22sp"
+        tools:ignore="HardcodedText" />
+
+    <SeekBar
+        android:id="@+id/layout_editor_row_slider"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/layout_editor_row_plus"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/layout_editor_increase"
+        android:gravity="center"
+        android:text="+"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="22sp"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id="@+id/layout_editor_row_value"
+        android:layout_width="56dp"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="16sp"
+        tools:text="1182" />
+
+</LinearLayout>

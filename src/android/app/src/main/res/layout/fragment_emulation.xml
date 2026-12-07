@@ -23,6 +23,14 @@
             android:focusable="false"
             android:focusableInTouchMode="false" />
 
+        <!-- The background picture, with openings for the emulated screens -->
+        <org.citra.citra_emu.display.editor.LayoutBackgroundView
+            android:id="@+id/layout_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no" />
+
         <!-- This is the onscreen input overlay -->
         <org.citra.citra_emu.overlay.InputOverlay
             android:id="@+id/surface_input_overlay"
@@ -129,6 +137,13 @@
             android:textColor="@android:color/white"
             android:textSize="12sp"
             tools:ignore="RtlHardcoded" />
+
+        <org.citra.citra_emu.display.editor.LayoutEditorView
+            android:id="@+id/layout_editor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:visibility="gone" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

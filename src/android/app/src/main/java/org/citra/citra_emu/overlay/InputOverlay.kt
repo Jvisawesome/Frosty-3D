@@ -45,7 +45,7 @@ import org.citra.citra_emu.utils.TurboHelper
  * @param attrs   [AttributeSet] for parsing XML attributes.
  */
 class InputOverlay(context: Context?, attrs: AttributeSet?) :
-    SurfaceView(context, attrs),
+    View(context, attrs),
     OnTouchListener {
     private val overlayButtons: MutableSet<InputOverlayDrawableButton> = HashSet()
     private val overlayDpads: MutableSet<InputOverlayDrawableDpad> = HashSet()

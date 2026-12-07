@@ -61,9 +61,8 @@ android {
     }
 
     defaultConfig {
-        // The application ID refers to Lime3DS to allow for
-        // the Play Store listing, which was originally set up for Lime3DS, to still be used.
-        applicationId = "org.azahar_emu.azahar"
+        // A separate ID lets Frosty 3D be installed next to Azahar.
+        applicationId = "io.github.jvisawesome.frosty3d"
         minSdk = 29
         targetSdk = 37
         versionCode = autoVersion

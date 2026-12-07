@@ -240,6 +240,39 @@ object SettingsFile {
         }
     }
 
+    /** Saves several settings while writing each affected file only once. */
+    fun saveSettings(toSave: List<AbstractSetting<*>>, settings: CitraSettings) {
+        val (overrides, globals) = toSave.partition { settings.hasOverride(it) }
+        if (overrides.isNotEmpty()) {
+            writeSettingsToFile(getOrCreatePerAppSettingsFile(settings.gameId!!), overrides) {
+                settings.getAllOverrides()[it.key]
+            }
+        }
+        if (globals.isNotEmpty()) {
+            writeSettingsToFile(getSettingsFile(FILE_NAME_CONFIG), globals) {
+                settings.getAllGlobal()[it.key]
+            }
+        }
+    }
+
+    private fun writeSettingsToFile(
+        ini: DocumentFile,
+        toSave: List<AbstractSetting<*>>,
+        valueOf: (AbstractSetting<*>) -> Any?
+    ) {
+        try {
+            val resolver = CitraApplication.appContext.contentResolver
+            val writer = resolver.openInputStream(ini.uri)?.use { Wini(it) } ?: Wini()
+            toSave.forEach { writeSettingToWini(writer, it, valueOf(it)) }
+            resolver.openOutputStream(ini.uri, "wt")!!.use {
+                writer.store(it)
+                it.flush()
+            }
+        } catch (e: Exception) {
+            Log.error("[SettingsFile] Error saving settings: ${e.message}")
+        }
+    }
+
     private fun <T> writeSingleSettingToFile(
         ini: DocumentFile,
         setting: AbstractSetting<T>,

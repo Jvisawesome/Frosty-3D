@@ -33,6 +33,8 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
@@ -65,6 +67,11 @@ import org.citra.citra_emu.display.PortraitScreenLayout
 import org.citra.citra_emu.display.ScreenAdjustmentUtil
 import org.citra.citra_emu.display.ScreenLayout
 import org.citra.citra_emu.display.SecondaryDisplayLayout
+import org.citra.citra_emu.display.editor.CustomLayoutStore
+import org.citra.citra_emu.display.editor.LayoutBackground
+import org.citra.citra_emu.display.editor.LayoutEditorView
+import org.citra.citra_emu.display.editor.LayoutGeometry
+import org.citra.citra_emu.display.editor.ScreenBox
 import org.citra.citra_emu.features.input.Hotkey
 import org.citra.citra_emu.features.settings.model.BooleanSetting
 import org.citra.citra_emu.features.settings.model.CitraSettings
@@ -108,6 +115,12 @@ class EmulationFragment :
 
     private val onPause = Runnable { togglePause() }
     private val onShutdown = Runnable { emulationState.stop() }
+
+    // What the layout looked like before the layout editor was opened
+    private var layoutBeforeEditing: CustomLayoutStore.State? = null
+
+    // Only the part of the background handling that belongs to the open layout editor
+    private val onLayoutBackgroundChanged = Runnable { updateEditorBackgroundState() }
 
     // Only used if a game is passed through intent on google play variant
     private var gameFd: Int? = null
@@ -204,6 +217,9 @@ class EmulationFragment :
             binding.surfaceInputOverlay.setIsInEditMode(false)
         }
 
+        binding.layoutEditor.listener = layoutEditorListener
+        LayoutBackground.addListener(onLayoutBackgroundChanged)
+
         // Show/hide the "Stats" overlay
         updateShowPerformanceOverlay()
 
@@ -233,7 +249,13 @@ class EmulationFragment :
             }
 
             override fun onDrawerClosed(drawerView: View) {
-                binding.drawerLayout.setDrawerLockMode(EmulationMenuSettings.drawerLockMode)
+                binding.drawerLayout.setDrawerLockMode(
+                    if (binding.layoutEditor.isOpen) {
+                        DrawerLayout.LOCK_MODE_LOCKED_CLOSED
+                    } else {
+                        EmulationMenuSettings.drawerLockMode
+                    }
+                )
                 binding.surfaceInputOverlay.isClickable = true
                 binding.surfaceInputOverlay.isFocusable = true
                 binding.surfaceInputOverlay.isFocusableInTouchMode = true
@@ -309,6 +331,12 @@ class EmulationFragment :
 
                 R.id.menu_overlay_options -> {
                     showOverlayMenu()
+                    true
+                }
+
+                R.id.menu_layout_editor -> {
+                    binding.drawerLayout.close()
+                    openLayoutEditor()
                     true
                 }
 
@@ -433,7 +461,9 @@ class EmulationFragment :
                         return
                     }
 
-                    if (binding.drawerLayout.isOpen) {
+                    if (binding.layoutEditor.isOpen) {
+                        closeLayoutEditor(false)
+                    } else if (binding.drawerLayout.isOpen) {
                         binding.drawerLayout.close()
                     } else {
                         binding.drawerLayout.open()
@@ -524,6 +554,8 @@ class EmulationFragment :
     override fun onResume() {
         super.onResume()
         if (!::emulationState.isInitialized) return
+        // The layout may have been changed in the settings
+        LayoutBackground.notifyChanged()
         if (NativeLibrary.isRunning()) {
             emulationState.unpause()
 
@@ -559,6 +591,7 @@ class EmulationFragment :
     override fun onDestroyView() {
         perfStatsUpdater?.let { perfStatsUpdateHandler.removeCallbacks(it) }
         perfStatsUpdater = null
+        LayoutBackground.removeListener(onLayoutBackgroundChanged)
         super.onDestroyView()
     }
 
@@ -1244,6 +1277,97 @@ class EmulationFragment :
         popupMenu.show()
     }
 
+    private fun openLayoutEditor() {
+        val width = binding.surfaceEmulation.width
+        val height = binding.surfaceEmulation.height
+        if (width <= 0 || height <= 0 || binding.layoutEditor.isOpen) return
+        if (activeSettings.get(BooleanSetting.UPRIGHT_SCREEN)) {
+            Toast.makeText(requireContext(), R.string.layout_editor_upright, Toast.LENGTH_LONG)
+                .show()
+            return
+        }
+        if (binding.surfaceInputOverlay.isInEditMode) editControlsPlacement()
+
+        val geometry = LayoutGeometry(width, height)
+        val current = CustomLayoutStore.read()
+        val swapped = EmulationMenuSettings.swapScreens
+        val usable = (CustomLayoutStore.isActive || CustomLayoutStore.isCustomized) &&
+            geometry.fits(current.top) &&
+            geometry.fits(current.bottom)
+        val (first, second) = if (usable) {
+            Pair(current.top, current.bottom)
+        } else {
+            LayoutEditorView.defaultBoxes(geometry, swapped)
+        }
+        layoutBeforeEditing = current
+        binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+        binding.layoutEditor.open(
+            geometry,
+            first,
+            second,
+            swapped,
+            LayoutBackground.exists(requireContext(), width, height)
+        )
+        binding.layoutEditor.commit()
+    }
+
+    private fun closeLayoutEditor(keepChanges: Boolean) {
+        binding.layoutEditor.close()
+        binding.layoutBackground.editedBoxes = null
+        binding.drawerLayout.setDrawerLockMode(EmulationMenuSettings.drawerLockMode)
+        if (!keepChanges) layoutBeforeEditing?.let { CustomLayoutStore.apply(it) }
+        layoutBeforeEditing = null
+    }
+
+    private fun updateEditorBackgroundState() {
+        if (_binding == null || !binding.layoutEditor.isOpen) return
+        binding.layoutEditor.setHasBackground(
+            LayoutBackground.exists(
+                binding.layoutEditor.context,
+                binding.surfaceEmulation.width,
+                binding.surfaceEmulation.height
+            )
+        )
+    }
+
+    private val layoutEditorListener = object : LayoutEditorView.Listener {
+        override fun onPreview(top: ScreenBox, bottom: ScreenBox) {
+            binding.layoutBackground.editedBoxes = Pair(top, bottom)
+        }
+
+        override fun onCommit(top: ScreenBox, bottom: ScreenBox) {
+            CustomLayoutStore.apply(top, bottom)
+        }
+
+        override fun onChooseBackground() {
+            LayoutBackground.prepareImport(
+                requireContext(),
+                binding.surfaceEmulation.width,
+                binding.surfaceEmulation.height
+            )
+            emulationActivity.openLayoutBackgroundLauncher.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            )
+        }
+
+        override fun onRemoveBackground() {
+            LayoutBackground.remove(
+                requireContext(),
+                binding.surfaceEmulation.width,
+                binding.surfaceEmulation.height
+            )
+        }
+
+        override fun onEditButtons() {
+            closeLayoutEditor(true)
+            editControlsPlacement()
+        }
+
+        override fun onCancel() = closeLayoutEditor(false)
+
+        override fun onDone() = closeLayoutEditor(true)
+    }
+
     private fun editControlsPlacement() {
         if (binding.surfaceInputOverlay.isInEditMode) {
             binding.doneControlConfig.visibility = View.GONE
@@ -1660,6 +1784,9 @@ class EmulationFragment :
     private fun setInsets() {
         if (!activeSettings.get(BooleanSetting.EXPAND_TO_CUTOUT_AREA)) {
             ViewCompat.setOnApplyWindowInsetsListener(binding.surfaceEmulation, applyCutoutInsets)
+            // These have to cover exactly the same area as the emulation surface
+            ViewCompat.setOnApplyWindowInsetsListener(binding.layoutBackground, applyCutoutInsets)
+            ViewCompat.setOnApplyWindowInsetsListener(binding.layoutEditor, applyCutoutInsets)
         }
         ViewCompat.setOnApplyWindowInsetsListener(binding.surfaceInputOverlay, applyCutoutInsets)
         ViewCompat.setOnApplyWindowInsetsListener(

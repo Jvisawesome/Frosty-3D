@@ -35,6 +35,7 @@ import org.citra.citra_emu.databinding.ActivityEmulationBinding
 import org.citra.citra_emu.dialogs.NetPlayDialog
 import org.citra.citra_emu.display.ScreenAdjustmentUtil
 import org.citra.citra_emu.display.SecondaryDisplay
+import org.citra.citra_emu.display.editor.LayoutBackground
 import org.citra.citra_emu.features.input.GamepadEventHandler
 import org.citra.citra_emu.features.input.GamepadHelper
 import org.citra.citra_emu.features.settings.model.BooleanSetting
@@ -485,6 +486,23 @@ class EmulationActivity : AppCompatActivity() {
             }
 
             onFilePickerResult(result.toString())
+        }
+
+    val openLayoutBackgroundLauncher =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { result: Uri? ->
+            if (result == null) {
+                return@registerForActivityResult
+            }
+
+            LayoutBackground.importPicture(this, result) { success ->
+                if (!success) {
+                    Toast.makeText(
+                        applicationContext,
+                        R.string.layout_editor_background_failed,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
         }
 
     companion object {

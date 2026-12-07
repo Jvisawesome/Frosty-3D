@@ -2,7 +2,7 @@
 <resources>
 
     <!-- General application strings -->
-    <string name="app_name" translatable="false">Azahar</string>
+    <string name="app_name" translatable="false">Frosty 3D</string>
     <string name="app_disclaimer">This software will run applications for the Nintendo 3DS handheld game console. No game titles are included.\n\nBefore you can begin with emulating, please select a folder to store Azahar\'s user data in.\n\nWhat\'s this:\n<a href='https://github.com/azahar-emu/azahar/wiki/Android-User-Data-and-Storage'>Wiki - Citra Android user data and storage</a></string>
     <string name="app_notification_channel_name" translatable="false">Azahar</string>
     <string name="app_notification_channel_id" translatable="false">Azahar</string>
@@ -525,6 +525,32 @@
     <string name="emulation_occupied_state_slot">Slot %1$d - %2$tF %2$tR</string>
     <string name="emulation_show_fps">Show FPS</string>
     <string name="emulation_haptic_feedback">Haptic Feedback</string>
+    <string name="layout_editor">Layout Editor</string>
+    <string name="layout_editor_top_screen">Top screen</string>
+    <string name="layout_editor_bottom_screen">Bottom screen</string>
+    <string name="layout_editor_area_size">Background size: %1$d × %2$d</string>
+    <string name="layout_editor_x">Left</string>
+    <string name="layout_editor_y">Top</string>
+    <string name="layout_editor_width">Width</string>
+    <string name="layout_editor_height">Height</string>
+    <string name="layout_editor_decrease">Decrease</string>
+    <string name="layout_editor_increase">Increase</string>
+    <string name="layout_editor_shape_original">Shape: Original</string>
+    <string name="layout_editor_shape_wide">Shape: 16:9</string>
+    <string name="layout_editor_shape_free">Shape: Free</string>
+    <string name="layout_editor_center_horizontally">Center horizontally</string>
+    <string name="layout_editor_center_vertically">Center vertically</string>
+    <string name="layout_editor_choose_background">Background</string>
+    <string name="layout_editor_remove_background">Remove background</string>
+    <string name="layout_editor_buttons">Move buttons</string>
+    <string name="layout_editor_move_panel">Move panel</string>
+    <string name="layout_editor_hide">Hide</string>
+    <string name="layout_editor_show">Show</string>
+    <string name="layout_editor_reset">Reset</string>
+    <string name="layout_editor_cancel">Cancel</string>
+    <string name="layout_editor_done">Done</string>
+    <string name="layout_editor_upright">Turn off Rotate Upright to use the layout editor</string>
+    <string name="layout_editor_background_failed">This picture couldn\'t be loaded</string>
     <string name="emulation_overlay_options">Overlay Options</string>
     <string name="emulation_configure_controls">Configure Controls</string>
     <string name="emulation_edit_layout">Edit Layout</string>
