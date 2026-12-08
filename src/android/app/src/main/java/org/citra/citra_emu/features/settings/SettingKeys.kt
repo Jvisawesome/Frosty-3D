@@ -139,6 +139,7 @@ object SettingKeys {
 
     // Android
     external fun expand_to_cutout_area(): String
+    external fun turbo_unlimited(): String
     external fun performance_overlay_enable(): String
     external fun performance_overlay_show_fps(): String
     external fun performance_overlay_show_frame_time(): String

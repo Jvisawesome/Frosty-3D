@@ -116,6 +116,13 @@
 
             </LinearLayout>
 
+            <Button
+                android:id="@+id/layout_editor_use_skin"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/layout_editor_use_skin" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

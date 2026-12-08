@@ -287,10 +287,20 @@ class SettingsFragmentPresenter(
                     R.string.turbo_limit,
                     R.string.turbo_limit_description,
                     100,
-                    400,
+                    1000,
                     "%",
                     IntSetting.TURBO_LIMIT.key,
                     IntSetting.TURBO_LIMIT.defaultValue.toFloat()
+                )
+            )
+            add(
+                SwitchSetting(
+                    editingSettings,
+                    BooleanSetting.TURBO_UNLIMITED,
+                    R.string.turbo_unlimited,
+                    R.string.turbo_unlimited_description,
+                    BooleanSetting.TURBO_UNLIMITED.key,
+                    BooleanSetting.TURBO_UNLIMITED.defaultValue
                 )
             )
             add(

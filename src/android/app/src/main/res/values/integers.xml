@@ -37,6 +37,12 @@
     <integer name="N3DS_BUTTON_TURBO_Y">850</integer>
     <integer name="N3DS_BUTTON_COMBO_X">740</integer>
     <integer name="N3DS_BUTTON_COMBO_Y">480</integer>
+    <integer name="N3DS_BUTTON_QUICKSAVE_X">380</integer>
+    <integer name="N3DS_BUTTON_QUICKSAVE_Y">20</integer>
+    <integer name="N3DS_BUTTON_QUICKLOAD_X">460</integer>
+    <integer name="N3DS_BUTTON_QUICKLOAD_Y">20</integer>
+    <integer name="N3DS_BUTTON_MENU_X">540</integer>
+    <integer name="N3DS_BUTTON_MENU_Y">20</integer>
 
     <!-- Default N3DS portrait layout -->
     <integer name="N3DS_BUTTON_A_PORTRAIT_X">810</integer>
@@ -73,5 +79,11 @@
     <integer name="N3DS_BUTTON_TURBO_PORTRAIT_Y">720</integer>
     <integer name="N3DS_BUTTON_COMBO_PORTRAIT_X">450</integer>
     <integer name="N3DS_BUTTON_COMBO_PORTRAIT_Y">925</integer>
+    <integer name="N3DS_BUTTON_QUICKSAVE_PORTRAIT_X">330</integer>
+    <integer name="N3DS_BUTTON_QUICKSAVE_PORTRAIT_Y">860</integer>
+    <integer name="N3DS_BUTTON_QUICKLOAD_PORTRAIT_X">450</integer>
+    <integer name="N3DS_BUTTON_QUICKLOAD_PORTRAIT_Y">860</integer>
+    <integer name="N3DS_BUTTON_MENU_PORTRAIT_X">570</integer>
+    <integer name="N3DS_BUTTON_MENU_PORTRAIT_Y">860</integer>
 
 </resources>

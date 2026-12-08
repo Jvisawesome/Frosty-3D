@@ -4,6 +4,8 @@
 
 package org.citra.citra_emu.display.editor
 
+import android.content.Context
+import androidx.preference.PreferenceManager
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.display.PortraitScreenLayout
 import org.citra.citra_emu.display.ScreenLayout
@@ -72,6 +74,44 @@ object CustomLayoutStore {
             ScreenBox(v[0], v[1], v[2], v[3]),
             ScreenBox(v[4], v[5], v[6], v[7])
         )
+    }
+
+    /**
+     * The settings only have room for one custom layout per orientation, but the two displays of a
+     * foldable need different ones. Call this whenever the surface size is known, to exchange the
+     * layout if the game has moved to another display.
+     */
+    fun onSurfaceSize(context: Context, width: Int, height: Int) {
+        if (width <= 0 || height <= 0 || !isActive) return
+        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val size = "${width}x$height"
+        val lastSizeKey = if (portrait) "layoutLastSizePortrait" else "layoutLastSizeLandscape"
+        if (preferences.getString(lastSizeKey, size) != size) {
+            val stored = preferences.getString("layoutBoxes-$size", null)
+                ?.split(',')
+                ?.mapNotNull { it.toIntOrNull() }
+            val current = read()
+            val geometry = LayoutGeometry(width, height)
+            if (stored?.size == 8) {
+                apply(
+                    ScreenBox(stored[0], stored[1], stored[2], stored[3]),
+                    ScreenBox(stored[4], stored[5], stored[6], stored[7])
+                )
+            } else if (!geometry.fits(current.top) || !geometry.fits(current.bottom)) {
+                val (top, bottom) = geometry.defaults(
+                    LayoutGeometry.RATIO_TOP,
+                    LayoutGeometry.RATIO_BOTTOM
+                )
+                apply(top, bottom)
+            }
+        }
+        val boxes = read().let { listOf(it.top, it.bottom) }
+            .flatMap { listOf(it.x, it.y, it.width, it.height) }
+            .joinToString(",")
+        preferences.edit()
+            .putString(lastSizeKey, size)
+            .putString("layoutBoxes-$size", boxes)
+            .apply()
     }
 
     /** Switches to the custom layout with these boxes, and shows it immediately. */

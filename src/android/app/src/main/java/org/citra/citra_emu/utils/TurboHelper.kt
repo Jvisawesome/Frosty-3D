@@ -8,11 +8,20 @@ import android.widget.Toast
 import org.citra.citra_emu.CitraApplication
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.R
+import org.citra.citra_emu.features.settings.model.BooleanSetting
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.features.settings.model.IntSetting
 
 object TurboHelper {
     private var turboSpeedEnabled = false
+
+    /** The speed while turbo is on, in percent. 0 means as fast as the device can. */
+    val turboLimit: Int
+        get() = if (CitraSettings.activeSettings.get(BooleanSetting.TURBO_UNLIMITED)) {
+            0
+        } else {
+            CitraSettings.activeSettings.get(IntSetting.TURBO_LIMIT)
+        }
 
     fun isTurboSpeedEnabled(): Boolean = turboSpeedEnabled
 
@@ -21,14 +30,14 @@ object TurboHelper {
         val toastMessage: String
 
         if (turboSpeedEnabled) {
-            NativeLibrary.setTemporaryFrameLimit(
-                CitraSettings.activeSettings.get(IntSetting.TURBO_LIMIT).toDouble()
-            )
+            NativeLibrary.setTemporaryFrameLimit(turboLimit.toDouble())
             toastMessage = context.getString(R.string.turbo_enabled_toast)
         } else {
             NativeLibrary.disableTemporaryFrameLimit()
             toastMessage = context.getString(R.string.turbo_disabled_toast)
         }
+
+        EmulationStatus.notifyChanged()
 
         if (showToast) {
             Toast.makeText(context, toastMessage, Toast.LENGTH_SHORT).show()

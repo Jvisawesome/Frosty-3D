@@ -45,6 +45,10 @@ class InputOverlayDrawableButton(
 ) {
     var trackId: Int
 
+    /** True if a skin dictates the position. */
+    var isFixed = false
+        private set
+
     private var isMotionFirstButton = false
     // ^- mark the first activated button with the current motion
 
@@ -192,6 +196,13 @@ class InputOverlayDrawableButton(
     fun setBounds(left: Int, top: Int, right: Int, bottom: Int) {
         defaultStateBitmap.setBounds(left, top, right, bottom)
         pressedStateBitmap.setBounds(left, top, right, bottom)
+    }
+
+    /** Puts the button where the skin shows it. */
+    fun setFixedBounds(touch: Rect, pressedPicture: Rect) {
+        isFixed = true
+        defaultStateBitmap.bounds = touch
+        pressedStateBitmap.bounds = pressedPicture
     }
 
     val status: Int

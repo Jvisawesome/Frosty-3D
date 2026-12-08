@@ -85,6 +85,15 @@
             <item
                 android:id="@+id/menu_emulation_adjust_scale_button_combo"
                 android:title="@string/button_combo" />
+            <item
+                android:id="@+id/menu_emulation_adjust_scale_button_quicksave"
+                android:title="@string/emulation_quicksave" />
+            <item
+                android:id="@+id/menu_emulation_adjust_scale_button_quickload"
+                android:title="@string/emulation_quickload" />
+            <item
+                android:id="@+id/menu_emulation_adjust_scale_button_menu"
+                android:title="@string/button_menu" />
         </menu>
     </item>
 

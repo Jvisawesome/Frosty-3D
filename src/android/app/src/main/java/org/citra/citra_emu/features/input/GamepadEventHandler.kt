@@ -7,13 +7,12 @@ package org.citra.citra_emu.features.input
 import android.content.Context
 import android.view.KeyEvent
 import android.view.MotionEvent
-import android.widget.Toast
 import kotlin.math.abs
 import org.citra.citra_emu.NativeLibrary
-import org.citra.citra_emu.R
 import org.citra.citra_emu.display.ScreenAdjustmentUtil
 import org.citra.citra_emu.utils.ComboHelper
 import org.citra.citra_emu.utils.EmulationLifecycleUtil
+import org.citra.citra_emu.utils.EmulationStatus
 import org.citra.citra_emu.utils.Log
 import org.citra.citra_emu.utils.TurboHelper
 
@@ -162,28 +161,9 @@ class GamepadEventHandler(
 
             Hotkey.TURBO_HOLD.button -> TurboHelper.setTurboEnabled(true, false)
 
-            Hotkey.QUICKSAVE.button -> {
-                NativeLibrary.saveState(NativeLibrary.QUICKSAVE_SLOT)
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.saving),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            Hotkey.QUICKSAVE.button -> EmulationStatus.quickSave(context)
 
-            Hotkey.QUICKLOAD.button -> {
-                val wasLoaded = NativeLibrary.loadStateIfAvailable(NativeLibrary.QUICKSAVE_SLOT)
-                val stringRes = if (wasLoaded) {
-                    R.string.loading
-                } else {
-                    R.string.quickload_not_found
-                }
-                Toast.makeText(
-                    context,
-                    context.getString(stringRes),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            Hotkey.QUICKLOAD.button -> EmulationStatus.quickLoad(context)
 
             Hotkey.COMBO_BUTTON.button -> {
                 ComboHelper.comboActivate(NativeLibrary.ButtonState.PRESSED)

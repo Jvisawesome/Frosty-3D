@@ -41,6 +41,7 @@ class LayoutEditorView(context: Context, attrs: AttributeSet?) : FrameLayout(con
 
         fun onChooseBackground()
         fun onRemoveBackground()
+        fun onUseSkin()
         fun onEditButtons()
         fun onCancel()
         fun onDone()
@@ -101,6 +102,7 @@ class LayoutEditorView(context: Context, attrs: AttributeSet?) : FrameLayout(con
     private val areaSize: TextView
     private val shapeButton: TextView
     private val removeButton: View
+    private val skinButton: View
     private val collapseButton: TextView
     private val rows: List<Row>
 
@@ -114,6 +116,7 @@ class LayoutEditorView(context: Context, attrs: AttributeSet?) : FrameLayout(con
         areaSize = findViewById(R.id.layout_editor_area_size)
         shapeButton = findViewById(R.id.layout_editor_shape)
         removeButton = findViewById(R.id.layout_editor_remove_background)
+        skinButton = findViewById(R.id.layout_editor_use_skin)
         collapseButton = findViewById(R.id.layout_editor_collapse)
 
         rows = listOf(
@@ -158,6 +161,7 @@ class LayoutEditorView(context: Context, attrs: AttributeSet?) : FrameLayout(con
         }
         click(R.id.layout_editor_choose_background) { listener?.onChooseBackground() }
         removeButton.setOnClickListener { listener?.onRemoveBackground() }
+        skinButton.setOnClickListener { listener?.onUseSkin() }
         click(R.id.layout_editor_buttons) { listener?.onEditButtons() }
         click(R.id.layout_editor_cancel) { listener?.onCancel() }
         click(R.id.layout_editor_done) { listener?.onDone() }
@@ -188,8 +192,10 @@ class LayoutEditorView(context: Context, attrs: AttributeSet?) : FrameLayout(con
         first: ScreenBox,
         second: ScreenBox,
         screensSwapped: Boolean,
-        hasBackground: Boolean
+        hasBackground: Boolean,
+        hasSkin: Boolean
     ) {
+        skinButton.visibility = if (hasSkin) View.VISIBLE else View.GONE
         geometry = area
         boxes[0] = area.clamp(first)
         boxes[1] = area.clamp(second)

@@ -409,8 +409,16 @@ FramebufferLayout CustomFrameLayout(u32 width, u32 height, bool is_swapped, bool
                                       (u32)(bottom_y + bottom_height)};
 
     if (is_swapped) {
-        res.top_screen = bot_screen;
-        res.bottom_screen = top_screen;
+        // Each screen moves into a box which was made for the other one, so keep its shape.
+        const auto fit = [](const Common::Rectangle<u32>& box, u32 ratio_w, u32 ratio_h) {
+            const u32 fit_w = std::min(box.GetWidth(), box.GetHeight() * ratio_w / ratio_h);
+            const u32 fit_h = std::min(box.GetHeight(), box.GetWidth() * ratio_h / ratio_w);
+            const u32 left = box.left + (box.GetWidth() - fit_w) / 2;
+            const u32 top = box.top + (box.GetHeight() - fit_h) / 2;
+            return Common::Rectangle<u32>{left, top, left + fit_w, top + fit_h};
+        };
+        res.top_screen = fit(bot_screen, Core::kScreenTopWidth, Core::kScreenTopHeight);
+        res.bottom_screen = fit(top_screen, Core::kScreenBottomWidth, Core::kScreenBottomHeight);
     } else {
         res.top_screen = top_screen;
         res.bottom_screen = bot_screen;

@@ -175,6 +175,7 @@
     <string name="button_swap">Swap Screens</string>
     <string name="button_turbo">Turbo</string>
     <string name="button_combo">Combo Button</string>
+    <string name="button_menu">Menu</string>
     <string name="button_x" translatable="false">X</string>
     <string name="button_y" translatable="false">Y</string>
     <string name="button_l" translatable="false">L</string>
@@ -311,8 +312,10 @@
     <string name="android_hide_images_description">Prevent 3DS camera, screenshot, and custom texture images from being indexed by Android and displayed in the gallery. Your device may need to be rebooted after changing this setting to take effect.</string>
     <string name="turbo_limit">Turbo Speed Limit</string>
     <string name="turbo_limit_description">Emulation speed limit used while the turbo hotkey is active.</string>
+    <string name="turbo_unlimited">Unlimited Turbo</string>
+    <string name="turbo_unlimited_description">Ignores the turbo speed limit and runs as fast as your device can while turbo is on.</string>
     <string name="expand_to_cutout_area">Expand to Cutout Area</string>
-    <string name="expand_to_cutout_area_description">Expands the display area to include the cutout (or notch) area.</string>
+    <string name="expand_to_cutout_area_description">Expands the display area to include the cutout (or notch) area. Always on for large displays.</string>
     <string name="internal_resolution">Internal Resolution</string>
     <string name="internal_resolution_description">Specifies the resolution used to render at. A high resolution will improve visual quality a lot but is also quite heavy on performance and might cause glitches in certain applications.</string>
     <string name="internal_resolution_setting_auto">Auto (Screen Size)</string>
@@ -540,6 +543,15 @@
     <string name="layout_editor_shape_free">Shape: Free</string>
     <string name="layout_editor_center_horizontally">Center horizontally</string>
     <string name="layout_editor_center_vertically">Center vertically</string>
+    <string name="layout_editor_use_skin">Use Lavender Slate skin</string>
+    <string name="skin_buttons_fixed">The skin already places its own buttons. Only extra ones can be moved.</string>
+    <string name="skin_speed_normal">Normal</string>
+    <string name="skin_speed_unlimited">No limit</string>
+    <string name="skin_not_saved">No quick save</string>
+    <string name="skin_saved_now">Saved just now</string>
+    <string name="skin_saved_minutes">Saved %1$d min ago</string>
+    <string name="skin_saved_hours">Saved %1$d h ago</string>
+    <string name="skin_saved_days">Saved %1$d d ago</string>
     <string name="layout_editor_choose_background">Background</string>
     <string name="layout_editor_remove_background">Remove background</string>
     <string name="layout_editor_buttons">Move buttons</string>

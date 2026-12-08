@@ -31,6 +31,14 @@
             android:layout_gravity="center"
             android:importantForAccessibility="no" />
 
+        <!-- The small display which is part of the built-in skin -->
+        <org.citra.citra_emu.display.skin.SkinDisplayView
+            android:id="@+id/skin_display"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no" />
+
         <!-- This is the onscreen input overlay -->
         <org.citra.citra_emu.overlay.InputOverlay
             android:id="@+id/surface_input_overlay"

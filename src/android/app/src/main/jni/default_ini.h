@@ -208,6 +208,10 @@ static const char* android_config_default_file_content = (BOOST_HANA_STRING(R"(
 # 1 - 9999: Speed limit as a percentage of target game speed. 100 (default)
 )") DECLARE_KEY(turbo_limit) BOOST_HANA_STRING(R"(
 
+# Ignores turbo_limit, and runs the game as fast as possible while turbo is active
+# 0 (default): Off, 1: On
+)") DECLARE_KEY(turbo_unlimited) BOOST_HANA_STRING(R"(
+
 # The clear color for the renderer. What shows up on the sides of the bottom screen.
 # Must be in range of 0.0-1.0. Defaults to 0.0 for all.
 )") DECLARE_KEY(bg_red) BOOST_HANA_STRING(R"(

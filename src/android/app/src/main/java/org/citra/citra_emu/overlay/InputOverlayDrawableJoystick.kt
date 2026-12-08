@@ -30,6 +30,7 @@ import org.citra.citra_emu.utils.EmulationMenuSettings
  * @param rectInner          [Rect] which represents the inner joystick bounds.
  * @param joystickId         Identifier for which joystick this is.
  * @param opacity            0-255 alpha value
+ * @param skinCap            Replaces the other pictures if a skin is used.
  */
 class InputOverlayDrawableJoystick(
     res: Resources,
@@ -39,8 +40,12 @@ class InputOverlayDrawableJoystick(
     rectOuter: Rect,
     rectInner: Rect,
     val joystickId: Int,
-    val opacity: Int
+    val opacity: Int,
+    private val skinCap: SkinCap? = null
 ) {
+    /** True if a skin dictates the position. */
+    val isFixed get() = skinCap != null
+
     var trackId = -1
     var xAxis = 0f
     var yAxis = 0f
@@ -87,6 +92,10 @@ class InputOverlayDrawableJoystick(
     }
 
     fun draw(canvas: Canvas?) {
+        if (skinCap != null) {
+            skinCap.draw(canvas!!, xAxis, yAxis)
+            return
+        }
         outerBitmap.draw(canvas!!)
         boundsBoxBitmap.draw(canvas)
         currentStateBitmapDrawable.alpha = opacity
@@ -159,8 +168,8 @@ class InputOverlayDrawableJoystick(
             maxX -= virtBounds.centerX().toFloat()
             touchY -= virtBounds.centerY().toFloat()
             maxY -= virtBounds.centerY().toFloat()
-            val xAxis = touchX / maxX
-            val yAxis = touchY / maxY
+            val xAxis = touchX / (skinCap?.range ?: maxX)
+            val yAxis = touchY / (skinCap?.range ?: maxY)
             val oldXAxis = this.xAxis
             val oldYAxis = this.yAxis
             val oldAngle = this.angle
@@ -187,7 +196,7 @@ class InputOverlayDrawableJoystick(
                 overlay.hapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             }
 
-            return oldXAxis != this.xAxis && oldYAxis != this.yAxis
+            return oldXAxis != this.xAxis || oldYAxis != this.yAxis
         }
         return false
     }

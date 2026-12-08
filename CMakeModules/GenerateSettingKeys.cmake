@@ -271,6 +271,7 @@ endif()
 if (ANDROID)
     foreach(KEY IN ITEMS
         "expand_to_cutout_area"
+        "turbo_unlimited"
         "performance_overlay_enable"
         "performance_overlay_show_fps"
         "performance_overlay_show_frame_time"

@@ -15,6 +15,7 @@ import java.io.File
 import java.io.IOException
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors
+import org.citra.citra_emu.display.skin.SkinStore
 import org.citra.citra_emu.utils.Log
 
 /**
@@ -42,11 +43,16 @@ object LayoutBackground {
     private fun sizeName(width: Int, height: Int) = "${width}x$height"
 
     fun exists(context: Context, width: Int, height: Int) =
-        file(context, sizeName(width, height)).exists()
+        SkinStore.selected(context, width, height) != null ||
+            file(context, sizeName(width, height)).exists()
 
     /** Changes whenever a different picture is stored. 0 if there is none. */
     fun stamp(context: Context, width: Int, height: Int) =
-        file(context, sizeName(width, height)).lastModified()
+        if (SkinStore.selected(context, width, height) != null) {
+            SKIN_STAMP
+        } else {
+            file(context, sizeName(width, height)).lastModified()
+        }
 
     /** Remembers which size the picture is for, because the picker can outlive this process. */
     fun prepareImport(context: Context, width: Int, height: Int) {
@@ -82,22 +88,36 @@ object LayoutBackground {
             }
             temporary.delete()
             mainThread.post {
+                if (success) SkinStore.clear(appContext, size)
                 notifyChanged()
                 onResult(success)
             }
         }
     }
 
+    /** Uses the built-in skin for this size, instead of the user's own picture. */
+    fun useSkin(context: Context, width: Int, height: Int) {
+        SkinStore.select(context, width, height)
+        notifyChanged()
+    }
+
     fun remove(context: Context, width: Int, height: Int) {
+        SkinStore.clear(context, sizeName(width, height))
         file(context, sizeName(width, height)).delete()
         notifyChanged()
     }
 
     /** Decodes the picture for a surface size on a worker thread. */
     fun load(context: Context, width: Int, height: Int, onLoaded: (Bitmap?) -> Unit) {
-        val source = file(context.applicationContext, sizeName(width, height))
+        val appContext = context.applicationContext
+        val skin = SkinStore.selected(appContext, width, height)
+        val source = file(appContext, sizeName(width, height))
         executor.execute {
-            val bitmap = if (source.exists()) decode(source, width, height) else null
+            val bitmap = when {
+                skin != null -> skin.loadBackground(appContext)
+                source.exists() -> decode(source, width, height)
+                else -> null
+            }
             mainThread.post { onLoaded(bitmap) }
         }
     }
@@ -124,5 +144,6 @@ object LayoutBackground {
         null
     }
 
+    private const val SKIN_STAMP = -2L
     private const val MAX_PIXELS = 16_000_000L
 }

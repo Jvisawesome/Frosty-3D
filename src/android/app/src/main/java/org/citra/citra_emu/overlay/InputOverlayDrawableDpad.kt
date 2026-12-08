@@ -40,6 +40,12 @@ class InputOverlayDrawableDpad(
     val opacity: Int
 ) {
     var trackId: Int
+
+    /** The skin's pictures of the pressed directions. Null if there is no skin. */
+    private var fixedPictures: Map<String, BitmapDrawable>? = null
+
+    /** True if a skin dictates the position. */
+    val isFixed get() = fixedPictures != null
     private var previousTouchX = 0
     private var previousTouchY = 0
     private var controlPositionX = 0
@@ -147,7 +153,24 @@ class InputOverlayDrawableDpad(
         return false
     }
 
+    /**
+     * Puts the D-pad where the skin shows it.
+     *
+     * @param pictures The keys are one or two of the letters u, d, l, r. The vertical one is first.
+     */
+    fun setFixedBounds(touch: Rect, pictures: Map<String, BitmapDrawable>) {
+        fixedPictures = pictures
+        setBounds(touch.left, touch.top, touch.right, touch.bottom)
+    }
+
     fun draw(canvas: Canvas) {
+        fixedPictures?.let {
+            val vertical = if (upButtonState) "u" else if (downButtonState) "d" else ""
+            val horizontal = if (leftButtonState) "l" else if (rightButtonState) "r" else ""
+            it[vertical + horizontal]?.draw(canvas)
+            return
+        }
+
         val px = controlPositionX + width / 2
         val py = controlPositionY + height / 2
 

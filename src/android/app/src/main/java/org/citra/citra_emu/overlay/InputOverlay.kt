@@ -12,6 +12,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Rect
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.VectorDrawable
 import android.os.Build
 import android.util.AttributeSet
@@ -23,18 +24,20 @@ import android.view.SurfaceView
 import android.view.View
 import android.view.View.OnTouchListener
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
 import androidx.preference.PreferenceManager
 import java.lang.NullPointerException
 import kotlin.math.min
 import org.citra.citra_emu.CitraApplication
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.R
+import org.citra.citra_emu.display.editor.CustomLayoutStore
+import org.citra.citra_emu.display.editor.LayoutBackground
+import org.citra.citra_emu.display.skin.Skin
+import org.citra.citra_emu.display.skin.SkinStore
 import org.citra.citra_emu.features.input.Hotkey
-import org.citra.citra_emu.features.settings.model.BooleanSetting
-import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.utils.ComboHelper
 import org.citra.citra_emu.utils.EmulationMenuSettings
+import org.citra.citra_emu.utils.EmulationStatus
 import org.citra.citra_emu.utils.TurboHelper
 
 /**
@@ -57,6 +60,16 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
 
     // Stores the ID of the pointer that interacted with the 3DS touchscreen.
     private var touchscreenPointerId = -1
+
+    // The built-in skin, if it is used for the current size of this view.
+    private var skin: Skin? = null
+    private var idleCap: SkinCap? = null
+    private val onBackgroundChanged = Runnable { updateSkin() }
+
+    /** Called when the menu button is released. */
+    var onMenuButton: (() -> Unit)? = null
+
+    val hasSkin get() = skin != null
 
     init {
         if (!preferences.getBoolean("OverlayInit", false)) {
@@ -85,8 +98,37 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
         }
     }
 
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        LayoutBackground.addListener(onBackgroundChanged)
+        updateSkin()
+    }
+
+    override fun onDetachedFromWindow() {
+        LayoutBackground.removeListener(onBackgroundChanged)
+        super.onDetachedFromWindow()
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        updateSkin()
+    }
+
+    private fun updateSkin() {
+        val current = if (CustomLayoutStore.isActive) {
+            SkinStore.selected(context, width, height)
+        } else {
+            null
+        }
+        if (current !== skin) {
+            skin = current
+            refreshControls()
+        }
+    }
+
     override fun draw(canvas: Canvas) {
         super.draw(canvas)
+        idleCap?.draw(canvas, 0f, 0f)
         overlayButtons.forEach { it.draw(canvas) }
         overlayDpads.forEach { it.draw(canvas) }
         overlayJoysticks.forEach { it.draw(canvas) }
@@ -143,16 +185,8 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
         for (pointerIndex in pointerList) {
             val pointerId = event.getPointerId(pointerIndex)
 
-            var xPosition = event.getX(pointerIndex).toInt()
-            var yPosition = event.getY(pointerIndex).toInt()
-
-            if (CitraSettings.activeSettings.get(BooleanSetting.EXPAND_TO_CUTOUT_AREA)) {
-                val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout
-                val marginsX = (cutout?.safeInsetLeft?.plus(cutout.safeInsetRight)) ?: 0
-                val marginsY = (cutout?.safeInsetTop?.plus(cutout.safeInsetBottom)) ?: 0
-                xPosition += marginsX
-                yPosition += marginsY
-            }
+            val xPosition = event.getX(pointerIndex).toInt()
+            val yPosition = event.getY(pointerIndex).toInt()
 
             var hasActiveButtons = false
             for (button in overlayButtons) {
@@ -209,6 +243,10 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                     }
                     anyOverlayStateChanged = true
                     // TODO - switch these to using standard hotkey buttons instead of nativelibrary buttons
+                    if (handleExtraButton(button)) {
+                        shouldUpdateView = true
+                        continue
+                    }
                     if (button.id == NativeLibrary.ButtonType.BUTTON_SWAP &&
                         button.status == NativeLibrary.ButtonState.PRESSED
                     ) {
@@ -335,6 +373,22 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
         return true
     }
 
+    /** Handles the buttons which don't exist on the console. */
+    private fun handleExtraButton(button: InputOverlayDrawableButton): Boolean {
+        val pressed = button.status == NativeLibrary.ButtonState.PRESSED
+        when (button.id) {
+            Hotkey.QUICKSAVE.button -> if (pressed) EmulationStatus.quickSave(context)
+
+            Hotkey.QUICKLOAD.button -> if (pressed) EmulationStatus.quickLoad(context)
+
+            // The menu takes over the touch events, so wait until the finger is gone
+            MENU_BUTTON -> if (!pressed) onMenuButton?.invoke()
+
+            else -> return false
+        }
+        return true
+    }
+
     fun onTouchWhileEditing(event: MotionEvent): Boolean {
         val pointerIndex = event.actionIndex
         val fingerPositionX = event.getX(pointerIndex).toInt()
@@ -350,7 +404,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
 
         // Maybe combine Button and Joystick as subclasses of the same parent?
         // Or maybe create an interface like IMoveableHUDControl?
-        overlayButtons.forEach {
+        overlayButtons.filter { !it.isFixed }.forEach {
             // Determine the button state to apply based on the MotionEvent action flag.
             when (event.action and MotionEvent.ACTION_MASK) {
                 MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN ->
@@ -382,7 +436,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 }
             }
         }
-        overlayDpads.forEach {
+        overlayDpads.filter { !it.isFixed }.forEach {
             // Determine the button state to apply based on the MotionEvent action flag.
             when (event.action and MotionEvent.ACTION_MASK) {
                 MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN ->
@@ -413,7 +467,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 }
             }
         }
-        overlayJoysticks.forEach {
+        overlayJoysticks.filter { !it.isFixed }.forEach {
             when (event.action) {
                 MotionEvent.ACTION_DOWN,
                 MotionEvent.ACTION_POINTER_DOWN -> if (joystickBeingConfigured == null &&
@@ -443,8 +497,58 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
         return true
     }
 
+    private fun isControlEnabled(index: Int, default: Boolean) =
+        (skin == null || index !in SKIN_CONTROLS) &&
+            preferences.getBoolean("buttonToggle$index", default)
+
+    /** Adds invisible touch areas where the skin shows its buttons. */
+    private fun addSkinControls(skin: Skin) {
+        val res = context.resources
+        val empty = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
+        for (control in skin.buttons) {
+            val id = SKIN_BUTTON_IDS[control.name] ?: continue
+            val pressed = skin.loadPressed(context, control) ?: empty
+            overlayButtons.add(
+                InputOverlayDrawableButton(res, empty, pressed, id, 255).apply {
+                    setFixedBounds(control.touch, control.picture)
+                }
+            )
+        }
+        val directions = listOf("u", "d", "l", "r", "ul", "ur", "dl", "dr")
+            .associateWith { skin.loadDpad(context, it) ?: empty }
+            .mapValues { (_, bitmap) ->
+                BitmapDrawable(res, bitmap).apply { bounds = skin.dpad.picture }
+            }
+        overlayDpads.add(
+            InputOverlayDrawableDpad(
+                res,
+                empty,
+                empty,
+                empty,
+                NativeLibrary.ButtonType.DPAD_UP,
+                NativeLibrary.ButtonType.DPAD_DOWN,
+                NativeLibrary.ButtonType.DPAD_LEFT,
+                NativeLibrary.ButtonType.DPAD_RIGHT,
+                255
+            ).apply { setFixedBounds(skin.dpad.touch, directions) }
+        )
+        overlayJoysticks.add(
+            InputOverlayDrawableJoystick(
+                res,
+                empty,
+                empty,
+                empty,
+                Rect(skin.stick.touch),
+                Rect(skin.stick.touch),
+                NativeLibrary.ButtonType.STICK_LEFT,
+                255,
+                SkinCap(skin.loadStick(context) ?: empty, skin.stick)
+            )
+        )
+    }
+
     private fun addOverlayControls(orientation: String) {
-        if (preferences.getBoolean("buttonToggle0", true)) {
+        if (isControlEnabled(0, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -455,7 +559,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle1", true)) {
+        if (isControlEnabled(1, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -466,7 +570,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle2", true)) {
+        if (isControlEnabled(2, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -477,7 +581,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle3", true)) {
+        if (isControlEnabled(3, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -488,7 +592,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle4", true)) {
+        if (isControlEnabled(4, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -499,7 +603,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle5", true)) {
+        if (isControlEnabled(5, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -510,7 +614,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle6", false)) {
+        if (isControlEnabled(6, false)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -521,7 +625,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle7", false)) {
+        if (isControlEnabled(7, false)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -532,7 +636,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle8", true)) {
+        if (isControlEnabled(8, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -543,7 +647,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle9", true)) {
+        if (isControlEnabled(9, true)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -554,7 +658,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle10", true)) {
+        if (isControlEnabled(10, true)) {
             overlayDpads.add(
                 initializeOverlayDpad(
                     context,
@@ -569,7 +673,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle11", true)) {
+        if (isControlEnabled(11, true)) {
             overlayJoysticks.add(
                 initializeOverlayJoystick(
                     context,
@@ -581,7 +685,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle12", false)) {
+        if (isControlEnabled(12, false)) {
             overlayJoysticks.add(
                 initializeOverlayJoystick(
                     context,
@@ -593,7 +697,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 )
             )
         }
-        if (preferences.getBoolean("buttonToggle13", false)) {
+        if (isControlEnabled(13, false)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -605,7 +709,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             )
         }
 
-        if (preferences.getBoolean("buttonToggle14", false)) {
+        if (isControlEnabled(14, false)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -617,7 +721,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             )
         }
 
-        if (preferences.getBoolean("buttonToggle15", false)) {
+        if (isControlEnabled(15, false)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
@@ -629,13 +733,49 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             )
         }
 
-        if (preferences.getBoolean("buttonToggle16", false)) {
+        if (isControlEnabled(16, false)) {
             overlayButtons.add(
                 initializeOverlayButton(
                     context,
                     R.drawable.button_combo,
                     R.drawable.button_combo_pressed,
                     Hotkey.COMBO_BUTTON.button,
+                    orientation
+                )
+            )
+        }
+
+        if (isControlEnabled(17, false)) {
+            overlayButtons.add(
+                initializeOverlayButton(
+                    context,
+                    R.drawable.button_quicksave,
+                    R.drawable.button_quicksave_pressed,
+                    Hotkey.QUICKSAVE.button,
+                    orientation
+                )
+            )
+        }
+
+        if (isControlEnabled(18, false)) {
+            overlayButtons.add(
+                initializeOverlayButton(
+                    context,
+                    R.drawable.button_quickload,
+                    R.drawable.button_quickload_pressed,
+                    Hotkey.QUICKLOAD.button,
+                    orientation
+                )
+            )
+        }
+
+        if (isControlEnabled(19, false)) {
+            overlayButtons.add(
+                initializeOverlayButton(
+                    context,
+                    R.drawable.button_menu,
+                    R.drawable.button_menu_pressed,
+                    MENU_BUTTON,
                     orientation
                 )
             )
@@ -655,8 +795,14 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             }
 
         // Add all the enabled overlay items back to the HashSet.
+        idleCap = null
+        val currentSkin = skin
         if (EmulationMenuSettings.showOverlay) {
             addOverlayControls(orientation)
+            if (currentSkin != null) addSkinControls(currentSkin)
+        } else if (currentSkin != null) {
+            // Without its cap, the skin would show an empty socket
+            idleCap = currentSkin.loadStick(context)?.let { SkinCap(it, currentSkin.stick) }
         }
         invalidate()
     }
@@ -885,6 +1031,36 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 Hotkey.COMBO_BUTTON.button.toString() + "-Y",
                 resources.getInteger(R.integer.N3DS_BUTTON_COMBO_Y).toFloat() / 1000 * maxY
             )
+            .putFloat(
+                Hotkey.QUICKSAVE.button.toString() + "-X",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKSAVE_X)
+                    .toFloat() / 1000 * maxX
+            )
+            .putFloat(
+                Hotkey.QUICKSAVE.button.toString() + "-Y",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKSAVE_Y)
+                    .toFloat() / 1000 * maxY
+            )
+            .putFloat(
+                Hotkey.QUICKLOAD.button.toString() + "-X",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKLOAD_X)
+                    .toFloat() / 1000 * maxX
+            )
+            .putFloat(
+                Hotkey.QUICKLOAD.button.toString() + "-Y",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKLOAD_Y)
+                    .toFloat() / 1000 * maxY
+            )
+            .putFloat(
+                MENU_BUTTON.toString() + "-X",
+                resources.getInteger(R.integer.N3DS_BUTTON_MENU_X)
+                    .toFloat() / 1000 * maxX
+            )
+            .putFloat(
+                MENU_BUTTON.toString() + "-Y",
+                resources.getInteger(R.integer.N3DS_BUTTON_MENU_Y)
+                    .toFloat() / 1000 * maxY
+            )
             .apply()
     }
 
@@ -1068,12 +1244,66 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 Hotkey.COMBO_BUTTON.button.toString() + portrait + "-Y",
                 resources.getInteger(R.integer.N3DS_BUTTON_COMBO_PORTRAIT_Y).toFloat() / 1000 * maxY
             )
+            .putFloat(
+                Hotkey.QUICKSAVE.button.toString() + portrait + "-X",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKSAVE_PORTRAIT_X)
+                    .toFloat() / 1000 * maxX
+            )
+            .putFloat(
+                Hotkey.QUICKSAVE.button.toString() + portrait + "-Y",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKSAVE_PORTRAIT_Y)
+                    .toFloat() / 1000 * maxY
+            )
+            .putFloat(
+                Hotkey.QUICKLOAD.button.toString() + portrait + "-X",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKLOAD_PORTRAIT_X)
+                    .toFloat() / 1000 * maxX
+            )
+            .putFloat(
+                Hotkey.QUICKLOAD.button.toString() + portrait + "-Y",
+                resources.getInteger(R.integer.N3DS_BUTTON_QUICKLOAD_PORTRAIT_Y)
+                    .toFloat() / 1000 * maxY
+            )
+            .putFloat(
+                MENU_BUTTON.toString() + portrait + "-X",
+                resources.getInteger(R.integer.N3DS_BUTTON_MENU_PORTRAIT_X)
+                    .toFloat() / 1000 * maxX
+            )
+            .putFloat(
+                MENU_BUTTON.toString() + portrait + "-Y",
+                resources.getInteger(R.integer.N3DS_BUTTON_MENU_PORTRAIT_Y)
+                    .toFloat() / 1000 * maxY
+            )
             .apply()
     }
 
     override fun isInEditMode(): Boolean = isInEditMode
 
     companion object {
+        /** Opens the in-game menu. Continues the numbers of [Hotkey], but only exists here. */
+        const val MENU_BUTTON = 10011
+
+        /** The numbers of the controls which are part of the skin, see addOverlayControls */
+        private val SKIN_CONTROLS =
+            setOf(0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19)
+
+        private val SKIN_BUTTON_IDS = mapOf(
+            "a" to NativeLibrary.ButtonType.BUTTON_A,
+            "b" to NativeLibrary.ButtonType.BUTTON_B,
+            "x" to NativeLibrary.ButtonType.BUTTON_X,
+            "y" to NativeLibrary.ButtonType.BUTTON_Y,
+            "l" to NativeLibrary.ButtonType.TRIGGER_L,
+            "r" to NativeLibrary.ButtonType.TRIGGER_R,
+            "start" to NativeLibrary.ButtonType.BUTTON_START,
+            "select" to NativeLibrary.ButtonType.BUTTON_SELECT,
+            "home" to NativeLibrary.ButtonType.BUTTON_HOME,
+            "swap" to NativeLibrary.ButtonType.BUTTON_SWAP,
+            "turbo" to NativeLibrary.ButtonType.BUTTON_TURBO,
+            "save" to Hotkey.QUICKSAVE.button,
+            "load" to Hotkey.QUICKLOAD.button,
+            "menu" to MENU_BUTTON
+        )
+
         private val preferences
             get() = PreferenceManager.getDefaultSharedPreferences(CitraApplication.appContext)
 
@@ -1128,6 +1358,17 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             )
         }
 
+        /** For installations which are older than these buttons and have no position for them */
+        private fun extraButtonDefault(buttonId: Int, portrait: Boolean): Pair<Int, Int> {
+            val x = when (buttonId) {
+                Hotkey.QUICKSAVE.button -> if (portrait) 330 else 380
+                Hotkey.QUICKLOAD.button -> if (portrait) 450 else 460
+                MENU_BUTTON -> if (portrait) 570 else 540
+                else -> return Pair(0, 0)
+            }
+            return Pair(x, if (portrait) 860 else 20)
+        }
+
         /**
          * Initializes an InputOverlayDrawableButton, given by resId, with all of the
          * parameters set for it to be properly shown on the InputOverlay.
@@ -1177,7 +1418,10 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
                 NativeLibrary.ButtonType.BUTTON_HOME,
                 NativeLibrary.ButtonType.BUTTON_START,
                 NativeLibrary.ButtonType.BUTTON_SELECT,
-                NativeLibrary.ButtonType.BUTTON_SWAP -> 0.08f
+                NativeLibrary.ButtonType.BUTTON_SWAP,
+                Hotkey.QUICKSAVE.button,
+                Hotkey.QUICKLOAD.button,
+                MENU_BUTTON -> 0.08f
 
                 NativeLibrary.ButtonType.BUTTON_TURBO -> 0.10f
 
@@ -1212,8 +1456,12 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             // These were set in the input overlay configuration menu.
             val xKey = "$buttonId$orientation-X"
             val yKey = "$buttonId$orientation-Y"
-            val drawableX = preferences.getFloat(xKey, 0f).toInt()
-            val drawableY = preferences.getFloat(yKey, 0f).toInt()
+            val metrics = res.displayMetrics
+            val (defaultX, defaultY) = extraButtonDefault(buttonId, orientation.isNotEmpty())
+            val drawableX =
+                preferences.getFloat(xKey, defaultX / 1000f * metrics.widthPixels).toInt()
+            val drawableY =
+                preferences.getFloat(yKey, defaultY / 1000f * metrics.heightPixels).toInt()
             val width = overlayDrawable.width
             val height = overlayDrawable.height
 

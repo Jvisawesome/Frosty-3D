@@ -63,6 +63,7 @@ import org.citra.citra_emu.activities.EmulationActivity
 import org.citra.citra_emu.databinding.DialogCheckboxBinding
 import org.citra.citra_emu.databinding.DialogSliderBinding
 import org.citra.citra_emu.databinding.FragmentEmulationBinding
+import org.citra.citra_emu.display.CutoutUtil
 import org.citra.citra_emu.display.PortraitScreenLayout
 import org.citra.citra_emu.display.ScreenAdjustmentUtil
 import org.citra.citra_emu.display.ScreenLayout
@@ -72,6 +73,7 @@ import org.citra.citra_emu.display.editor.LayoutBackground
 import org.citra.citra_emu.display.editor.LayoutEditorView
 import org.citra.citra_emu.display.editor.LayoutGeometry
 import org.citra.citra_emu.display.editor.ScreenBox
+import org.citra.citra_emu.display.skin.SkinStore
 import org.citra.citra_emu.features.input.Hotkey
 import org.citra.citra_emu.features.settings.model.BooleanSetting
 import org.citra.citra_emu.features.settings.model.CitraSettings
@@ -79,6 +81,7 @@ import org.citra.citra_emu.features.settings.model.IntSetting
 import org.citra.citra_emu.features.settings.ui.SettingsActivity
 import org.citra.citra_emu.features.settings.utils.SettingsFile
 import org.citra.citra_emu.model.Game
+import org.citra.citra_emu.overlay.InputOverlay
 import org.citra.citra_emu.utils.DirectoryInitialization
 import org.citra.citra_emu.utils.DirectoryInitialization.DirectoryInitializationState
 import org.citra.citra_emu.utils.EmulationLifecycleUtil
@@ -218,6 +221,7 @@ class EmulationFragment :
         }
 
         binding.layoutEditor.listener = layoutEditorListener
+        binding.surfaceInputOverlay.onMenuButton = { binding.drawerLayout.open() }
         LayoutBackground.addListener(onLayoutBackgroundChanged)
 
         // Show/hide the "Stats" overlay
@@ -523,6 +527,7 @@ class EmulationFragment :
                         if (started) {
                             ViewUtils.hideView(binding.loadingIndicator)
                             ViewUtils.showView(binding.surfaceInputOverlay)
+                            binding.skinDisplay.gameStarted = true
                             binding.inGameMenu.menu.findItem(R.id.menu_emulation_savestates)
                                 .setVisible(NativeLibrary.getSavestateInfo() != null)
                             binding.inGameMenu.menu.findItem(
@@ -907,6 +912,21 @@ class EmulationFragment :
 
                 R.id.menu_emulation_adjust_scale_button_combo -> {
                     showAdjustScaleDialog("controlScale-" + Hotkey.COMBO_BUTTON.button)
+                    true
+                }
+
+                R.id.menu_emulation_adjust_scale_button_quicksave -> {
+                    showAdjustScaleDialog("controlScale-" + Hotkey.QUICKSAVE.button)
+                    true
+                }
+
+                R.id.menu_emulation_adjust_scale_button_quickload -> {
+                    showAdjustScaleDialog("controlScale-" + Hotkey.QUICKLOAD.button)
+                    true
+                }
+
+                R.id.menu_emulation_adjust_scale_button_menu -> {
+                    showAdjustScaleDialog("controlScale-" + InputOverlay.MENU_BUTTON)
                     true
                 }
 
@@ -1306,7 +1326,8 @@ class EmulationFragment :
             first,
             second,
             swapped,
-            LayoutBackground.exists(requireContext(), width, height)
+            LayoutBackground.exists(requireContext(), width, height),
+            SkinStore.available(requireContext(), width, height) != null
         )
         binding.layoutEditor.commit()
     }
@@ -1316,6 +1337,11 @@ class EmulationFragment :
         binding.layoutBackground.editedBoxes = null
         binding.drawerLayout.setDrawerLockMode(EmulationMenuSettings.drawerLockMode)
         if (!keepChanges) layoutBeforeEditing?.let { CustomLayoutStore.apply(it) }
+        CustomLayoutStore.onSurfaceSize(
+            requireContext(),
+            binding.surfaceEmulation.width,
+            binding.surfaceEmulation.height
+        )
         layoutBeforeEditing = null
     }
 
@@ -1358,6 +1384,15 @@ class EmulationFragment :
             )
         }
 
+        override fun onUseSkin() {
+            val width = binding.surfaceEmulation.width
+            val height = binding.surfaceEmulation.height
+            val skin = SkinStore.available(requireContext(), width, height) ?: return
+            CustomLayoutStore.apply(skin.topScreen, skin.bottomScreen)
+            LayoutBackground.useSkin(requireContext(), width, height)
+            closeLayoutEditor(true)
+        }
+
         override fun onEditButtons() {
             closeLayoutEditor(true)
             editControlsPlacement()
@@ -1375,18 +1410,22 @@ class EmulationFragment :
         } else {
             binding.doneControlConfig.visibility = View.VISIBLE
             binding.surfaceInputOverlay.setIsInEditMode(true)
+            if (binding.surfaceInputOverlay.hasSkin) {
+                Toast.makeText(requireContext(), R.string.skin_buttons_fixed, Toast.LENGTH_LONG)
+                    .show()
+            }
         }
     }
 
     private fun showToggleControlsDialog() {
         val editor = preferences.edit()
-        val enabledButtons = BooleanArray(17)
+        val enabledButtons = BooleanArray(20)
         enabledButtons.forEachIndexed { i: Int, _: Boolean ->
             // Buttons that are disabled by default
             var defaultValue = true
             when (i) {
                 // TODO: Remove these magic numbers
-                6, 7, 12, 13, 14, 15, 16 -> defaultValue = false
+                6, 7, 12, 13, 14, 15, 16, 17, 18, 19 -> defaultValue = false
             }
             enabledButtons[i] = preferences.getBoolean("buttonToggle$i", defaultValue)
         }
@@ -1565,6 +1604,9 @@ class EmulationFragment :
         resetScale("controlScale-" + NativeLibrary.ButtonType.BUTTON_SWAP)
         resetScale("controlScale-" + NativeLibrary.ButtonType.BUTTON_TURBO)
         resetScale("controlScale-" + Hotkey.COMBO_BUTTON.button)
+        resetScale("controlScale-" + Hotkey.QUICKSAVE.button)
+        resetScale("controlScale-" + Hotkey.QUICKLOAD.button)
+        resetScale("controlScale-" + InputOverlay.MENU_BUTTON)
         binding.surfaceInputOverlay.refreshControls()
     }
 
@@ -1593,10 +1635,10 @@ class EmulationFragment :
 
         val editor = preferences.edit()
         // TODO: This code sucks balls. We need to do this differently. -OS
-        for (i in 0 until 17) {
+        for (i in 0 until 20) {
             var defaultValue = true
             when (i) {
-                6, 7, 12, 13, 14, 15, 16 -> defaultValue = false
+                6, 7, 12, 13, 14, 15, 16, 17, 18, 19 -> defaultValue = false
             }
             editor.putBoolean("buttonToggle$i", defaultValue)
         }
@@ -1759,6 +1801,7 @@ class EmulationFragment :
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
         Log.debug("[EmulationFragment] Surface changed. Resolution: " + width + "x" + height)
+        context?.let { CustomLayoutStore.onSurfaceSize(it, width, height) }
         emulationState.newSurface(holder.surface)
     }
 
@@ -1782,13 +1825,17 @@ class EmulationFragment :
     }
 
     private fun setInsets() {
-        if (!activeSettings.get(BooleanSetting.EXPAND_TO_CUTOUT_AREA)) {
+        if (!CutoutUtil.isExpanded(requireContext())) {
             ViewCompat.setOnApplyWindowInsetsListener(binding.surfaceEmulation, applyCutoutInsets)
             // These have to cover exactly the same area as the emulation surface
             ViewCompat.setOnApplyWindowInsetsListener(binding.layoutBackground, applyCutoutInsets)
+            ViewCompat.setOnApplyWindowInsetsListener(binding.skinDisplay, applyCutoutInsets)
             ViewCompat.setOnApplyWindowInsetsListener(binding.layoutEditor, applyCutoutInsets)
+            ViewCompat.setOnApplyWindowInsetsListener(
+                binding.surfaceInputOverlay,
+                applyCutoutInsets
+            )
         }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.surfaceInputOverlay, applyCutoutInsets)
         ViewCompat.setOnApplyWindowInsetsListener(
             binding.performanceOverlayShowText,
             applyCutoutInsets
