@@ -1315,7 +1315,7 @@ class EmulationFragment :
         } else {
             null
         }
-        activity.coverLid.show(id?.let { Skin.loadLid(requireContext(), it) })
+        activity.coverLid.show(id)
     }
 
     private fun openLayoutEditor() {

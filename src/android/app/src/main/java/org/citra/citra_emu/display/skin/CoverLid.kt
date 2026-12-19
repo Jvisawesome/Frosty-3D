@@ -6,6 +6,8 @@ package org.citra.citra_emu.display.skin
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.os.Build
+import android.view.View
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -37,6 +39,8 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
     private var area: WindowAreaInfo? = null
     private var session: WindowAreaSessionPresenter? = null
     private var picture: Bitmap? = null
+    private var pictureId: String? = null
+    private var lidView: ImageView? = null
     private var starting = false
 
     init {
@@ -47,7 +51,8 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
                         area = infos.firstOrNull {
                             it.type == WindowAreaInfo.Type.TYPE_REAR_FACING
                         }
-                        update()
+                        // While the lid is showing, these updates only report that it is.
+                        if (session == null) update()
                     }
                 }
             }
@@ -63,9 +68,12 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
         get() = controller != null && area != null &&
             status != WindowAreaCapability.Status.WINDOW_AREA_STATUS_UNSUPPORTED
 
-    /** Shows this picture as the lid, or removes the lid if it is null. */
-    fun show(lid: Bitmap?) {
-        picture = lid
+    /** Shows the lid of this skin, or removes the lid if the id is null. */
+    fun show(skinId: String?) {
+        if (skinId != pictureId) {
+            pictureId = skinId
+            picture = skinId?.let { Skin.loadLid(activity, it) }
+        }
         update()
     }
 
@@ -77,7 +85,8 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
             return
         }
         if (current != null) {
-            current.setContentView(view(current, lid))
+            // Only touch the cover screen when the picture really changed
+            lidView?.let { if (it.drawable == null || it.tag !== lid) it.show(lid) }
             return
         }
         val info = area ?: return
@@ -96,12 +105,21 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
         }
     }
 
+    private fun ImageView.show(lid: Bitmap) {
+        tag = lid
+        setImageBitmap(lid)
+    }
+
     private fun view(session: WindowAreaSessionPresenter, lid: Bitmap) =
         ImageView(session.context).apply {
             setBackgroundColor(Color.BLACK)
             scaleType = ImageView.ScaleType.CENTER_CROP
-            setImageBitmap(lid)
-            keepScreenOn = true
+            show(lid)
+            // A still picture: ask for the slowest refresh, so the cover screen costs little
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                requestedFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_LOW
+            }
+            lidView = this
         }
 
     override fun onSessionStarted(session: WindowAreaSessionPresenter) {
@@ -109,11 +127,13 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
         this.session = session
         val lid = picture
         if (lid == null) session.close() else session.setContentView(view(session, lid))
+
     }
 
     override fun onSessionEnded(t: Throwable?) {
         starting = false
         session = null
+        lidView = null
         t?.let { Log.error("[CoverLid] Ended: ${it.message}") }
     }
 

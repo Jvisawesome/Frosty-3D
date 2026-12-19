@@ -141,7 +141,14 @@ class Skin private constructor(
 
         /** The closed lid, for the cover screen */
         fun loadLid(context: Context, id: String): Bitmap? = try {
-            context.assets.open("$DIRECTORY/$id/lid.webp").use { BitmapFactory.decodeStream(it) }
+            context.assets.open("$DIRECTORY/$id/lid.webp").use {
+                // Opaque, so half the memory of the usual format is enough
+                BitmapFactory.decodeStream(
+                    it,
+                    null,
+                    BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.RGB_565 }
+                )
+            }
         } catch (e: IOException) {
             null
         }
