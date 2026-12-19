@@ -73,6 +73,7 @@ import org.citra.citra_emu.display.editor.LayoutBackground
 import org.citra.citra_emu.display.editor.LayoutEditorView
 import org.citra.citra_emu.display.editor.LayoutGeometry
 import org.citra.citra_emu.display.editor.ScreenBox
+import org.citra.citra_emu.display.skin.CoverLid
 import org.citra.citra_emu.display.skin.Skin
 import org.citra.citra_emu.display.skin.SkinPickerDialog
 import org.citra.citra_emu.display.skin.SkinStore
@@ -530,6 +531,7 @@ class EmulationFragment :
                             ViewUtils.hideView(binding.loadingIndicator)
                             ViewUtils.showView(binding.surfaceInputOverlay)
                             binding.skinDisplay.gameStarted = true
+                            updateCoverLid()
                             binding.inGameMenu.menu.findItem(R.id.menu_emulation_savestates)
                                 .setVisible(NativeLibrary.getSavestateInfo() != null)
                             binding.inGameMenu.menu.findItem(
@@ -565,6 +567,7 @@ class EmulationFragment :
         LayoutBackground.notifyChanged()
         if (NativeLibrary.isRunning()) {
             emulationState.unpause()
+            updateCoverLid()
 
             // If the overlay is enabled, we need to update the position if changed
             val position = activeSettings.get(IntSetting.PERFORMANCE_OVERLAY_POSITION)
@@ -1299,6 +1302,22 @@ class EmulationFragment :
         popupMenu.show()
     }
 
+    /** Shows the lid of the current skin on the cover screen, if wanted and possible. */
+    private fun updateCoverLid() {
+        val activity = activity as? EmulationActivity ?: return
+        if (!isAdded) return
+        val id = if (CoverLid.isWanted(activity) && CustomLayoutStore.isActive) {
+            SkinStore.selectedId(
+                requireContext(),
+                binding.surfaceEmulation.width,
+                binding.surfaceEmulation.height
+            )
+        } else {
+            null
+        }
+        activity.coverLid.show(id?.let { Skin.loadLid(requireContext(), it) })
+    }
+
     private fun openLayoutEditor() {
         val width = binding.surfaceEmulation.width
         val height = binding.surfaceEmulation.height
@@ -1390,14 +1409,28 @@ class EmulationFragment :
             val width = binding.surfaceEmulation.width
             val height = binding.surfaceEmulation.height
             if (SkinStore.available(requireContext(), width, height) == null) return
+            val activity = requireActivity() as EmulationActivity
             SkinPickerDialog(
                 requireContext(),
-                SkinStore.selectedId(requireContext(), width, height)
+                SkinStore.selectedId(requireContext(), width, height),
+                CoverLid.isWanted(activity),
+                { wanted ->
+                    CoverLid.setWanted(activity, wanted)
+                    if (wanted && !activity.coverLid.isSupported) {
+                        Toast.makeText(
+                            requireContext(),
+                            R.string.skin_lid_unsupported,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                    updateCoverLid()
+                }
             ) { id ->
                 val skin = Skin.open(requireContext(), id, width, height) ?: return@SkinPickerDialog
                 CustomLayoutStore.apply(skin.topScreen, skin.bottomScreen)
                 LayoutBackground.useSkin(requireContext(), width, height, id)
                 closeLayoutEditor(true)
+                updateCoverLid()
             }.show()
         }
 

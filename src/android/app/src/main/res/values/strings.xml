@@ -547,6 +547,9 @@
     <string name="skin_picker_title">Console skins</string>
     <string name="skin_picker_subtitle">Real buttons, a moving Circle Pad and a live status display, all built in.</string>
     <string name="skin_picker_current">In use</string>
+    <string name="skin_lid_title">Lid on the cover screen</string>
+    <string name="skin_lid_description">Shows the closed console on the back while unfolded. Test feature, uses more battery.</string>
+    <string name="skin_lid_unsupported">This phone doesn\'t let apps use the cover screen while unfolded.</string>
     <string name="skin_buttons_fixed">The skin already places its own buttons. Only extra ones can be moved.</string>
     <string name="skin_speed_normal">Normal</string>
     <string name="skin_speed_unlimited">No limit</string>

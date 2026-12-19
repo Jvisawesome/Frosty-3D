@@ -139,6 +139,13 @@ class Skin private constructor(
             listOf(Entry(LAVENDER_SLATE, "Lavender Slate", ""))
         }.also { entries = it }
 
+        /** The closed lid, for the cover screen */
+        fun loadLid(context: Context, id: String): Bitmap? = try {
+            context.assets.open("$DIRECTORY/$id/lid.webp").use { BitmapFactory.decodeStream(it) }
+        } catch (e: IOException) {
+            null
+        }
+
         /** The small picture shown in the picker */
         fun loadThumbnail(context: Context, id: String): Bitmap? = try {
             context.assets.open("$DIRECTORY/$id/thumb.webp").use { BitmapFactory.decodeStream(it) }
