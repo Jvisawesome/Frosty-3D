@@ -111,12 +111,40 @@ class Skin private constructor(
         null
     }
 
+    /** A skin as listed in the picker */
+    class Entry(val id: String, val name: String, val family: String)
+
     companion object {
         const val DIRECTORY = "skins"
         const val LAVENDER_SLATE = "lavender_slate"
         private const val MAX_STRETCH = 1.02f
 
         private val descriptions = HashMap<String, JSONObject>()
+        private var entries: List<Entry>? = null
+
+        /** All built-in skins, in the order they are offered. */
+        fun catalog(context: Context): List<Entry> = entries ?: try {
+            val list = JSONArray(
+                context.assets.open("$DIRECTORY/index.json").bufferedReader().use { it.readText() }
+            )
+            (0 until list.length()).map {
+                val item = list.getJSONObject(it)
+                Entry(item.getString("id"), item.getString("name"), item.optString("family"))
+            }
+        } catch (e: IOException) {
+            Log.error("[Skin] Can't read the list of skins: ${e.message}")
+            listOf(Entry(LAVENDER_SLATE, "Lavender Slate", ""))
+        } catch (e: JSONException) {
+            Log.error("[Skin] Can't read the list of skins: ${e.message}")
+            listOf(Entry(LAVENDER_SLATE, "Lavender Slate", ""))
+        }.also { entries = it }
+
+        /** The small picture shown in the picker */
+        fun loadThumbnail(context: Context, id: String): Bitmap? = try {
+            context.assets.open("$DIRECTORY/$id/thumb.webp").use { BitmapFactory.decodeStream(it) }
+        } catch (e: IOException) {
+            null
+        }
 
         /** Returns null if the skin isn't made for a surface of this shape. */
         fun open(context: Context, id: String, width: Int, height: Int): Skin? = try {

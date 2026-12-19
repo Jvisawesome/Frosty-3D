@@ -1,0 +1,12 @@
+[
+ {"id":"lavender_slate","name":"Lavender Slate","family":"Frosty original"},
+ {"id":"red_xl","name":"Red","family":"3DS XL"},
+ {"id":"blue_xl","name":"Blue","family":"3DS XL"},
+ {"id":"pink_white_xl","name":"Pink & White","family":"3DS XL"},
+ {"id":"cosmo_black","name":"Cosmo Black","family":"3DS"},
+ {"id":"aqua_blue","name":"Aqua Blue","family":"3DS"},
+ {"id":"midnight_purple","name":"Midnight Purple","family":"3DS"},
+ {"id":"pearl_white","name":"Pearl White","family":"3DS"},
+ {"id":"black_turquoise_2ds_xl","name":"Black & Turquoise","family":"New 2DS XL"},
+ {"id":"white_orange_2ds_xl","name":"White & Orange","family":"New 2DS XL"}
+]

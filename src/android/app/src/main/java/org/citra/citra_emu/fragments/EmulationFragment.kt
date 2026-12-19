@@ -73,6 +73,8 @@ import org.citra.citra_emu.display.editor.LayoutBackground
 import org.citra.citra_emu.display.editor.LayoutEditorView
 import org.citra.citra_emu.display.editor.LayoutGeometry
 import org.citra.citra_emu.display.editor.ScreenBox
+import org.citra.citra_emu.display.skin.Skin
+import org.citra.citra_emu.display.skin.SkinPickerDialog
 import org.citra.citra_emu.display.skin.SkinStore
 import org.citra.citra_emu.features.input.Hotkey
 import org.citra.citra_emu.features.settings.model.BooleanSetting
@@ -1387,10 +1389,16 @@ class EmulationFragment :
         override fun onUseSkin() {
             val width = binding.surfaceEmulation.width
             val height = binding.surfaceEmulation.height
-            val skin = SkinStore.available(requireContext(), width, height) ?: return
-            CustomLayoutStore.apply(skin.topScreen, skin.bottomScreen)
-            LayoutBackground.useSkin(requireContext(), width, height)
-            closeLayoutEditor(true)
+            if (SkinStore.available(requireContext(), width, height) == null) return
+            SkinPickerDialog(
+                requireContext(),
+                SkinStore.selectedId(requireContext(), width, height)
+            ) { id ->
+                val skin = Skin.open(requireContext(), id, width, height) ?: return@SkinPickerDialog
+                CustomLayoutStore.apply(skin.topScreen, skin.bottomScreen)
+                LayoutBackground.useSkin(requireContext(), width, height, id)
+                closeLayoutEditor(true)
+            }.show()
         }
 
         override fun onEditButtons() {

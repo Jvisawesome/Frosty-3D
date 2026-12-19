@@ -543,7 +543,10 @@
     <string name="layout_editor_shape_free">Shape: Free</string>
     <string name="layout_editor_center_horizontally">Center horizontally</string>
     <string name="layout_editor_center_vertically">Center vertically</string>
-    <string name="layout_editor_use_skin">Use Lavender Slate skin</string>
+    <string name="layout_editor_use_skin">Choose a console skin</string>
+    <string name="skin_picker_title">Console skins</string>
+    <string name="skin_picker_subtitle">Real buttons, a moving Circle Pad and a live status display, all built in.</string>
+    <string name="skin_picker_current">In use</string>
     <string name="skin_buttons_fixed">The skin already places its own buttons. Only extra ones can be moved.</string>
     <string name="skin_speed_normal">Normal</string>
     <string name="skin_speed_unlimited">No limit</string>

@@ -49,7 +49,9 @@ object LayoutBackground {
     /** Changes whenever a different picture is stored. 0 if there is none. */
     fun stamp(context: Context, width: Int, height: Int) =
         if (SkinStore.selected(context, width, height) != null) {
-            SKIN_STAMP
+            // Different for every skin, so switching skins reloads the picture
+            SKIN_STAMP - (SkinStore.selectedId(context, width, height)?.hashCode() ?: 0)
+                .toLong().and(0x7fffffff)
         } else {
             file(context, sizeName(width, height)).lastModified()
         }
@@ -96,8 +98,8 @@ object LayoutBackground {
     }
 
     /** Uses the built-in skin for this size, instead of the user's own picture. */
-    fun useSkin(context: Context, width: Int, height: Int) {
-        SkinStore.select(context, width, height)
+    fun useSkin(context: Context, width: Int, height: Int, id: String) {
+        SkinStore.select(context, width, height, id)
         notifyChanged()
     }
 

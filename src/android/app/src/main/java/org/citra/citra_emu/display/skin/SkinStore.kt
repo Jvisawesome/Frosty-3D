@@ -25,6 +25,14 @@ object SkinStore {
             Skin.open(context, Skin.LAVENDER_SLATE, width, height)
         }
 
+    /** The id of the skin used for this size, or null. */
+    fun selectedId(context: Context, width: Int, height: Int): String? =
+        if (width <= 0 || height <= 0) {
+            null
+        } else {
+            preferences(context).getString(key(width, height), null)
+        }
+
     fun selected(context: Context, width: Int, height: Int): Skin? {
         if (width <= 0 || height <= 0) return null
         val id = preferences(context).getString(key(width, height), null) ?: return null
@@ -36,9 +44,9 @@ object SkinStore {
         return cached
     }
 
-    fun select(context: Context, width: Int, height: Int) {
+    fun select(context: Context, width: Int, height: Int, id: String) {
         preferences(context).edit()
-            .putString(key(width, height), Skin.LAVENDER_SLATE)
+            .putString(key(width, height), id)
             .apply()
     }
 
