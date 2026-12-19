@@ -38,7 +38,7 @@ fl=np.full_like(X,-99);cx,cy,R=W/2,HINGE*.47,118
 for k in range(6):
     a=np.pi/3*k+np.pi/2;c,s=np.cos(a),np.sin(a);pt=lambda u,v:(cx+u*c-v*s,cy+u*s+v*c)
     for p1,p2 in(((0,0),(R,0)),((R*.5,0),(R*.74,R*.24)),((R*.5,0),(R*.74,-R*.24))): fl=np.maximum(fl,seg(*pt(*p1),*pt(*p2),7))
-Hm+=2.2*np.clip((fl+1.5)/3,0,1)
+# no emblem: the XL lid only has the two cameras
 # flake in the paint
 fk=np.clip(N1-1.9,0,1);alb*=(1+P['flake']*fk)[...,None]
 Hl=gf(Hm,.6*S)+N1*.02*(1-P['gloss'])
