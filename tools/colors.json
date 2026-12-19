@@ -122,11 +122,11 @@
   "deck": "#18181B",
   "btn": "#3C3C41",
   "face": "#343439",
-  "letter": "#D8D8DC",
-  "label": "#8A8A91",
-  "icon": "#C1C1C7",
+  "letter": "#4FDCCD",
+  "label": "#3FB8AC",
+  "icon": "#4FDCCD",
   "lr": "#E2FBF8",
-  "cap": "#5D5D63"
+  "cap": "#1FA89C"
  },
  "White_Orange_2DS_XL": {
   "shell": "#F07A2B",
@@ -135,10 +135,10 @@
   "deck": "#E9E8EB",
   "btn": "#D4D3D8",
   "face": "#D0CFD4",
-  "letter": "#6E6C75",
-  "label": "#7E7C85",
-  "icon": "#5F5D66",
+  "letter": "#E0661A",
+  "label": "#D9661F",
+  "icon": "#E0661A",
   "lr": "#FFF2E8",
-  "cap": "#CAC9CE"
+  "cap": "#EE7428"
  }
 }
