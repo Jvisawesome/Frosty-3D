@@ -15,18 +15,18 @@ rng=np.random.default_rng(3)
 N1=gf(rng.standard_normal((H*S,W*S)).astype(np.float32),.62*S);N1/=N1.std()
 base=col(P['shell'])
 alb=np.zeros((H*S,W*S,3),np.float32)+base;gloss=np.full((H*S,W*S),P['gloss'],np.float32)
-HINGE=H-150
+HINGE=150  # the hinge is along the top; the lid below it
 # lid shape: a gentle dome, a soft bevel to the edges and to the hinge gap
-lid=rr(0,0,W,HINGE-8,96)
-Hm=np.where(lid>0,10*np.sqrt(1-np.clip(1-lid/38,0,1)**2)-((X-W/2)/W)**2*14-((Y-HINGE/2)/H)**2*10,-6)
+LT=HINGE+8;lid=rr(0,LT,W,H-LT,96)
+Hm=np.where(lid>0,10*np.sqrt(1-np.clip(1-lid/38,0,1)**2)-((X-W/2)/W)**2*14-((Y-(LT+H)/2)/H)**2*10,-6)
 # hinge barrel at the bottom
-q=np.clip((Y-(HINGE+66))/66,-1,1);hb=rr(70,HINGE+4,W-140,124,62)
+q=np.clip((Y-86)/66,-1,1);hb=rr(70,24,W-140,124,62)
 Hm=np.where(hb>0,-2+10*np.sqrt(1-q**2),Hm);alb=mix(alb,alb*.82,aa(hb)[...,None])
 alb=mix(alb*.42,alb,np.maximum(aa(lid),aa(hb))[...,None])
 # fine inset line around the lid top
-g=rr(46,46,W-92,HINGE-100,64);Hm-=1.4*np.exp(-(g/1.2)**2)
+g=rr(46,LT+46,W-92,H-LT-92,64);Hm-=1.4*np.exp(-(g/1.2)**2)
 # cameras in a dark glossy strip, so they read from a distance
-CY=HINGE-8-156  # next to the hinge, which is on the left once the lid is turned
+CY=H-156  # away from the hinge, which is on the right once the lid is turned
 d=rr(W/2-270,CY-54,540,108,54);Hm=np.where(d>0,Hm-1,Hm);alb=mix(alb,col('#0d0d10'),aa(d)[...,None]);gloss=mix(gloss,.95,aa(d))
 for cx in(W/2-180,W/2+180):
     d=circ(cx,CY,40);Hm=np.where(d>0,Hm-1.5,Hm);alb=mix(alb,col('#5b5b63'),aa(d)[...,None]);gloss=mix(gloss,.8,aa(d))

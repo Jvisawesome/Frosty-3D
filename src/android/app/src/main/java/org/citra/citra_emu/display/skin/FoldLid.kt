@@ -171,7 +171,7 @@ object FoldLid {
             frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
             return
         }
-        // The lid is turned to fit a tall screen, which puts its hinge on the left
+        // The lid is turned to fit a tall screen, which puts its hinge on the right
         val tall = w < h
         val base = lowerHalf(activity)?.let { lower ->
             val turned = Bitmap.createBitmap(
@@ -193,14 +193,15 @@ object FoldLid {
         }
         frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
         // The lid starts upright, its free edge toward the viewer
+        // The hinge is along the top of the lid's picture: on the right once turned to fit
         if (tall) {
-            lid.pivotX = 0f
+            lid.pivotX = w.toFloat()
             lid.pivotY = h / 2f
-            lid.rotationY = 88f * towardViewer(lid, aroundX = false, w, h)
+            lid.rotationY = 88f * towardViewer(lid, aroundX = false, w, h, freeAtEnd = false)
         } else {
             lid.pivotX = w / 2f
-            lid.pivotY = h.toFloat()
-            lid.rotationX = 88f * towardViewer(lid, aroundX = true, w, h)
+            lid.pivotY = 0f
+            lid.rotationX = 88f * towardViewer(lid, aroundX = true, w, h, freeAtEnd = true)
         }
         lid.animate()
             .rotationY(0f)
@@ -285,18 +286,8 @@ object FoldLid {
             FrameLayout.LayoutParams(w, lowerHeight).apply { topMargin = hinge }
         )
         // The lid, lying over the lower half with its hinge at the top
-        // The lid's hinge is at the bottom of its picture: turn it to lie hinge up
-        val lidPicture = Skin.loadLid(activity, lastSkin(activity))?.let {
-            Bitmap.createBitmap(
-                it,
-                0,
-                0,
-                it.width,
-                it.height,
-                Matrix().apply { postRotate(180f) },
-                true
-            )
-        }
+        // The lid's hinge is along the top of its picture, where it meets the lower half
+        val lidPicture = Skin.loadLid(activity, lastSkin(activity))
         val lid = CoverLid.LidView(activity).apply {
             allowTurn = false
             picture = lidPicture
