@@ -12,7 +12,6 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.os.Build
 import android.view.HapticFeedbackConstants
-import android.view.OrientationEventListener
 import android.view.Surface
 import android.view.View
 import android.view.ViewGroup
@@ -50,11 +49,10 @@ object FoldLid {
     private var opening = false
 
     /**
-     * True after opening until the phone is held upright, so the console stays upright even if
-     * the phone was unfolded sideways or upside down
+     * True after opening until folded again, so the console stays upright even if the phone
+     * is turned
      */
     private var holdingUpright = false
-    private var uprightWatch: OrientationEventListener? = null
 
     fun isWanted(activity: Activity) =
         PreferenceManager.getDefaultSharedPreferences(activity).getBoolean(PREFERENCE, true)
@@ -125,23 +123,25 @@ object FoldLid {
     }
 
     /**
-     * The orientation the game screen must keep for now, or null to follow the setting: the
-     * cover screen's while closed, and upright while opening, since the console opens upright.
+     * The orientation for the game screen, given the orientation [setting]: the cover screen's
+     * while closed, and upright while opening, since the console opens upright. After opening,
+     * the console stays upright too, unless a fixed orientation was chosen in the settings.
      */
-    val heldOrientation: Int?
-        get() = closedOrientation
-            ?: if (opening || holdingUpright) {
+    fun orientation(setting: Int): Int = closedOrientation
+        ?: when {
+            opening -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+            holdingUpright && setting == ActivityInfo.SCREEN_ORIENTATION_USER ->
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
-            } else {
-                null
-            }
+            else -> setting
+        }
 
     private fun applyOrientation(activity: Activity) {
         val emulation = activity as? EmulationActivity
         if (emulation != null) {
             emulation.applyOrientationSettings()
         } else {
-            heldOrientation?.let { activity.requestedOrientation = it }
+            activity.requestedOrientation =
+                orientation(ActivityInfo.SCREEN_ORIENTATION_USER)
         }
     }
 
@@ -405,44 +405,13 @@ object FoldLid {
         return if (seen > length) 1f else -1f
     }
 
-    /**
-     * Keeps the console upright until the phone is held so that it is, then lets the screen
-     * follow the orientation setting again.
-     */
+    /** Keeps the console upright until the phone is folded again or the game ends. */
     private fun watchForUpright(activity: Activity) {
-        uprightWatch?.disable()
         holdingUpright = true
         applyOrientation(activity)
-        val watch = object : OrientationEventListener(activity) {
-            override fun onOrientationChanged(angle: Int) {
-                if (angle == ORIENTATION_UNKNOWN || activity.isFinishing) return
-                // The angle the phone is turned by, against the way the screen is drawn
-                @Suppress("DEPRECATION")
-                val rotation = when (activity.windowManager.defaultDisplay.rotation) {
-                    Surface.ROTATION_90 -> 90
-                    Surface.ROTATION_180 -> 180
-                    Surface.ROTATION_270 -> 270
-                    else -> 0
-                }
-                val off = (angle + rotation) % 180
-                if (off < 30 || off > 150) {
-                    stopWatching()
-                    applyOrientation(activity)
-                }
-            }
-        }
-        if (watch.canDetectOrientation()) {
-            uprightWatch = watch
-            watch.enable()
-        } else {
-            holdingUpright = false
-            applyOrientation(activity)
-        }
     }
 
     private fun stopWatching() {
-        uprightWatch?.disable()
-        uprightWatch = null
         holdingUpright = false
     }
 
