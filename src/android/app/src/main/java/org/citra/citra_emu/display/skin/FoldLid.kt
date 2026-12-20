@@ -180,7 +180,7 @@ object FoldLid {
                 0,
                 lower.width,
                 lower.height,
-                Matrix().apply { postRotate(if (tall) -90f else 180f) },
+                Matrix().apply { postRotate(if (tall) 90f else 0f) },
                 true
             )
             CoverLid.LidView(activity).apply {
