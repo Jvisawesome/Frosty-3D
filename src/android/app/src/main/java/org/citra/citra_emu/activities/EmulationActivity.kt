@@ -414,7 +414,9 @@ class EmulationActivity : AppCompatActivity() {
     }
 
     fun applyOrientationSettings() {
-        requestedOrientation = CitraSettings.activeSettings.get(IntSetting.ORIENTATION_OPTION)
+        // A closed console keeps the way it was folded
+        requestedOrientation = FoldLid.closedOrientation
+            ?: CitraSettings.activeSettings.get(IntSetting.ORIENTATION_OPTION)
     }
 
     // Gets button presses

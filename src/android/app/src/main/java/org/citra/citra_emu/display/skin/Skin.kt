@@ -160,6 +160,24 @@ class Skin private constructor(
             null
         }
 
+        /** Opens the skin at the size it was drawn at. */
+        fun openAtOwnSize(context: Context, id: String): Skin? = try {
+            val json = descriptions.getOrPut(id) {
+                JSONObject(
+                    context.assets.open("$DIRECTORY/$id/skin.json")
+                        .bufferedReader()
+                        .use { it.readText() }
+                )
+            }
+            Skin(id, json.getInt("width"), json.getInt("height"), json)
+        } catch (e: IOException) {
+            Log.error("[Skin] Can't open $id: ${e.message}")
+            null
+        } catch (e: JSONException) {
+            Log.error("[Skin] Can't read $id: ${e.message}")
+            null
+        }
+
         /** Returns null if the skin isn't made for a surface of this shape. */
         fun open(context: Context, id: String, width: Int, height: Int): Skin? = try {
             val json = descriptions.getOrPut(id) {

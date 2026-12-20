@@ -5,10 +5,13 @@
 package org.citra.citra_emu.display.skin
 
 import android.app.Activity
+import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Matrix
 import android.os.Build
 import android.view.HapticFeedbackConstants
+import android.view.Surface
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -20,6 +23,7 @@ import android.widget.ImageView
 import androidx.preference.PreferenceManager
 import kotlin.math.roundToInt
 import org.citra.citra_emu.NativeLibrary
+import org.citra.citra_emu.activities.EmulationActivity
 
 /**
  * Folding the phone closes the console: the cover screen shows the lid and the game goes to
@@ -78,59 +82,136 @@ object FoldLid {
         if (isClosed) NativeLibrary.setShellClosed(false)
         isClosed = false
         wasOpen = null
+        closedOrientation = null
     }
 
-    private fun lidView(activity: Activity, turn: Boolean): Pair<FrameLayout, CoverLid.LidView> {
-        val frame = FrameLayout(activity).apply {
-            setBackgroundColor(Color.BLACK)
-            // The lid takes every touch, like a closed console
-            isClickable = true
-            isFocusable = true
+    /** The orientation the cover screen keeps while the console is closed, or null if open. */
+    var closedOrientation: Int? = null
+        private set
+
+    private fun lockOrientation(activity: Activity) {
+        if (closedOrientation == null) {
+            val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                activity.display?.rotation ?: Surface.ROTATION_0
+            } else {
+                @Suppress("DEPRECATION")
+                activity.windowManager.defaultDisplay.rotation
+            }
+            closedOrientation = when (rotation) {
+                Surface.ROTATION_90 -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                Surface.ROTATION_180 -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT
+                Surface.ROTATION_270 -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
+                else -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            }
         }
-        val lid = CoverLid.LidView(activity).apply {
-            allowTurn = turn
-            picture = Skin.loadLid(activity, lastSkin(activity))
-            cameraDistance = 12000 * resources.displayMetrics.density
-        }
-        frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
-        activity.addContentView(frame, ViewGroup.LayoutParams(MATCH, MATCH))
-        return frame to lid
+        closedOrientation?.let { activity.requestedOrientation = it }
+    }
+
+    private fun unlockOrientation(activity: Activity) {
+        closedOrientation = null
+        (activity as? EmulationActivity)?.applyOrientationSettings()
+    }
+
+    private fun frame(activity: Activity) = FrameLayout(activity).apply {
+        setBackgroundColor(Color.BLACK)
+        // The lid takes every touch, like a closed console
+        isClickable = true
+        isFocusable = true
+    }
+
+    private fun lid(activity: Activity, turn: Boolean) = CoverLid.LidView(activity).apply {
+        allowTurn = turn
+        picture = Skin.loadLid(activity, lastSkin(activity))
+        cameraDistance = 12000 * resources.displayMetrics.density
     }
 
     private fun closeLid(activity: Activity, animate: Boolean = true) {
         isClosed = true
         NativeLibrary.setShellClosed(true)
+        lockOrientation(activity)
         // A closed console doesn't keep its screen on
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        val (frame, lid) = lidView(activity, turn = true)
-        if (!animate) return
-        lid.rotationY = -85f
-        lid.post {
-            // The lid swings shut around its hinge, which is at the side when the lid is turned
-            // to fit the cover screen, and shuts with a small click
-            val turned = lid.width < lid.height
-            if (turned) {
-                lid.pivotX = 0f
-                lid.pivotY = lid.height / 2f
-            } else {
-                lid.rotationY = 0f
-                lid.rotationX = 85f
-                lid.pivotX = lid.width / 2f
-                lid.pivotY = lid.height.toFloat()
-            }
-            lid.animate()
-                .rotationY(0f)
-                .rotationX(0f)
-                .setDuration(460)
-                .setInterpolator(DecelerateInterpolator(1.6f))
-                .withEndAction { haptic(lid) }
-                .start()
+        val frame = frame(activity)
+        activity.addContentView(frame, ViewGroup.LayoutParams(MATCH, MATCH))
+        val lid = lid(activity, turn = true)
+        if (!animate) {
+            frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
+            return
         }
+        frame.post { closeLikeAConsole(activity, frame, lid) }
+    }
+
+    /**
+     * The console closes the way a DS does: its lower half lies on the screen, and the lid,
+     * with the cameras, folds down around the hinge onto it and shuts with a small click.
+     */
+    private fun closeLikeAConsole(activity: Activity, frame: FrameLayout, lid: CoverLid.LidView) {
+        val w = frame.width
+        val h = frame.height
+        if (w == 0 || h == 0) {
+            frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
+            return
+        }
+        // The lid is turned to fit a tall screen, which puts its hinge on the left
+        val tall = w < h
+        lowerHalf(activity)?.let { lower ->
+            val turned = Bitmap.createBitmap(
+                lower,
+                0,
+                0,
+                lower.width,
+                lower.height,
+                Matrix().apply { postRotate(if (tall) -90f else 180f) },
+                true
+            )
+            frame.addView(
+                CoverLid.LidView(activity).apply {
+                    allowTurn = false
+                    picture = turned
+                },
+                FrameLayout.LayoutParams(MATCH, MATCH)
+            )
+        }
+        frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
+        if (tall) {
+            lid.pivotX = 0f
+            lid.pivotY = h / 2f
+            lid.rotationY = -88f
+        } else {
+            lid.pivotX = w / 2f
+            lid.pivotY = h.toFloat()
+            lid.rotationX = -88f
+        }
+        lid.alpha = 0f
+        lid.animate()
+            .rotationY(0f)
+            .rotationX(0f)
+            .alpha(1f)
+            .setDuration(620)
+            // Wait for the cover screen to turn on, so the fold can be seen
+            .setStartDelay(450)
+            .setInterpolator(AccelerateInterpolator(1.5f))
+            .withEndAction {
+                haptic(lid)
+                // Only the lid is seen now
+                while (frame.childCount > 1) frame.removeViewAt(0)
+            }
+            .start()
+    }
+
+    /** The lower half of the console, with the controls, at the skin's own size. */
+    private fun lowerHalf(activity: Activity): Bitmap? {
+        val skin = Skin.openAtOwnSize(activity, lastSkin(activity)) ?: return null
+        val inside = skin.loadBackground(activity) ?: return null
+        val hinge = ((skin.topScreen.y + skin.topScreen.height + skin.bottomScreen.y) / 2)
+            .coerceIn(inside.height / 4, inside.height * 3 / 4)
+        return Bitmap.createBitmap(inside, 0, hinge, inside.width, inside.height - hinge)
     }
 
     private fun openLid(activity: Activity) {
         isClosed = false
         NativeLibrary.setShellClosed(false)
+        unlockOrientation(activity)
         val frame = FrameLayout(activity).apply {
             setBackgroundColor(Color.BLACK)
             isClickable = true

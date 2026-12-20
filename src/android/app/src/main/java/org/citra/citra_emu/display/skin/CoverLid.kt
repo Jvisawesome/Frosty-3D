@@ -41,6 +41,8 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
     private var pictureId: String? = null
     private var lidView: LidView? = null
     private var starting = false
+    private var retries = 0
+    private val retry = Runnable { update() }
 
     init {
         controller?.let { controller ->
@@ -75,6 +77,7 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
             pictureId = skinId
             picture = skinId?.let { Skin.loadLid(activity, it) }
         }
+        retries = 0
         update()
     }
 
@@ -90,8 +93,18 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
             lidView?.let { if (it.picture !== lid) it.show(lid) }
             return
         }
-        val info = area ?: return
-        if (starting || status != WindowAreaCapability.Status.WINDOW_AREA_STATUS_AVAILABLE) return
+        val info = area
+        if (info == null ||
+            status != WindowAreaCapability.Status.WINDOW_AREA_STATUS_AVAILABLE
+        ) {
+            // Right after unfolding, the cover screen takes a moment to become available
+            if (retries++ < 20) {
+                activity.window.decorView.removeCallbacks(retry)
+                activity.window.decorView.postDelayed(retry, 500)
+            }
+            return
+        }
+        if (starting) return
         starting = true
         try {
             controller?.presentContentOnWindowArea(
