@@ -2,7 +2,7 @@ import numpy as np, sys, os, json
 from scipy.ndimage import gaussian_filter as gf
 from PIL import Image
 P=json.loads(os.environ['SKIN']);OUT=sys.argv[1]
-W,H=1248,1972;S=2
+W,H=1972,1248;S=2
 Y,X=np.mgrid[0:H*S,0:W*S].astype(np.float32);X=(X+.5)/S;Y=(Y+.5)/S
 def col(hx): return np.array([int(hx[i:i+2],16)/255 for i in(1,3,5)],np.float32)**2.2
 def rr(x,y,ww,hh,r):
@@ -25,12 +25,13 @@ Hm=np.where(hb>0,-2+10*np.sqrt(1-q**2),Hm);alb=mix(alb,alb*.82,aa(hb)[...,None])
 alb=mix(alb*.42,alb,np.maximum(aa(lid),aa(hb))[...,None])
 # fine inset line around the lid top
 g=rr(46,46,W-92,HINGE-100,64);Hm-=1.4*np.exp(-(g/1.2)**2)
-# cameras and the light between them
+# cameras in a dark glossy strip, so they read from a distance
+d=rr(W/2-270,102,540,108,54);Hm=np.where(d>0,Hm-1,Hm);alb=mix(alb,col('#0d0d10'),aa(d)[...,None]);gloss=mix(gloss,.95,aa(d))
 for cx in(W/2-180,W/2+180):
-    d=circ(cx,200,44);Hm=np.where(d>0,Hm-1.5,Hm);alb=mix(alb,col('#2a2a30'),aa(d)[...,None]);gloss=mix(gloss,.8,aa(d))
-    d=circ(cx,200,31);Hm=np.where(d>0,Hm-3,Hm);alb=mix(alb,col('#050507'),aa(d)[...,None]);gloss=mix(gloss,1,aa(d))
-    d=circ(cx-8,192,8);alb=mix(alb,col('#3a4660'),(aa(d)*.6)[...,None])
-d=circ(W/2,200,7);alb=mix(alb,col('#1d2230'),aa(d)[...,None])
+    d=circ(cx,156,40);Hm=np.where(d>0,Hm-1.5,Hm);alb=mix(alb,col('#5b5b63'),aa(d)[...,None]);gloss=mix(gloss,.8,aa(d))
+    d=circ(cx,156,28);Hm=np.where(d>0,Hm-3,Hm);alb=mix(alb,col('#050507'),aa(d)[...,None]);gloss=mix(gloss,1,aa(d))
+    d=circ(cx-8,148,8);alb=mix(alb,col('#3a4660'),(aa(d)*.6)[...,None])
+d=circ(W/2,156,7);alb=mix(alb,col('#2a3550'),aa(d)[...,None])
 # embossed snowflake
 def seg(x1,y1,x2,y2,r):
     vx,vy=x2-x1,y2-y1;t=np.clip(((X-x1)*vx+(Y-y1)*vy)/(vx*vx+vy*vy),0,1);return r-np.hypot(X-x1-t*vx,Y-y1-t*vy)

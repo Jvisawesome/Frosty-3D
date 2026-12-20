@@ -592,10 +592,22 @@ class EmulationFragment :
     }
 
     override fun onPause() {
-        if (NativeLibrary.isRunning()) {
+        // With the lid on the cover screen, Android can briefly pause the game's screen while it
+        // is still in front of you. Keep playing then; onStop pauses when the game is really hidden.
+        val lidShowing = (activity as? EmulationActivity)?.coverLid?.isShowing == true
+        if (NativeLibrary.isRunning() && !lidShowing) {
             emulationState.pause()
         }
         super.onPause()
+    }
+
+    override fun onStop() {
+        if (::emulationState.isInitialized && NativeLibrary.isRunning() &&
+            !emulationState.isPaused
+        ) {
+            emulationState.pause()
+        }
+        super.onStop()
     }
 
     override fun onDestroyView() {

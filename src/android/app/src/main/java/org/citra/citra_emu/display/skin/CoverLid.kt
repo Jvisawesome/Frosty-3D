@@ -8,7 +8,6 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
 import android.view.View
-import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -40,7 +39,7 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
     private var session: WindowAreaSessionPresenter? = null
     private var picture: Bitmap? = null
     private var pictureId: String? = null
-    private var lidView: ImageView? = null
+    private var lidView: LidView? = null
     private var starting = false
 
     init {
@@ -62,6 +61,8 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
     private val status
         get() = area?.getCapability(WindowAreaCapability.Operation.OPERATION_PRESENT_ON_AREA)
             ?.status
+
+    val isShowing get() = session != null
 
     /** False if this phone never lets apps draw on its other screen. */
     val isSupported
@@ -86,7 +87,7 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
         }
         if (current != null) {
             // Only touch the cover screen when the picture really changed
-            lidView?.let { if (it.drawable == null || it.tag !== lid) it.show(lid) }
+            lidView?.let { if (it.picture !== lid) it.show(lid) }
             return
         }
         val info = area ?: return
@@ -105,22 +106,47 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
         }
     }
 
-    private fun ImageView.show(lid: Bitmap) {
-        tag = lid
-        setImageBitmap(lid)
+    private fun LidView.show(lid: Bitmap) {
+        picture = lid
     }
 
     private fun view(session: WindowAreaSessionPresenter, lid: Bitmap) =
-        ImageView(session.context).apply {
-            setBackgroundColor(Color.BLACK)
-            scaleType = ImageView.ScaleType.CENTER_CROP
+        LidView(session.context).apply {
             show(lid)
+            isFocusable = false
             // A still picture: ask for the slowest refresh, so the cover screen costs little
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
                 requestedFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_LOW
             }
             lidView = this
         }
+
+    /** Fills the screen with the lid, turned to match the way the screen is held. */
+    class LidView(context: android.content.Context) : View(context) {
+        private val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+        private val matrix = android.graphics.Matrix()
+
+        var picture: Bitmap? = null
+            set(value) {
+                field = value
+                invalidate()
+            }
+
+        override fun onDraw(canvas: android.graphics.Canvas) {
+            canvas.drawColor(Color.BLACK)
+            val lid = picture ?: return
+            val turn = (width > height) != (lid.width > lid.height)
+            val w = if (turn) lid.height else lid.width
+            val h = if (turn) lid.width else lid.height
+            val scale = maxOf(width / w.toFloat(), height / h.toFloat())
+            matrix.reset()
+            matrix.postTranslate(-lid.width / 2f, -lid.height / 2f)
+            if (turn) matrix.postRotate(90f)
+            matrix.postScale(scale, scale)
+            matrix.postTranslate(width / 2f, height / 2f)
+            canvas.drawBitmap(lid, matrix, paint)
+        }
+    }
 
     override fun onSessionStarted(session: WindowAreaSessionPresenter) {
         starting = false

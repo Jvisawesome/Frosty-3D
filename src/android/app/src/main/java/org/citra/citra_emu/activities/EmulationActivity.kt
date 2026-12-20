@@ -277,7 +277,7 @@ class EmulationActivity : AppCompatActivity() {
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
-        enableFullscreenImmersive()
+        if (hasFocus) enableFullscreenImmersive()
         super.onWindowFocusChanged(hasFocus)
     }
 
@@ -381,8 +381,7 @@ class EmulationActivity : AppCompatActivity() {
 
     private fun enableFullscreenImmersive() {
         val attributes = window.attributes
-
-        attributes.layoutInDisplayCutoutMode =
+        val cutoutMode =
             if (!CutoutUtil.isExpanded(this)) {
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -391,8 +390,13 @@ class EmulationActivity : AppCompatActivity() {
             } else {
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
-
-        window.attributes = attributes
+        // Setting the attributes lays the window out again, which interrupts the game.
+        // With the lid on the cover screen, focus moves back and forth often, so only do it
+        // when something changes.
+        if (attributes.layoutInDisplayCutoutMode != cutoutMode) {
+            attributes.layoutInDisplayCutoutMode = cutoutMode
+            window.attributes = attributes
+        }
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
