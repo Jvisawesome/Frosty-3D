@@ -4,12 +4,15 @@
 
 package org.citra.citra_emu.display.skin
 
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Matrix
+import android.graphics.RenderEffect
+import android.graphics.Shader
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.Surface
@@ -336,11 +339,69 @@ object FoldLid {
             val lidHeight = upperHeight.coerceAtMost(lowerHeight)
             val up = 90f * towardViewer(lid, aroundX = true, w, lidHeight, freeAtEnd = true)
             top.rotationX = 90f * towardViewer(top, aroundX = true, w, upperHeight)
+            openWithHinge(frame) { swingOpen(lid, up, top, frame, activity) }
+        }
+    }
+
+    /**
+     * Follows the hinge while the phone opens: the console is blurred while the phone is barely
+     * open and sharpens as it opens, then [swing] plays once it is open far enough. Without a
+     * hinge sensor, the swing plays after a moment, once the inner screen is on.
+     */
+    private fun openWithHinge(frame: FrameLayout, swing: () -> Unit) {
+        var swung = false
+        var current = 0f
+        var watch: HingeWatch? = null
+        val maxBlur = OPEN_BLUR_DP * frame.resources.displayMetrics.density
+        fun blur(amount: Float) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+            frame.setRenderEffect(
+                if (amount <= 0.01f) {
+                    null
+                } else {
+                    val r = amount * maxBlur
+                    RenderEffect.createBlurEffect(r, r, Shader.TileMode.CLAMP)
+                }
+            )
+        }
+        fun go() {
+            if (swung) return
+            swung = true
+            watch?.stop()
+            // Whatever blur is left clears as the lid lifts
+            ValueAnimator.ofFloat(current, 0f).apply {
+                duration = 260
+                addUpdateListener { blur(it.animatedValue as Float) }
+                start()
+            }
+            swing()
+        }
+        val hinge = HingeWatch(frame.context) { angle ->
+            if (swung) return@HingeWatch
+            val amount = ((OPEN_ANGLE - angle) / (OPEN_ANGLE - OPEN_BLUR_FROM)).coerceIn(0f, 1f)
+            current = amount
+            blur(amount)
+            if (angle >= OPEN_ANGLE) go()
+        }
+        if (hinge.isAvailable) {
+            watch = hinge
+            hinge.start()
+        }
+        // Never wait long: some phones turn the inner screen on only once it is fully open
+        frame.postDelayed({ go() }, if (hinge.isAvailable) 900L else 350L)
+    }
+
+    private fun swingOpen(
+        lid: CoverLid.LidView,
+        up: Float,
+        top: ImageView,
+        frame: FrameLayout,
+        activity: Activity
+    ) {
+        run {
             lid.animate()
                 .rotationX(up)
                 .setDuration(300)
-                // Wait for the inner screen to turn on, so the opening can be seen
-                .setStartDelay(350)
                 .withStartAction { haptic(lid) }
                 .setInterpolator(AccelerateInterpolator(1.2f))
                 .withEndAction {
@@ -430,4 +491,11 @@ object FoldLid {
     }
 
     private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+
+    /** Once open this far, in degrees, the lid swings up */
+    private const val OPEN_ANGLE = 110f
+
+    /** Opened this little, the console is fully blurred */
+    private const val OPEN_BLUR_FROM = 20f
+    private const val OPEN_BLUR_DP = 22f
 }

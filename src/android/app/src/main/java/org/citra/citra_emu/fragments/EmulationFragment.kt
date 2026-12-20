@@ -74,6 +74,7 @@ import org.citra.citra_emu.display.editor.LayoutEditorView
 import org.citra.citra_emu.display.editor.LayoutGeometry
 import org.citra.citra_emu.display.editor.ScreenBox
 import org.citra.citra_emu.display.skin.CoverLid
+import org.citra.citra_emu.display.skin.FoldBlur
 import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.display.skin.Skin
 import org.citra.citra_emu.display.skin.SkinPickerDialog
@@ -100,6 +101,8 @@ import org.citra.citra_emu.viewmodel.EmulationViewModel
 class EmulationFragment :
     Fragment(),
     SurfaceHolder.Callback {
+    private var foldBlur: FoldBlur? = null
+
     private val preferences: SharedPreferences
         get() = PreferenceManager.getDefaultSharedPreferences(CitraApplication.appContext)
 
@@ -533,6 +536,7 @@ class EmulationFragment :
                             ViewUtils.showView(binding.surfaceInputOverlay)
                             binding.skinDisplay.gameStarted = true
                             updateCoverLid()
+                            startFoldBlur()
                             binding.inGameMenu.menu.findItem(R.id.menu_emulation_savestates)
                                 .setVisible(NativeLibrary.getSavestateInfo() != null)
                             binding.inGameMenu.menu.findItem(
@@ -569,6 +573,7 @@ class EmulationFragment :
         if (NativeLibrary.isRunning()) {
             emulationState.unpause()
             updateCoverLid()
+            startFoldBlur()
 
             // If the overlay is enabled, we need to update the position if changed
             val position = activeSettings.get(IntSetting.PERFORMANCE_OVERLAY_POSITION)
@@ -603,6 +608,7 @@ class EmulationFragment :
     }
 
     override fun onStop() {
+        foldBlur?.stop()
         if (::emulationState.isInitialized && NativeLibrary.isRunning() &&
             !emulationState.isPaused
         ) {
@@ -1313,6 +1319,18 @@ class EmulationFragment :
             }
         }
         popupMenu.show()
+    }
+
+    /** Blurs the game as the phone folds shut, following the hinge, on the inner screen. */
+    private fun startFoldBlur() {
+        val activity = activity ?: return
+        if (!isAdded || !FoldLid.isWanted(activity)) return
+        if (resources.configuration.smallestScreenWidthDp < 600) return
+        val blur = foldBlur ?: FoldBlur(
+            binding.surfaceEmulation,
+            listOf(binding.layoutBackground, binding.skinDisplay, binding.surfaceInputOverlay)
+        ).also { foldBlur = it }
+        blur.start()
     }
 
     /** Shows the lid of the current skin on the cover screen, if wanted and possible. */
