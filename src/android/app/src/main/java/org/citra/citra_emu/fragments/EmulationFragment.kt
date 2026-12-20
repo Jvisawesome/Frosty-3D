@@ -1862,6 +1862,8 @@ class EmulationFragment :
         Log.debug("[EmulationFragment] Surface changed. Resolution: " + width + "x" + height)
         context?.let { CustomLayoutStore.onSurfaceSize(it, width, height) }
         emulationState.newSurface(holder.surface)
+        // The skin, and so the lid, depends on the size: after unfolding it is only known now
+        if (NativeLibrary.isRunning()) binding.surfaceEmulation.post { updateCoverLid() }
     }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {

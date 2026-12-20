@@ -84,6 +84,10 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
     private fun update() {
         val lid = picture
         val current = session
+        Log.info(
+            "[CoverLid] update lid=${lid != null} session=${current != null} " +
+                "area=${area != null} status=$status starting=$starting retries=$retries"
+        )
         if (lid == null) {
             current?.close()
             return
@@ -175,6 +179,7 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
     }
 
     override fun onSessionStarted(session: WindowAreaSessionPresenter) {
+        Log.info("[CoverLid] session started")
         starting = false
         this.session = session
         val lid = picture
