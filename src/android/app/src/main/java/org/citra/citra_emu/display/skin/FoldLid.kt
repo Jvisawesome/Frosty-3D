@@ -173,7 +173,7 @@ object FoldLid {
         }
         // The lid is turned to fit a tall screen, which puts its hinge on the left
         val tall = w < h
-        lowerHalf(activity)?.let { lower ->
+        val base = lowerHalf(activity)?.let { lower ->
             val turned = Bitmap.createBitmap(
                 lower,
                 0,
@@ -183,13 +183,13 @@ object FoldLid {
                 Matrix().apply { postRotate(if (tall) -90f else 180f) },
                 true
             )
-            frame.addView(
-                CoverLid.LidView(activity).apply {
-                    allowTurn = false
-                    picture = turned
-                },
-                FrameLayout.LayoutParams(MATCH, MATCH)
-            )
+            CoverLid.LidView(activity).apply {
+                allowTurn = false
+                picture = turned
+                // Hidden until the lid starts to fold
+                alpha = 0f
+                frame.addView(this, FrameLayout.LayoutParams(MATCH, MATCH))
+            }
         }
         frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
         // The lid starts upright, its free edge toward the viewer
@@ -202,15 +202,14 @@ object FoldLid {
             lid.pivotY = h.toFloat()
             lid.rotationX = 88f * towardViewer(lid, aroundX = true, w, h)
         }
-        lid.alpha = 0f
         lid.animate()
             .rotationY(0f)
             .rotationX(0f)
-            .alpha(1f)
             .setDuration(620)
             // Wait for the cover screen to turn on, so the fold can be seen
             .setStartDelay(450)
             .setInterpolator(AccelerateInterpolator(1.5f))
+            .withStartAction { base?.animate()?.alpha(1f)?.setDuration(120)?.start() }
             .withEndAction {
                 haptic(lid)
                 // Only the lid is seen now
