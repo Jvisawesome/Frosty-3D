@@ -114,9 +114,21 @@ object FoldLid {
         closedOrientation?.let { activity.requestedOrientation = it }
     }
 
-    private fun unlockOrientation(activity: Activity) {
-        closedOrientation = null
-        (activity as? EmulationActivity)?.applyOrientationSettings()
+    /**
+     * The orientation the game screen must keep for now, or null to follow the setting: the
+     * cover screen's while closed, and upright while opening, since the console opens upright.
+     */
+    val heldOrientation: Int?
+        get() = closedOrientation
+            ?: if (opening) ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT else null
+
+    private fun applyOrientation(activity: Activity) {
+        val emulation = activity as? EmulationActivity
+        if (emulation != null) {
+            emulation.applyOrientationSettings()
+        } else {
+            heldOrientation?.let { activity.requestedOrientation = it }
+        }
     }
 
     private fun frame(activity: Activity) = FrameLayout(activity).apply {
@@ -219,11 +231,14 @@ object FoldLid {
     private fun openLid(activity: Activity) {
         isClosed = false
         opening = true
+        closedOrientation = null
         NativeLibrary.setShellClosed(false)
-        if (closedOrientation != null) {
-            unlockOrientation(activity)
-            // The screen is about to be made again in the other orientation: open on that one
-            if (turnsAfterUnlock(activity)) return
+        applyOrientation(activity)
+        // The screen is about to be made again upright: open on that one
+        if (activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            // Hide the sideways screen until then
+            activity.addContentView(frame(activity), ViewGroup.LayoutParams(MATCH, MATCH))
+            return
         }
         val frame = FrameLayout(activity).apply {
             setBackgroundColor(Color.BLACK)
@@ -235,6 +250,7 @@ object FoldLid {
             val inside = skin?.loadBackground(activity)
             if (skin == null || inside == null) {
                 opening = false
+                applyOrientation(activity)
                 frame.animate().alpha(0f).setDuration(300).withEndAction { remove(frame) }.start()
                 return@post
             }
@@ -333,6 +349,7 @@ object FoldLid {
                                 .withEndAction {
                                     opening = false
                                     remove(frame)
+                                    applyOrientation(activity)
                                 }
                                 .start()
                         }
@@ -377,23 +394,6 @@ object FoldLid {
         val seen = hypot(edge[2] - edge[0], edge[3] - edge[1])
         // A nearer edge looks longer
         return if (seen > length) 1f else -1f
-    }
-
-    /** True if the orientation setting doesn't allow the way the screen is now. */
-    private fun turnsAfterUnlock(activity: Activity): Boolean {
-        val landscape = activity.resources.configuration.orientation ==
-            Configuration.ORIENTATION_LANDSCAPE
-        return when (activity.requestedOrientation) {
-            ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,
-            ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE,
-            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE,
-            ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE -> !landscape
-            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,
-            ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT,
-            ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT,
-            ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT -> landscape
-            else -> false
-        }
     }
 
     private fun remove(view: View) {
