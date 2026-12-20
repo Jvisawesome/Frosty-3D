@@ -5,6 +5,7 @@
 package org.citra.citra_emu.display.skin
 
 import android.app.Activity
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
 import android.view.HapticFeedbackConstants
@@ -13,8 +14,11 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
+import android.widget.ImageView
 import androidx.preference.PreferenceManager
+import kotlin.math.roundToInt
 import org.citra.citra_emu.NativeLibrary
 
 /**
@@ -100,17 +104,25 @@ object FoldLid {
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val (frame, lid) = lidView(activity, turn = true)
         if (!animate) return
-        frame.alpha = 0f
-        lid.scaleX = 1.12f
-        lid.scaleY = 1.12f
+        lid.rotationY = -85f
         lid.post {
-            // The lid comes down and settles, with a small click when it shuts
-            frame.animate().alpha(1f).setDuration(180).start()
+            // The lid swings shut around its hinge, which is at the side when the lid is turned
+            // to fit the cover screen, and shuts with a small click
+            val turned = lid.width < lid.height
+            if (turned) {
+                lid.pivotX = 0f
+                lid.pivotY = lid.height / 2f
+            } else {
+                lid.rotationY = 0f
+                lid.rotationX = 85f
+                lid.pivotX = lid.width / 2f
+                lid.pivotY = lid.height.toFloat()
+            }
             lid.animate()
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(420)
-                .setInterpolator(DecelerateInterpolator(2f))
+                .rotationY(0f)
+                .rotationX(0f)
+                .setDuration(460)
+                .setInterpolator(DecelerateInterpolator(1.6f))
                 .withEndAction { haptic(lid) }
                 .start()
         }
@@ -119,26 +131,104 @@ object FoldLid {
     private fun openLid(activity: Activity) {
         isClosed = false
         NativeLibrary.setShellClosed(false)
-        val (frame, lid) = lidView(activity, turn = false)
+        val frame = FrameLayout(activity).apply {
+            setBackgroundColor(Color.BLACK)
+            isClickable = true
+        }
+        activity.addContentView(frame, ViewGroup.LayoutParams(MATCH, MATCH))
+        frame.post {
+            val skin = Skin.open(activity, lastSkin(activity), frame.width, frame.height)
+            val inside = skin?.loadBackground(activity)
+            if (skin == null || inside == null) {
+                frame.animate().alpha(0f).setDuration(300).withEndAction { remove(frame) }.start()
+                return@post
+            }
+            openLikeAConsole(activity, frame, skin, inside)
+        }
+    }
+
+    /**
+     * The console opens the way a DS does: the lid lies folded over the lower half, swings up
+     * around the hinge, and turns into the upper half with its screens. Then the game fades in.
+     */
+    private fun openLikeAConsole(
+        activity: Activity,
+        frame: FrameLayout,
+        skin: Skin,
+        inside: Bitmap
+    ) {
+        val w = frame.width
+        val h = frame.height
+        val hinge = ((skin.topScreen.y + skin.topScreen.height + skin.bottomScreen.y) / 2f)
+            .roundToInt()
+            .coerceIn(h / 4, h * 3 / 4)
+        val upperHeight = hinge
+        val lowerHeight = h - hinge
+        val scaled = Bitmap.createScaledBitmap(inside, w, h, true)
+        val upper = Bitmap.createBitmap(scaled, 0, 0, w, upperHeight)
+        val lower = Bitmap.createBitmap(scaled, 0, hinge, w, lowerHeight)
+        val depth = 12000 * activity.resources.displayMetrics.density
+
+        // The lower half, uncovered as the lid lifts
+        frame.addView(
+            ImageView(activity).apply { setImageBitmap(lower) },
+            FrameLayout.LayoutParams(w, lowerHeight).apply { topMargin = hinge }
+        )
+        // The lid, lying over the lower half with its hinge at the top
+        val lid = CoverLid.LidView(activity).apply {
+            allowTurn = false
+            picture = Skin.loadLid(activity, lastSkin(activity))
+            cameraDistance = depth
+        }
+        frame.addView(
+            lid,
+            FrameLayout.LayoutParams(w, upperHeight.coerceAtMost(lowerHeight)).apply {
+                topMargin = hinge
+            }
+        )
+        // The upper half, which the lid becomes once it has passed upright
+        val top = ImageView(activity).apply {
+            setImageBitmap(upper)
+            cameraDistance = depth
+            rotationX = -90f
+            visibility = View.INVISIBLE
+        }
+        frame.addView(top, FrameLayout.LayoutParams(w, upperHeight))
+
         lid.post {
-            // The lid swings up around its hinge at the bottom and away, showing the console
-            lid.pivotX = lid.width / 2f
-            lid.pivotY = lid.height.toFloat()
+            lid.pivotX = w / 2f
+            lid.pivotY = 0f
+            top.pivotX = w / 2f
+            top.pivotY = upperHeight.toFloat()
             haptic(lid)
             lid.animate()
-                .rotationX(88f)
-                .alpha(0f)
-                .setStartDelay(120)
-                .setDuration(520)
-                .setInterpolator(AccelerateInterpolator(1.4f))
-                .start()
-            frame.animate()
-                .alpha(0f)
-                .setStartDelay(260)
-                .setDuration(420)
-                .withEndAction { (frame.parent as? ViewGroup)?.removeView(frame) }
+                .rotationX(90f)
+                .setDuration(260)
+                .setStartDelay(80)
+                .setInterpolator(AccelerateInterpolator(1.2f))
+                .withEndAction {
+                    lid.visibility = View.INVISIBLE
+                    top.visibility = View.VISIBLE
+                    top.animate()
+                        .rotationX(0f)
+                        .setDuration(380)
+                        .setInterpolator(OvershootInterpolator(0.6f))
+                        .withEndAction {
+                            // The screens light up: the game shows through
+                            frame.animate()
+                                .alpha(0f)
+                                .setDuration(320)
+                                .withEndAction { remove(frame) }
+                                .start()
+                        }
+                        .start()
+                }
                 .start()
         }
+    }
+
+    private fun remove(view: View) {
+        (view.parent as? ViewGroup)?.removeView(view)
     }
 
     private fun haptic(view: View) {
