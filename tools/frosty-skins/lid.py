@@ -26,12 +26,13 @@ alb=mix(alb*.42,alb,np.maximum(aa(lid),aa(hb))[...,None])
 # fine inset line around the lid top
 g=rr(46,46,W-92,HINGE-100,64);Hm-=1.4*np.exp(-(g/1.2)**2)
 # cameras in a dark glossy strip, so they read from a distance
-d=rr(W/2-270,102,540,108,54);Hm=np.where(d>0,Hm-1,Hm);alb=mix(alb,col('#0d0d10'),aa(d)[...,None]);gloss=mix(gloss,.95,aa(d))
+CY=HINGE-8-156  # next to the hinge, which is on the left once the lid is turned
+d=rr(W/2-270,CY-54,540,108,54);Hm=np.where(d>0,Hm-1,Hm);alb=mix(alb,col('#0d0d10'),aa(d)[...,None]);gloss=mix(gloss,.95,aa(d))
 for cx in(W/2-180,W/2+180):
-    d=circ(cx,156,40);Hm=np.where(d>0,Hm-1.5,Hm);alb=mix(alb,col('#5b5b63'),aa(d)[...,None]);gloss=mix(gloss,.8,aa(d))
-    d=circ(cx,156,28);Hm=np.where(d>0,Hm-3,Hm);alb=mix(alb,col('#050507'),aa(d)[...,None]);gloss=mix(gloss,1,aa(d))
-    d=circ(cx-8,148,8);alb=mix(alb,col('#3a4660'),(aa(d)*.6)[...,None])
-d=circ(W/2,156,7);alb=mix(alb,col('#2a3550'),aa(d)[...,None])
+    d=circ(cx,CY,40);Hm=np.where(d>0,Hm-1.5,Hm);alb=mix(alb,col('#5b5b63'),aa(d)[...,None]);gloss=mix(gloss,.8,aa(d))
+    d=circ(cx,CY,28);Hm=np.where(d>0,Hm-3,Hm);alb=mix(alb,col('#050507'),aa(d)[...,None]);gloss=mix(gloss,1,aa(d))
+    d=circ(cx-8,CY-8,8);alb=mix(alb,col('#3a4660'),(aa(d)*.6)[...,None])
+d=circ(W/2,CY,7);alb=mix(alb,col('#2a3550'),aa(d)[...,None])
 # embossed snowflake
 def seg(x1,y1,x2,y2,r):
     vx,vy=x2-x1,y2-y1;t=np.clip(((X-x1)*vx+(Y-y1)*vy)/(vx*vx+vy*vy),0,1);return r-np.hypot(X-x1-t*vx,Y-y1-t*vy)
