@@ -248,8 +248,8 @@ endif()
 # Use ccache if the user requests it, or if NDK_CCACHE is set on Android
 # =======================================================================
 if (NOT $ENV{NDK_CCACHE} EQUAL "")
-    set(CMAKE_C_COMPILER_LAUNCHER ${NDK_CCACHE})
-    set(CMAKE_CXX_COMPILER_LAUNCHER ${NDK_CCACHE})
+    set(CMAKE_C_COMPILER_LAUNCHER $ENV{NDK_CCACHE})
+    set(CMAKE_CXX_COMPILER_LAUNCHER $ENV{NDK_CCACHE})
 elseif (ENABLE_CCACHE)
     find_program(CCACHE_BINARY ccache)
     if (CCACHE_BINARY)

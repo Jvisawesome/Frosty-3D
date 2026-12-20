@@ -20,6 +20,8 @@ jobs:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_COMPILERCHECK: content
       CCACHE_SLOPPINESS: time_macros
+      CCACHE_MAXSIZE: 2G
+      CCACHE_BASEDIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -55,6 +57,7 @@ jobs:
           ./gradlew assembleVanillaRelease
           mkdir -p "${GITHUB_WORKSPACE}/out"
           cp app/build/outputs/apk/vanilla/release/*.apk "${GITHUB_WORKSPACE}/out/Frosty3D.apk"
+          ccache -s || true
         env:
           ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
