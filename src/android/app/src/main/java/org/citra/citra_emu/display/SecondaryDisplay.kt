@@ -25,6 +25,8 @@ import org.citra.citra_emu.utils.Log
 class SecondaryDisplay(val context: Context) : DisplayManager.DisplayListener {
 
     companion object {
+        /** Display.FLAG_REAR, which the SDK hides */
+        private const val FLAG_REAR = 1 shl 13
 
         private var sharedVd: VirtualDisplay? = null
 
@@ -107,7 +109,13 @@ class SecondaryDisplay(val context: Context) : DisplayManager.DisplayListener {
             val isPresentable = (it.flags and Display.FLAG_PRESENTATION) != 0 &&
                 (it.flags and Display.FLAG_PRIVATE == 0)
 
+            // The cover screen of a foldable shows up here while it shows the lid
+            // (dual screen mode). It changes state often, and following it made the
+            // game's second picture restart about every second, which stuttered the game.
+            val isRearDisplay = (it.flags and FLAG_REAR) != 0
+
             isPresentable &&
+                !isRearDisplay &&
                 it.displayId != currentDisplayId &&
                 it.name != "HiddenDisplay" &&
                 it.state == Display.STATE_ON &&
