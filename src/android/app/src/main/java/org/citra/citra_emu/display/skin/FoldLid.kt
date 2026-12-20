@@ -12,6 +12,7 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.os.Build
 import android.view.HapticFeedbackConstants
+import android.view.OrientationEventListener
 import android.view.Surface
 import android.view.View
 import android.view.ViewGroup
@@ -48,6 +49,13 @@ object FoldLid {
     /** True from unfolding until the opening has been seen */
     private var opening = false
 
+    /**
+     * True after opening until the phone is held upright, so the console stays upright even if
+     * the phone was unfolded sideways or upside down
+     */
+    private var holdingUpright = false
+    private var uprightWatch: OrientationEventListener? = null
+
     fun isWanted(activity: Activity) =
         PreferenceManager.getDefaultSharedPreferences(activity).getBoolean(PREFERENCE, true)
 
@@ -77,6 +85,7 @@ object FoldLid {
         when {
             // Also when the screen was made again while opening, for example to turn it
             open && (isClosed || opening) -> openLid(activity)
+            open && holdingUpright -> watchForUpright(activity)
             // Still folded, but the screen was made again (for example after turning the phone)
             !open && isClosed -> closeLid(activity, animate = false)
             !open && gameRunning && previous == true && isWanted(activity) -> closeLid(activity)
@@ -88,6 +97,7 @@ object FoldLid {
         if (isClosed) NativeLibrary.setShellClosed(false)
         isClosed = false
         opening = false
+        stopWatching()
         wasOpen = null
         closedOrientation = null
     }
@@ -120,7 +130,11 @@ object FoldLid {
      */
     val heldOrientation: Int?
         get() = closedOrientation
-            ?: if (opening) ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT else null
+            ?: if (opening || holdingUpright) {
+                ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+            } else {
+                null
+            }
 
     private fun applyOrientation(activity: Activity) {
         val emulation = activity as? EmulationActivity
@@ -145,6 +159,7 @@ object FoldLid {
     }
 
     private fun closeLid(activity: Activity, animate: Boolean = true) {
+        stopWatching()
         isClosed = true
         NativeLibrary.setShellClosed(true)
         lockOrientation(activity)
@@ -250,7 +265,7 @@ object FoldLid {
             val inside = skin?.loadBackground(activity)
             if (skin == null || inside == null) {
                 opening = false
-                applyOrientation(activity)
+                watchForUpright(activity)
                 frame.animate().alpha(0f).setDuration(300).withEndAction { remove(frame) }.start()
                 return@post
             }
@@ -339,7 +354,7 @@ object FoldLid {
                                 .withEndAction {
                                     opening = false
                                     remove(frame)
-                                    applyOrientation(activity)
+                                    watchForUpright(activity)
                                 }
                                 .start()
                         }
@@ -384,6 +399,47 @@ object FoldLid {
         val seen = hypot(edge[2] - edge[0], edge[3] - edge[1])
         // A nearer edge looks longer
         return if (seen > length) 1f else -1f
+    }
+
+    /**
+     * Keeps the console upright until the phone is held so that it is, then lets the screen
+     * follow the orientation setting again.
+     */
+    private fun watchForUpright(activity: Activity) {
+        uprightWatch?.disable()
+        holdingUpright = true
+        applyOrientation(activity)
+        val watch = object : OrientationEventListener(activity) {
+            override fun onOrientationChanged(angle: Int) {
+                if (angle == ORIENTATION_UNKNOWN || activity.isFinishing) return
+                // The angle the phone is turned by, against the way the screen is drawn
+                @Suppress("DEPRECATION")
+                val rotation = when (activity.windowManager.defaultDisplay.rotation) {
+                    Surface.ROTATION_90 -> 90
+                    Surface.ROTATION_180 -> 180
+                    Surface.ROTATION_270 -> 270
+                    else -> 0
+                }
+                val off = (angle + rotation) % 180
+                if (off < 30 || off > 150) {
+                    stopWatching()
+                    applyOrientation(activity)
+                }
+            }
+        }
+        if (watch.canDetectOrientation()) {
+            uprightWatch = watch
+            watch.enable()
+        } else {
+            holdingUpright = false
+            applyOrientation(activity)
+        }
+    }
+
+    private fun stopWatching() {
+        uprightWatch?.disable()
+        uprightWatch = null
+        holdingUpright = false
     }
 
     private fun remove(view: View) {
