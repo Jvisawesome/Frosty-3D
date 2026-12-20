@@ -143,11 +143,11 @@ class FoldBlur(
     }
 
     companion object {
-        /** Below this angle the blur starts, above the angles used to play half folded */
-        private const val START = 75f
+        /** Below this angle the blur starts: as soon as the phone begins to close */
+        private const val START = 165f
 
         /** At this angle the blur is strongest */
-        private const val END = 15f
+        private const val END = 70f
 
         private const val MAX_BLUR_DP = 28f
         private const val MAX_DIM = 0.55f

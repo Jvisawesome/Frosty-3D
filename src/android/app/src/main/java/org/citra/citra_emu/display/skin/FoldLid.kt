@@ -388,7 +388,7 @@ object FoldLid {
             hinge.start()
         }
         // Never wait long: some phones turn the inner screen on only once it is fully open
-        frame.postDelayed({ go() }, if (hinge.isAvailable) 900L else 350L)
+        frame.postDelayed({ go() }, if (hinge.isAvailable) 600L else 350L)
     }
 
     private fun swingOpen(
@@ -493,9 +493,9 @@ object FoldLid {
     private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 
     /** Once open this far, in degrees, the lid swings up */
-    private const val OPEN_ANGLE = 110f
+    private const val OPEN_ANGLE = 60f
 
     /** Opened this little, the console is fully blurred */
-    private const val OPEN_BLUR_FROM = 20f
+    private const val OPEN_BLUR_FROM = 10f
     private const val OPEN_BLUR_DP = 22f
 }
