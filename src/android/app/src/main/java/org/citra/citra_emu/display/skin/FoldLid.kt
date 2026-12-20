@@ -6,6 +6,7 @@ package org.citra.citra_emu.display.skin
 
 import android.app.Activity
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Matrix
@@ -21,6 +22,7 @@ import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.preference.PreferenceManager
+import kotlin.math.hypot
 import kotlin.math.roundToInt
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.activities.EmulationActivity
@@ -42,6 +44,9 @@ object FoldLid {
     /** True while the console is closed by folding */
     var isClosed = false
         private set
+
+    /** True from unfolding until the opening has been seen */
+    private var opening = false
 
     fun isWanted(activity: Activity) =
         PreferenceManager.getDefaultSharedPreferences(activity).getBoolean(PREFERENCE, true)
@@ -70,7 +75,8 @@ object FoldLid {
         val previous = wasOpen
         wasOpen = open
         when {
-            open && isClosed -> openLid(activity)
+            // Also when the screen was made again while opening, for example to turn it
+            open && (isClosed || opening) -> openLid(activity)
             // Still folded, but the screen was made again (for example after turning the phone)
             !open && isClosed -> closeLid(activity, animate = false)
             !open && gameRunning && previous == true && isWanted(activity) -> closeLid(activity)
@@ -81,6 +87,7 @@ object FoldLid {
     fun reset() {
         if (isClosed) NativeLibrary.setShellClosed(false)
         isClosed = false
+        opening = false
         wasOpen = null
         closedOrientation = null
     }
@@ -173,14 +180,15 @@ object FoldLid {
             )
         }
         frame.addView(lid, FrameLayout.LayoutParams(MATCH, MATCH))
+        // The lid starts upright, its free edge toward the viewer
         if (tall) {
             lid.pivotX = 0f
             lid.pivotY = h / 2f
-            lid.rotationY = -88f
+            lid.rotationY = 88f * towardViewer(lid, aroundX = false, w, h)
         } else {
             lid.pivotX = w / 2f
             lid.pivotY = h.toFloat()
-            lid.rotationX = -88f
+            lid.rotationX = 88f * towardViewer(lid, aroundX = true, w, h)
         }
         lid.alpha = 0f
         lid.animate()
@@ -210,8 +218,13 @@ object FoldLid {
 
     private fun openLid(activity: Activity) {
         isClosed = false
+        opening = true
         NativeLibrary.setShellClosed(false)
-        unlockOrientation(activity)
+        if (closedOrientation != null) {
+            unlockOrientation(activity)
+            // The screen is about to be made again in the other orientation: open on that one
+            if (turnsAfterUnlock(activity)) return
+        }
         val frame = FrameLayout(activity).apply {
             setBackgroundColor(Color.BLACK)
             isClickable = true
@@ -221,6 +234,7 @@ object FoldLid {
             val skin = Skin.open(activity, lastSkin(activity), frame.width, frame.height)
             val inside = skin?.loadBackground(activity)
             if (skin == null || inside == null) {
+                opening = false
                 frame.animate().alpha(0f).setDuration(300).withEndAction { remove(frame) }.start()
                 return@post
             }
@@ -256,9 +270,21 @@ object FoldLid {
             FrameLayout.LayoutParams(w, lowerHeight).apply { topMargin = hinge }
         )
         // The lid, lying over the lower half with its hinge at the top
+        // The lid's hinge is at the bottom of its picture: turn it to lie hinge up
+        val lidPicture = Skin.loadLid(activity, lastSkin(activity))?.let {
+            Bitmap.createBitmap(
+                it,
+                0,
+                0,
+                it.width,
+                it.height,
+                Matrix().apply { postRotate(180f) },
+                true
+            )
+        }
         val lid = CoverLid.LidView(activity).apply {
             allowTurn = false
-            picture = Skin.loadLid(activity, lastSkin(activity))
+            picture = lidPicture
             cameraDistance = depth
         }
         frame.addView(
@@ -271,7 +297,6 @@ object FoldLid {
         val top = ImageView(activity).apply {
             setImageBitmap(upper)
             cameraDistance = depth
-            rotationX = -90f
             visibility = View.INVISIBLE
         }
         frame.addView(top, FrameLayout.LayoutParams(w, upperHeight))
@@ -281,11 +306,17 @@ object FoldLid {
             lid.pivotY = 0f
             top.pivotX = w / 2f
             top.pivotY = upperHeight.toFloat()
-            haptic(lid)
+            // Both swing with their free edge toward the viewer, the lid up and the upper half
+            // down from upright
+            val lidHeight = upperHeight.coerceAtMost(lowerHeight)
+            val up = 90f * towardViewer(lid, aroundX = true, w, lidHeight, freeAtEnd = true)
+            top.rotationX = 90f * towardViewer(top, aroundX = true, w, upperHeight)
             lid.animate()
-                .rotationX(90f)
-                .setDuration(260)
-                .setStartDelay(80)
+                .rotationX(up)
+                .setDuration(300)
+                // Wait for the inner screen to turn on, so the opening can be seen
+                .setStartDelay(350)
+                .withStartAction { haptic(lid) }
                 .setInterpolator(AccelerateInterpolator(1.2f))
                 .withEndAction {
                     lid.visibility = View.INVISIBLE
@@ -299,12 +330,69 @@ object FoldLid {
                             frame.animate()
                                 .alpha(0f)
                                 .setDuration(320)
-                                .withEndAction { remove(frame) }
+                                .withEndAction {
+                                    opening = false
+                                    remove(frame)
+                                }
                                 .start()
                         }
                         .start()
                 }
                 .start()
+        }
+    }
+
+    /**
+     * Returns 1 if a positive rotation brings the view's free edge toward the viewer, else -1.
+     * The free edge is the one away from the pivot: the far end when [freeAtEnd] (right or
+     * bottom), otherwise the start (left or top).
+     */
+    private fun towardViewer(
+        view: View,
+        aroundX: Boolean,
+        w: Int,
+        h: Int,
+        freeAtEnd: Boolean = !aroundX
+    ): Float {
+        val oldX = view.rotationX
+        val oldY = view.rotationY
+        if (aroundX) {
+            view.rotationX = 30f
+            view.rotationY = 0f
+        } else {
+            view.rotationY = 30f
+            view.rotationX = 0f
+        }
+        val edge = if (aroundX) {
+            val y = if (freeAtEnd) h.toFloat() else 0f
+            floatArrayOf(0f, y, w.toFloat(), y)
+        } else {
+            val x = if (freeAtEnd) w.toFloat() else 0f
+            floatArrayOf(x, 0f, x, h.toFloat())
+        }
+        val length = if (aroundX) w.toFloat() else h.toFloat()
+        view.matrix.mapPoints(edge)
+        view.rotationX = oldX
+        view.rotationY = oldY
+        val seen = hypot(edge[2] - edge[0], edge[3] - edge[1])
+        // A nearer edge looks longer
+        return if (seen > length) 1f else -1f
+    }
+
+    /** True if the orientation setting doesn't allow the way the screen is now. */
+    private fun turnsAfterUnlock(activity: Activity): Boolean {
+        val landscape = activity.resources.configuration.orientation ==
+            Configuration.ORIENTATION_LANDSCAPE
+        return when (activity.requestedOrientation) {
+            ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,
+            ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE,
+            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE,
+            ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE -> !landscape
+            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,
+            ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT,
+            ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT,
+            ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT -> landscape
+            else -> false
         }
     }
 
