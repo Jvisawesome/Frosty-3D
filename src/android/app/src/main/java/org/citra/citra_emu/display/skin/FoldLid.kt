@@ -63,6 +63,8 @@ object FoldLid {
         wasOpen = open
         when {
             open && isClosed -> openLid(activity)
+            // Still folded, but the screen was made again (for example after turning the phone)
+            !open && isClosed -> closeLid(activity, animate = false)
             !open && gameRunning && previous == true && isWanted(activity) -> closeLid(activity)
         }
     }
@@ -91,12 +93,13 @@ object FoldLid {
         return frame to lid
     }
 
-    private fun closeLid(activity: Activity) {
+    private fun closeLid(activity: Activity, animate: Boolean = true) {
         isClosed = true
         NativeLibrary.setShellClosed(true)
         // A closed console doesn't keep its screen on
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val (frame, lid) = lidView(activity, turn = true)
+        if (!animate) return
         frame.alpha = 0f
         lid.scaleX = 1.12f
         lid.scaleY = 1.12f
