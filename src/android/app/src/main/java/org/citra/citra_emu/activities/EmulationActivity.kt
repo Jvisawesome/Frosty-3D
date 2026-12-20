@@ -35,6 +35,7 @@ import org.citra.citra_emu.databinding.ActivityEmulationBinding
 import org.citra.citra_emu.dialogs.NetPlayDialog
 import org.citra.citra_emu.display.CutoutUtil
 import org.citra.citra_emu.display.skin.CoverLid
+import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.display.ScreenAdjustmentUtil
 import org.citra.citra_emu.display.SecondaryDisplay
 import org.citra.citra_emu.display.editor.LayoutBackground
@@ -144,6 +145,10 @@ class EmulationActivity : AppCompatActivity() {
         binding = ActivityEmulationBinding.inflate(layoutInflater)
         gamepadEventHandler = GamepadEventHandler(screenAdjustmentUtil, this)
         setContentView(binding.root)
+        FoldLid.onActivityCreated(
+            this,
+            savedInstanceState?.getBoolean("isEmulationRunning", false) == true
+        )
 
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.fragment_container) as NavHostFragment
@@ -310,6 +315,7 @@ class EmulationActivity : AppCompatActivity() {
         secondaryDisplayManager.releaseVD()
 
         if (isFinishing) {
+            FoldLid.reset()
             CitraSettings.activeSettings.changeToGlobalContext()
             processGame = null
             NativeLibrary.stopEmulation()

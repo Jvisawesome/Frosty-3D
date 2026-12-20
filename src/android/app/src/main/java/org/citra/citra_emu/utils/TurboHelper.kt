@@ -37,6 +37,8 @@ object TurboHelper {
             toastMessage = context.getString(R.string.turbo_disabled_toast)
         }
 
+        // Fast-forwarded sound is only noise
+        NativeLibrary.setAudioMuted(turboSpeedEnabled)
         EmulationStatus.notifyChanged()
 
         if (showToast) {

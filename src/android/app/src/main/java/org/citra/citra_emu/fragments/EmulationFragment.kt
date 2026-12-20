@@ -74,6 +74,7 @@ import org.citra.citra_emu.display.editor.LayoutEditorView
 import org.citra.citra_emu.display.editor.LayoutGeometry
 import org.citra.citra_emu.display.editor.ScreenBox
 import org.citra.citra_emu.display.skin.CoverLid
+import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.display.skin.Skin
 import org.citra.citra_emu.display.skin.SkinPickerDialog
 import org.citra.citra_emu.display.skin.SkinStore
@@ -1318,7 +1319,7 @@ class EmulationFragment :
     private fun updateCoverLid() {
         val activity = activity as? EmulationActivity ?: return
         if (!isAdded) return
-        val id = if (CoverLid.isWanted(activity) && CustomLayoutStore.isActive) {
+        val skinId = if (CustomLayoutStore.isActive) {
             SkinStore.selectedId(
                 requireContext(),
                 binding.surfaceEmulation.width,
@@ -1327,6 +1328,9 @@ class EmulationFragment :
         } else {
             null
         }
+        skinId?.let { FoldLid.rememberSkin(activity, it) }
+        // Not while the phone is folded: the cover screen is the game's own screen then
+        val id = skinId.takeIf { CoverLid.isWanted(activity) && !FoldLid.isClosed }
         activity.coverLid.show(id)
     }
 
@@ -1436,7 +1440,9 @@ class EmulationFragment :
                         ).show()
                     }
                     updateCoverLid()
-                }
+                },
+                FoldLid.isWanted(activity),
+                { wanted -> FoldLid.setWanted(activity, wanted) }
             ) { id ->
                 val skin = Skin.open(requireContext(), id, width, height) ?: return@SkinPickerDialog
                 CustomLayoutStore.apply(skin.topScreen, skin.bottomScreen)

@@ -246,6 +246,11 @@ object NativeLibrary {
 
     external fun setTemporaryFrameLimit(speed: Double)
 
+    /** Opens or closes the console's lid. Closing it puts the game to sleep. */
+    external fun setShellClosed(closed: Boolean)
+
+    external fun setAudioMuted(muted: Boolean)
+
     external fun disableTemporaryFrameLimit()
 
     external fun playTimeManagerInit()

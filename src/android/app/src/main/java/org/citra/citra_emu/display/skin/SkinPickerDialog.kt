@@ -36,6 +36,8 @@ class SkinPickerDialog(
     private val currentId: String?,
     private val lidWanted: Boolean,
     private val onLidChanged: (Boolean) -> Unit,
+    private val foldWanted: Boolean,
+    private val onFoldChanged: (Boolean) -> Unit,
     private val onPicked: (String) -> Unit
 ) : BottomSheetDialog(context) {
     private val entries = Skin.catalog(context)
@@ -74,53 +76,29 @@ class SkinPickerDialog(
             }
         )
 
-        content.addView(
-            LinearLayout(context).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(16), dp(10), dp(8), dp(10))
-                background = GradientDrawable().apply {
-                    cornerRadius = dp(18).toFloat()
-                    setColor(
-                        MaterialColors.getColor(
-                            context,
-                            MaterialR.attr.colorSurfaceVariant,
-                            Color.DKGRAY
-                        )
-                    )
-                }
-                val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-                texts.addView(
-                    TextView(context).apply {
-                        setText(R.string.skin_lid_title)
-                        TextViewCompat.setTextAppearance(
-                            this,
-                            MaterialR.style.TextAppearance_Material3_TitleSmall
-                        )
-                    }
-                )
-                texts.addView(
-                    TextView(context).apply {
-                        setText(R.string.skin_lid_description)
-                        TextViewCompat.setTextAppearance(
-                            this,
-                            MaterialR.style.TextAppearance_Material3_BodySmall
-                        )
-                        alpha = 0.7f
-                    }
-                )
-                addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-                addView(
-                    MaterialSwitch(context).apply {
-                        isChecked = lidWanted
-                        setOnCheckedChangeListener { _, checked -> onLidChanged(checked) }
-                    }
-                )
-            },
+        val rowParams = {
             LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = dp(14) }
+            ).apply { bottomMargin = dp(10) }
+        }
+        content.addView(
+            switchRow(
+                R.string.skin_fold_title,
+                R.string.skin_fold_description,
+                foldWanted,
+                onFoldChanged
+            ),
+            rowParams()
+        )
+        content.addView(
+            switchRow(
+                R.string.skin_lid_title,
+                R.string.skin_lid_description,
+                lidWanted,
+                onLidChanged
+            ),
+            rowParams().apply { bottomMargin = dp(14) }
         )
 
         val columns = if (context.resources.configuration.screenWidthDp >= 600) 4 else 3
@@ -140,6 +118,54 @@ class SkinPickerDialog(
         setContentView(content)
         behavior.state = BottomSheetBehavior.STATE_EXPANDED
         behavior.skipCollapsed = true
+    }
+
+    private fun switchRow(
+        title: Int,
+        description: Int,
+        checked: Boolean,
+        onChange: (Boolean) -> Unit
+    ) = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(16), dp(10), dp(8), dp(10))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(18).toFloat()
+            setColor(
+                MaterialColors.getColor(
+                    context,
+                    MaterialR.attr.colorSurfaceVariant,
+                    Color.DKGRAY
+                )
+            )
+        }
+        val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(
+            TextView(context).apply {
+                setText(title)
+                TextViewCompat.setTextAppearance(
+                    this,
+                    MaterialR.style.TextAppearance_Material3_TitleSmall
+                )
+            }
+        )
+        texts.addView(
+            TextView(context).apply {
+                setText(description)
+                TextViewCompat.setTextAppearance(
+                    this,
+                    MaterialR.style.TextAppearance_Material3_BodySmall
+                )
+                alpha = 0.7f
+            }
+        )
+        addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(
+            MaterialSwitch(context).apply {
+                isChecked = checked
+                setOnCheckedChangeListener { _, value -> onChange(value) }
+            }
+        )
     }
 
     private class Holder(

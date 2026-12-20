@@ -41,6 +41,8 @@
 #include "core/frontend/applets/default_applets.h"
 #include "core/frontend/camera/factory.h"
 #include "core/hle/service/am/am.h"
+#include "core/hle/service/apt/applet_manager.h"
+#include "core/hle/service/apt/apt.h"
 #include "core/hle/service/fs/archive.h"
 #include "core/hle/service/nfc/nfc.h"
 #include "core/hw/unique_data.h"
@@ -101,6 +103,14 @@ jlong ptm_current_title_id = std::numeric_limits<jlong>::max(); // Arbitrary def
 std::atomic<bool> stop_run{true};
 std::atomic<bool> pause_emulation{false};
 
+// Frosty 3D: the console's lid, driven by folding the phone. Closing it puts the game to sleep
+// the way a 3DS does: the game is asked (SleepQuery), told it is going to sleep (SleepAccepted),
+// and then stopped. Opening it wakes the game again (SleepAwake).
+std::atomic<bool> shell_closed{false};
+enum class ShellState { Open, Querying, Accepted, Asleep };
+ShellState shell_state = ShellState::Open;
+std::chrono::steady_clock::time_point shell_since;
+
 std::mutex paused_mutex;
 std::mutex running_mutex;
 std::condition_variable running_cv;
@@ -151,6 +161,57 @@ static jobject ToJavaCoreError(Core::System::ResultStatus result) {
     return env->GetStaticObjectField(
         core_error_class, env->GetStaticFieldID(core_error_class, name,
                                                 "Lorg/citra/citra_emu/NativeLibrary$CoreError;"));
+}
+
+/// Runs on the emulation thread, between frames.
+static void UpdateShell(Core::System& system) {
+    using namespace std::chrono_literals;
+    const bool closed = shell_closed;
+    if (!closed && shell_state == ShellState::Open) {
+        return;
+    }
+    auto apt = Service::APT::GetModule(system);
+    auto manager = apt ? apt->GetAppletManager() : nullptr;
+    const auto notify = [&](Service::APT::Notification notification) {
+        if (manager) {
+            manager->SendNotificationToAll(notification);
+        }
+    };
+    const auto now = std::chrono::steady_clock::now();
+    if (!closed) {
+        if (shell_state == ShellState::Querying) {
+            notify(Service::APT::Notification::SleepCancelledByOpen);
+        } else {
+            notify(Service::APT::Notification::SleepAwake);
+        }
+        shell_state = ShellState::Open;
+        return;
+    }
+    switch (shell_state) {
+    case ShellState::Open:
+        notify(Service::APT::Notification::SleepQuery);
+        shell_state = ShellState::Querying;
+        shell_since = now;
+        break;
+    case ShellState::Querying:
+        // Give the game a moment to answer, like the system does
+        if (now - shell_since > 150ms) {
+            notify(Service::APT::Notification::SleepAccepted);
+            shell_state = ShellState::Accepted;
+            shell_since = now;
+        }
+        break;
+    case ShellState::Accepted:
+        // ...and to prepare for sleep (stop sound, save state of its own)
+        if (now - shell_since > 300ms) {
+            shell_state = ShellState::Asleep;
+            pause_emulation = true;
+        }
+        break;
+    case ShellState::Asleep:
+        pause_emulation = true;
+        break;
+    }
 }
 
 static bool HandleCoreError(Core::System::ResultStatus result, const std::string& details) {
@@ -399,7 +460,9 @@ static Core::System::ResultStatus RunCitra(const std::string& filepath) {
     system.RegisterCoreLoopThreadId();
 
     // Start running emulation
+    shell_state = ShellState::Open;
     while (!stop_run) {
+        UpdateShell(system);
         if (!pause_emulation) {
             const auto result = system.RunLoop();
             if (result == Core::System::ResultStatus::Success) {
@@ -837,8 +900,29 @@ jboolean JNICALL Java_org_citra_citra_1emu_utils_GpuDriverHelper_isAdrenoGpu(JNI
 }
 
 // TODO(xperia64): ensure these cannot be called in an invalid state (e.g. after StopEmulation)
+void Java_org_citra_citra_1emu_NativeLibrary_setShellClosed([[maybe_unused]] JNIEnv* env,
+                                                            [[maybe_unused]] jobject obj,
+                                                            jboolean closed) {
+    shell_closed = closed;
+    if (!closed) {
+        // Wake the emulation thread, so it can tell the game it was opened
+        pause_emulation = false;
+        running_cv.notify_all();
+    }
+}
+
+void Java_org_citra_citra_1emu_NativeLibrary_setAudioMuted([[maybe_unused]] JNIEnv* env,
+                                                           [[maybe_unused]] jobject obj,
+                                                           jboolean muted) {
+    Settings::values.audio_muted = muted;
+}
+
 void Java_org_citra_citra_1emu_NativeLibrary_unPauseEmulation([[maybe_unused]] JNIEnv* env,
                                                               [[maybe_unused]] jobject obj) {
+    if (shell_closed) {
+        // A closed console stays asleep until it is opened
+        return;
+    }
     pause_emulation = false;
     running_cv.notify_all();
     auto* handler = InputManager::NDKMotionHandler();

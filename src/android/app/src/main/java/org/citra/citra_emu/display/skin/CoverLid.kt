@@ -126,6 +126,9 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
         private val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
         private val matrix = android.graphics.Matrix()
 
+        /** Turns the picture by a quarter if the screen is the other shape than the picture. */
+        var allowTurn = true
+
         var picture: Bitmap? = null
             set(value) {
                 field = value
@@ -135,7 +138,7 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
         override fun onDraw(canvas: android.graphics.Canvas) {
             canvas.drawColor(Color.BLACK)
             val lid = picture ?: return
-            val turn = (width > height) != (lid.width > lid.height)
+            val turn = allowTurn && (width > height) != (lid.width > lid.height)
             val w = if (turn) lid.height else lid.width
             val h = if (turn) lid.width else lid.height
             val scale = maxOf(width / w.toFloat(), height / h.toFloat())
