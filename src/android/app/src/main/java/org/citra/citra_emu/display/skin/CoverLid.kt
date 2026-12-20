@@ -98,7 +98,8 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
             status != WindowAreaCapability.Status.WINDOW_AREA_STATUS_AVAILABLE
         ) {
             // Right after unfolding, the cover screen takes a moment to become available
-            if (retries++ < 20) {
+            if (retries < 40) {
+                retries++
                 activity.window.decorView.removeCallbacks(retry)
                 activity.window.decorView.postDelayed(retry, 500)
             }
@@ -117,6 +118,15 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
             starting = false
             Log.error("[CoverLid] Can't start: ${e.message}")
         }
+    }
+
+    /** Ends the lid when this game screen goes away. */
+    fun release() {
+        activity.window.decorView.removeCallbacks(retry)
+        retries = Int.MAX_VALUE
+        session?.close()
+        session = null
+        lidView = null
     }
 
     private fun LidView.show(lid: Bitmap) {

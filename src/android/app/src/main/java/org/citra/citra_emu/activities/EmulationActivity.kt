@@ -64,7 +64,8 @@ import org.citra.citra_emu.viewmodel.EmulationViewModel
 
 class EmulationActivity : AppCompatActivity() {
     /** The console lid on the cover screen of a foldable */
-    val coverLid by lazy { CoverLid(this) }
+    private val coverLidHolder = lazy { CoverLid(this) }
+    val coverLid by coverLidHolder
 
     var isActivityRecreated = false
     val emulationViewModel: EmulationViewModel by viewModels()
@@ -313,6 +314,8 @@ class EmulationActivity : AppCompatActivity() {
         instance = null
         secondaryDisplayManager.releasePresentation()
         secondaryDisplayManager.releaseVD()
+        // Let go of the cover screen, so the next game screen can show the lid there again
+        if (coverLidHolder.isInitialized()) coverLid.release()
 
         if (isFinishing) {
             FoldLid.reset()
