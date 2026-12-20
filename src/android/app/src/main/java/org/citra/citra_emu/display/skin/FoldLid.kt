@@ -248,6 +248,10 @@ object FoldLid {
         opening = true
         closedOrientation = null
         NativeLibrary.setShellClosed(false)
+        // Turn upright at once, without the screen spinning around
+        activity.window.attributes = activity.window.attributes.apply {
+            rotationAnimation = WindowManager.LayoutParams.ROTATION_ANIMATION_JUMPCUT
+        }
         applyOrientation(activity)
         // The screen is about to be made again upright: open on that one
         if (activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
