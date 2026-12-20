@@ -140,6 +140,8 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
     private fun view(session: WindowAreaSessionPresenter, lid: Bitmap) =
         LidView(session.context).apply {
             show(lid)
+            // The cover screen faces away while the phone is held upside down to play
+            upsideDown = true
             isFocusable = false
             // A still picture: ask for the slowest refresh, so the cover screen costs little
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
@@ -155,6 +157,9 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
 
         /** Turns the picture by a quarter if the screen is the other shape than the picture. */
         var allowTurn = true
+
+        /** Turns the picture over, for a screen that is upside down to the way it is held */
+        var upsideDown = false
 
         var picture: Bitmap? = null
             set(value) {
@@ -172,6 +177,7 @@ class CoverLid(private val activity: AppCompatActivity) : WindowAreaPresentation
             matrix.reset()
             matrix.postTranslate(-lid.width / 2f, -lid.height / 2f)
             if (turn) matrix.postRotate(90f)
+            if (upsideDown) matrix.postRotate(180f)
             matrix.postScale(scale, scale)
             matrix.postTranslate(width / 2f, height / 2f)
             canvas.drawBitmap(lid, matrix, paint)
