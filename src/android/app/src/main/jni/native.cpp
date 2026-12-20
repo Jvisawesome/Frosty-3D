@@ -174,7 +174,7 @@ static void UpdateShell(Core::System& system) {
     auto manager = apt ? apt->GetAppletManager() : nullptr;
     const auto notify = [&](Service::APT::Notification notification) {
         if (manager) {
-            manager->SendNotificationToAll(notification);
+            manager->SendNotification(notification);
         }
     };
     const auto now = std::chrono::steady_clock::now();
