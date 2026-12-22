@@ -24,6 +24,9 @@ class GameInfo(path: String) {
 
     external fun getTitleID(): Long
 
+    /** The product code, such as "CTR-P-AREP", or empty if the file has none */
+    external fun getProductCode(): String
+
     external fun getRegions(): String
 
     external fun getCompany(): String

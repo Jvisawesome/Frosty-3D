@@ -233,6 +233,15 @@ public:
      * @param out_extdata_id Reference to store extdata id into
      * @return ResultStatus result of function
      */
+    /**
+     * Get the product code of the application, such as "CTR-P-AREP"
+     * @param out_product_code Reference to store the product code into
+     * @return ResultStatus result of function
+     */
+    virtual ResultStatus ReadProductCode([[maybe_unused]] std::string& out_product_code) {
+        return ResultStatus::ErrorNotImplemented;
+    }
+
     virtual ResultStatus ReadExtdataId([[maybe_unused]] u64& out_extdata_id) {
         return ResultStatus::ErrorNotImplemented;
     }

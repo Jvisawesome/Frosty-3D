@@ -34,6 +34,7 @@ import org.citra.citra_emu.contracts.OpenFileResultContract
 import org.citra.citra_emu.databinding.ActivityEmulationBinding
 import org.citra.citra_emu.dialogs.NetPlayDialog
 import org.citra.citra_emu.display.CutoutUtil
+import org.citra.citra_emu.display.insert.InsertAnimation
 import org.citra.citra_emu.display.skin.CoverLid
 import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.display.ScreenAdjustmentUtil
@@ -60,6 +61,7 @@ import org.citra.citra_emu.utils.NetPlayManager
 import org.citra.citra_emu.utils.PermissionsHandler
 import org.citra.citra_emu.utils.RefreshRateUtil
 import org.citra.citra_emu.utils.ThemeUtil
+import org.citra.citra_emu.utils.TurboHelper
 import org.citra.citra_emu.viewmodel.EmulationViewModel
 
 class EmulationActivity : AppCompatActivity() {
@@ -150,6 +152,15 @@ class EmulationActivity : AppCompatActivity() {
             this,
             savedInstanceState?.getBoolean("isEmulationRunning", false) == true
         )
+        // A new game: its card goes into the console first, quietly while the game starts
+        val insert = !isActivityRecreated && game != null &&
+            InsertAnimation.isWanted(this) && !FoldLid.isClosed
+        if (insert && game != null) {
+            NativeLibrary.setAudioMuted(true)
+            InsertAnimation.show(this, game) {
+                NativeLibrary.setAudioMuted(TurboHelper.isTurboSpeedEnabled())
+            }
+        }
 
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.fragment_container) as NavHostFragment

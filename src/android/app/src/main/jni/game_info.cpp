@@ -26,6 +26,7 @@ struct GameInfoData {
     bool is_encrypted = false;
     std::string file_type = "";
     bool is_insertable = false;
+    std::string product_code = "";
 };
 
 GameInfoData* GetNewGameInfoData(const std::string& path) {
@@ -71,6 +72,7 @@ GameInfoData* GetNewGameInfoData(const std::string& path) {
     gid->file_type = Loader::GetFileTypeString(loader->GetFileType(), loader->IsFileCompressed(),
                                                loader->IsFileBundle());
     gid->is_insertable = loader->GetFileType() == Loader::FileType::CCI;
+    loader->ReadProductCode(gid->product_code);
 
     return gid;
 }
@@ -136,6 +138,10 @@ jstring Java_org_citra_citra_1emu_model_GameInfo_getCompany(JNIEnv* env, jobject
 
 jlong Java_org_citra_citra_1emu_model_GameInfo_getTitleID(JNIEnv* env, jobject obj) {
     return static_cast<jlong>(GetPointer(env, obj)->title_id);
+}
+
+jstring Java_org_citra_citra_1emu_model_GameInfo_getProductCode(JNIEnv* env, jobject obj) {
+    return ToJString(env, GetPointer(env, obj)->product_code);
 }
 
 jstring Java_org_citra_citra_1emu_model_GameInfo_getRegions(JNIEnv* env, jobject obj) {

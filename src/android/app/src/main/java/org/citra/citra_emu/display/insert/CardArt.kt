@@ -1,0 +1,165 @@
+// Copyright 2026 Citra Emulator Project / Azahar Emulator Project
+// Licensed under GPLv3 or any later version
+// Refer to the LICENSE.txt file included.
+
+package org.citra.citra_emu.display.insert
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.Typeface
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import org.citra.citra_emu.model.Game
+import org.citra.citra_emu.model.GameInfo
+import org.citra.citra_emu.utils.Log
+
+/**
+ * The label for the game card: the real card picture from GameTDB, found by the product code in the
+ * game's header (CTR-P-AREP -> AREP), downloaded once and kept. Without one, a label is drawn from
+ * the game's own icon and title.
+ */
+object CardArt {
+    private const val BASE = "https://art.gametdb.com/3ds/cart"
+
+    /** The label picture, from the phone if it was fetched before. Runs off the main thread. */
+    fun load(context: Context, game: Game): Bitmap {
+        val code = gameCode(game)
+        if (code != null) {
+            val cached = File(cacheDir(context), "$code.png")
+            if (cached.exists()) {
+                BitmapFactory.decodeFile(cached.path)?.let { return label(it) }
+            }
+            download(code)?.let { bytes ->
+                cached.writeBytes(bytes)
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { return label(it) }
+            }
+        }
+        return drawn(game)
+    }
+
+    private fun cacheDir(context: Context) = File(context.filesDir, "card_art").apply { mkdirs() }
+
+    /** The four-letter game code from the product code, such as AREP */
+    private fun gameCode(game: Game): String? = try {
+        val info = GameInfo(game.path)
+        val product = info.getProductCode().trim()
+        val code = product.substringAfterLast('-')
+        code.takeIf { it.length == 4 && it.all { c -> c.isLetterOrDigit() } }
+    } catch (e: Exception) {
+        Log.error("[CardArt] No product code: ${e.message}")
+        null
+    }
+
+    /** GameTDB keeps pictures by region; the code's last letter says which region the game is. */
+    private fun regions(code: String) = when (code.last()) {
+        'E' -> listOf("US", "EN")
+        'P' -> listOf("EN", "US", "DE", "FR", "ES", "IT")
+        'D' -> listOf("DE", "EN")
+        'F' -> listOf("FR", "EN")
+        'S' -> listOf("ES", "EN")
+        'I' -> listOf("IT", "EN")
+        'J' -> listOf("JA")
+        'K' -> listOf("KO")
+        'W' -> listOf("ZH", "ZHTW")
+        'C' -> listOf("ZHCN", "ZH")
+        else -> listOf("EN", "US", "JA")
+    }
+
+    private fun download(code: String): ByteArray? {
+        for (region in regions(code)) {
+            for (ext in listOf("png", "jpg")) {
+                val bytes = fetch("$BASE/$region/$code.$ext")
+                if (bytes != null) return bytes
+            }
+        }
+        return null
+    }
+
+    private fun fetch(url: String): ByteArray? = try {
+        val connection = URL(url).openConnection() as HttpURLConnection
+        connection.connectTimeout = 4000
+        connection.readTimeout = 6000
+        connection.instanceFollowRedirects = true
+        try {
+            if (connection.responseCode ==
+                200
+            ) {
+                connection.inputStream.use { it.readBytes() }
+            } else {
+                null
+            }
+        } finally {
+            connection.disconnect()
+        }
+    } catch (e: Exception) {
+        null
+    }
+
+    /** The label part of a card picture: the picture shows the whole card, label in the middle. */
+    private fun label(card: Bitmap): Bitmap {
+        val w = card.width
+        val h = card.height
+        val crop =
+            Rect((w * .085f).toInt(), (h * .07f).toInt(), (w * .915f).toInt(), (h * .93f).toInt())
+        return Bitmap.createBitmap(card, crop.left, crop.top, crop.width(), crop.height())
+    }
+
+    /** A label drawn from the game's icon and title, in the style of a 3DS card label. */
+    private fun drawn(game: Game): Bitmap {
+        val w = 512
+        val h = 560
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        val icon = game.icon?.let { Bitmap.createBitmap(it, 48, 48, Bitmap.Config.ARGB_8888) }
+        // background: the icon's colours, blurred into a wash
+        if (icon != null) {
+            val wash = Bitmap.createScaledBitmap(
+                Bitmap.createScaledBitmap(icon, 6, 6, true),
+                w,
+                h,
+                true
+            )
+            c.drawBitmap(wash, 0f, 0f, null)
+            c.drawColor(Color.argb(70, 0, 0, 0))
+        } else {
+            val p = Paint()
+            p.shader =
+                LinearGradient(
+                    0f,
+                    0f,
+                    0f,
+                    h.toFloat(),
+                    0xFF4A7FB8.toInt(),
+                    0xFF203550.toInt(),
+                    Shader.TileMode.CLAMP
+                )
+            c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), p)
+        }
+        // the white band along the top of the label
+        c.drawRect(0f, 0f, w.toFloat(), h * .12f, Paint().apply { color = 0xFFF7F7F5.toInt() })
+        icon?.let {
+            val s = w * .5f
+            val dst = RectF((w - s) / 2, h * .2f, (w + s) / 2, h * .2f + s)
+            c.drawBitmap(it, null, dst, Paint(Paint.FILTER_BITMAP_FLAG))
+        }
+        val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            textSize = 40f
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            textAlign = Paint.Align.CENTER
+            setShadowLayer(6f, 0f, 2f, Color.argb(140, 0, 0, 0))
+        }
+        val title = game.title.lineSequence().firstOrNull()?.take(28) ?: ""
+        c.drawText(title, w / 2f, h * .86f, text)
+        return out
+    }
+}

@@ -69,6 +69,9 @@ object FoldLid {
         PreferenceManager.getDefaultSharedPreferences(activity).edit()
             .putString(LAST_SKIN, id).apply()
 
+    /** The skin last used in a game, for drawing its lid or console elsewhere */
+    fun lastSkinId(activity: Activity) = lastSkin(activity)
+
     private fun lastSkin(activity: Activity) =
         PreferenceManager.getDefaultSharedPreferences(activity)
             .getString(LAST_SKIN, Skin.LAVENDER_SLATE) ?: Skin.LAVENDER_SLATE

@@ -547,6 +547,8 @@
     <string name="skin_picker_title">Console skins</string>
     <string name="skin_picker_subtitle">Real buttons, a moving Circle Pad and a live status display, all built in.</string>
     <string name="skin_picker_current">In use</string>
+    <string name="skin_insert_title">Card insert animation</string>
+    <string name="skin_insert_description">Starting a game shows its card going into a console in your skin\'s colours, which then opens into the game.</string>
     <string name="skin_fold_title">Sleep when folded</string>
     <string name="skin_fold_description">Folding the phone closes the console: the cover screen shows the lid and the game sleeps until you open it.</string>
     <string name="skin_lid_title">Lid on the cover screen</string>

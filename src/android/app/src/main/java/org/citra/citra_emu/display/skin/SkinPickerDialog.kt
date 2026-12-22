@@ -38,6 +38,8 @@ class SkinPickerDialog(
     private val onLidChanged: (Boolean) -> Unit,
     private val foldWanted: Boolean,
     private val onFoldChanged: (Boolean) -> Unit,
+    private val insertWanted: Boolean,
+    private val onInsertChanged: (Boolean) -> Unit,
     private val onPicked: (String) -> Unit
 ) : BottomSheetDialog(context) {
     private val entries = Skin.catalog(context)
@@ -82,6 +84,15 @@ class SkinPickerDialog(
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = dp(10) }
         }
+        content.addView(
+            switchRow(
+                R.string.skin_insert_title,
+                R.string.skin_insert_description,
+                insertWanted,
+                onInsertChanged
+            ),
+            rowParams()
+        )
         content.addView(
             switchRow(
                 R.string.skin_fold_title,

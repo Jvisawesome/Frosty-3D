@@ -411,6 +411,18 @@ ResultStatus AppLoader_NCCH::ReadProgramId(u64& out_program_id) {
     return ResultStatus::Success;
 }
 
+ResultStatus AppLoader_NCCH::ReadProductCode(std::string& out_product_code) {
+    u64_le program_id = 0;
+    ResultStatus result = base_ncch.ReadProgramId(program_id);
+    if (result != ResultStatus::Success)
+        return result;
+
+    out_product_code = Common::StringFromFixedZeroTerminatedBuffer(
+        reinterpret_cast<const char*>(base_ncch.ncch_header.product_code),
+        sizeof(base_ncch.ncch_header.product_code));
+    return ResultStatus::Success;
+}
+
 ResultStatus AppLoader_NCCH::ReadExtdataId(u64& out_extdata_id) {
     ResultStatus result = base_ncch.ReadExtdataId(out_extdata_id);
     if (result != ResultStatus::Success)

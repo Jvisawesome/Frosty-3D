@@ -74,6 +74,7 @@ import org.citra.citra_emu.display.editor.LayoutEditorView
 import org.citra.citra_emu.display.editor.LayoutGeometry
 import org.citra.citra_emu.display.editor.ScreenBox
 import org.citra.citra_emu.display.skin.CoverLid
+import org.citra.citra_emu.display.insert.InsertAnimation
 import org.citra.citra_emu.display.skin.FoldBlur
 import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.display.skin.Skin
@@ -1460,7 +1461,9 @@ class EmulationFragment :
                     updateCoverLid()
                 },
                 FoldLid.isWanted(activity),
-                { wanted -> FoldLid.setWanted(activity, wanted) }
+                { wanted -> FoldLid.setWanted(activity, wanted) },
+                InsertAnimation.isWanted(activity),
+                { wanted -> InsertAnimation.setWanted(activity, wanted) }
             ) { id ->
                 val skin = Skin.open(requireContext(), id, width, height) ?: return@SkinPickerDialog
                 CustomLayoutStore.apply(skin.topScreen, skin.bottomScreen)
