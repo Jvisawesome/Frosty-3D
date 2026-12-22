@@ -163,6 +163,16 @@ class InsertAnimation private constructor(
             if (real != null) {
                 label = real
                 labelChanged = true
+            } else {
+                // say why, so a missing picture can be tracked down
+                val why = CardArt.lastProblem
+                activity.runOnUiThread {
+                    android.widget.Toast.makeText(
+                        activity,
+                        "Card art: $why",
+                        android.widget.Toast.LENGTH_LONG
+                    ).show()
+                }
             }
             labelTried = true
         }

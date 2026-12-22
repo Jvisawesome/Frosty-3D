@@ -32,10 +32,18 @@ object CardArt {
 
     /** The real card's label, from the phone or downloaded, or null. Runs off the main thread. */
     fun load(context: Context, game: Game): Bitmap? {
-        val code = gameCode(game) ?: return null
+        val code = gameCode(game)
+        if (code == null) {
+            lastProblem = "no product code in the game file"
+            return null
+        }
         val cached = File(cacheDir(context), "$code.png")
         if (!cached.exists()) {
-            val bytes = download(code) ?: return null
+            val bytes = download(code)
+            if (bytes == null) {
+                lastProblem = "GameTDB has no card for $code ($lastStatus)"
+                return null
+            }
             cached.writeBytes(bytes)
         }
         return BitmapFactory.decodeFile(cached.path)?.let { label(it) }
@@ -100,6 +108,12 @@ object CardArt {
         else -> listOf("EN", "US", "JA")
     }
 
+    /** Why the last [load] found no picture, for showing while this is being worked on */
+    @Volatile var lastProblem = ""
+        private set
+
+    @Volatile private var lastStatus = ""
+
     private fun download(code: String): ByteArray? {
         for (region in regions(code)) {
             for (ext in listOf("png", "jpg")) {
@@ -121,6 +135,7 @@ object CardArt {
         try {
             val status = connection.responseCode
             Log.info("[CardArt] $url -> $status")
+            lastStatus = "HTTP $status"
             if (status == 200) {
                 connection.inputStream.use { it.readBytes() }
             } else {
@@ -131,6 +146,7 @@ object CardArt {
         }
     } catch (e: Exception) {
         Log.error("[CardArt] $url failed: ${e.message}")
+        lastStatus = e.javaClass.simpleName + ": " + (e.message ?: "")
         null
     }
 
