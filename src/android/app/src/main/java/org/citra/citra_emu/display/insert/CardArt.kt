@@ -28,7 +28,10 @@ import org.citra.citra_emu.utils.Log
  * the game's own icon and title.
  */
 object CardArt {
-    private const val BASE = "https://art.gametdb.com/3ds/cart"
+    private const val BASE = "https://art.gametdb.com/3ds"
+
+    /** Width over height of the card's label recess, which the picture fills */
+    private const val LABEL_ASPECT = 26.9f / 29.5f
 
     /** The real card's label, from the phone or downloaded, or null. Runs off the main thread. */
     fun load(context: Context, game: Game): Bitmap? {
@@ -37,22 +40,36 @@ object CardArt {
             lastProblem = "no product code in the game file"
             return null
         }
-        val cached = File(cacheDir(context), "$code.png")
-        if (!cached.exists()) {
-            val bytes = download(code)
-            if (bytes == null) {
-                lastProblem = "GameTDB has no card for $code ($lastStatus)"
-                return null
+        val dir = cacheDir(context)
+        val card = File(dir, "$code.png")
+        val cover = File(dir, "$code-cover.jpg")
+        if (!card.exists() && !cover.exists()) {
+            // the card's own picture first; GameTDB doesn't have one for every game, and the
+            // box front carries the same artwork, so that comes next
+            val cardBytes = download(code, "cart", listOf("png", "jpg"))
+            if (cardBytes != null) {
+                card.writeBytes(cardBytes)
+            } else {
+                val coverBytes = download(code, "coverHQ", listOf("jpg", "png"))
+                    ?: download(code, "cover", listOf("jpg", "png"))
+                if (coverBytes == null) {
+                    lastProblem = "GameTDB has no card or box for $code ($lastStatus)"
+                    return null
+                }
+                cover.writeBytes(coverBytes)
             }
-            cached.writeBytes(bytes)
         }
-        return BitmapFactory.decodeFile(cached.path)?.let { label(it) }
+        return when {
+            card.exists() -> BitmapFactory.decodeFile(card.path)?.let { fill(label(it)) }
+            else -> BitmapFactory.decodeFile(cover.path)?.let { fill(it) }
+        }
     }
 
     /** True if the real card's picture is already on the phone */
     fun isCached(context: Context, game: Game): Boolean {
         val code = gameCode(game) ?: return false
-        return File(cacheDir(context), "$code.png").exists()
+        val dir = cacheDir(context)
+        return File(dir, "$code.png").exists() || File(dir, "$code-cover.jpg").exists()
     }
 
     /** A label drawn from the game's icon and title, shown until (or instead of) the real one */
@@ -105,7 +122,7 @@ object CardArt {
         'K' -> listOf("KO")
         'W' -> listOf("ZH", "ZHTW")
         'C' -> listOf("ZHCN", "ZH")
-        else -> listOf("EN", "US", "JA")
+        else -> listOf("EN", "US", "JA", "DE", "FR")
     }
 
     /** Why the last [load] found no picture, for showing while this is being worked on */
@@ -114,10 +131,10 @@ object CardArt {
 
     @Volatile private var lastStatus = ""
 
-    private fun download(code: String): ByteArray? {
+    private fun download(code: String, kind: String, exts: List<String>): ByteArray? {
         for (region in regions(code)) {
-            for (ext in listOf("png", "jpg")) {
-                val bytes = fetch("$BASE/$region/$code.$ext")
+            for (ext in exts) {
+                val bytes = fetch("$BASE/$kind/$region/$code.$ext")
                 if (bytes != null) return bytes
             }
         }
@@ -151,6 +168,20 @@ object CardArt {
     }
 
     /** The label part of a card picture: the picture shows the whole card, label in the middle. */
+
+    /** The middle of a picture, cut to the label recess's shape so it fills it edge to edge */
+    private fun fill(picture: Bitmap): Bitmap {
+        val w = picture.width
+        val h = picture.height
+        return if (w.toFloat() / h > LABEL_ASPECT) {
+            val cw = (h * LABEL_ASPECT).toInt().coerceIn(1, w)
+            Bitmap.createBitmap(picture, (w - cw) / 2, 0, cw, h)
+        } else {
+            val ch = (w / LABEL_ASPECT).toInt().coerceIn(1, h)
+            Bitmap.createBitmap(picture, 0, (h - ch) / 2, w, ch)
+        }
+    }
+
     private fun label(card: Bitmap): Bitmap {
         val w = card.width
         val h = card.height
