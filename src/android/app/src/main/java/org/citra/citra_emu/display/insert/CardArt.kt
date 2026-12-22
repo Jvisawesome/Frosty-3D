@@ -30,20 +30,45 @@ import org.citra.citra_emu.utils.Log
 object CardArt {
     private const val BASE = "https://art.gametdb.com/3ds/cart"
 
-    /** The label picture, from the phone if it was fetched before. Runs off the main thread. */
-    fun load(context: Context, game: Game): Bitmap {
-        val code = gameCode(game)
-        if (code != null) {
-            val cached = File(cacheDir(context), "$code.png")
-            if (cached.exists()) {
-                BitmapFactory.decodeFile(cached.path)?.let { return label(it) }
-            }
-            download(code)?.let { bytes ->
-                cached.writeBytes(bytes)
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { return label(it) }
-            }
+    /** The real card's label, from the phone or downloaded, or null. Runs off the main thread. */
+    fun load(context: Context, game: Game): Bitmap? {
+        val code = gameCode(game) ?: return null
+        val cached = File(cacheDir(context), "$code.png")
+        if (!cached.exists()) {
+            val bytes = download(code) ?: return null
+            cached.writeBytes(bytes)
         }
-        return drawn(game)
+        return BitmapFactory.decodeFile(cached.path)?.let { label(it) }
+    }
+
+    /** True if the real card's picture is already on the phone */
+    fun isCached(context: Context, game: Game): Boolean {
+        val code = gameCode(game) ?: return false
+        return File(cacheDir(context), "$code.png").exists()
+    }
+
+    /** A label drawn from the game's icon and title, shown until (or instead of) the real one */
+    fun fallback(game: Game): Bitmap = drawn(game)
+
+    @Volatile private var prefetching = false
+
+    /** Fetches the card pictures of the whole library in the background, once per game. */
+    fun prefetch(context: Context, games: List<Game>) {
+        if (prefetching) return
+        prefetching = true
+        Thread {
+            try {
+                for (game in games) {
+                    if (game.isSystemTitle || isCached(context, game)) continue
+                    load(context, game)
+                }
+            } finally {
+                prefetching = false
+            }
+        }.apply {
+            name = "CardArtPrefetch"
+            priority = Thread.MIN_PRIORITY
+        }.start()
     }
 
     private fun cacheDir(context: Context) = File(context.filesDir, "card_art").apply { mkdirs() }
@@ -53,6 +78,7 @@ object CardArt {
         val info = GameInfo(game.path)
         val product = info.getProductCode().trim()
         val code = product.substringAfterLast('-')
+        Log.info("[CardArt] ${game.title}: product code '$product'")
         code.takeIf { it.length == 4 && it.all { c -> c.isLetterOrDigit() } }
     } catch (e: Exception) {
         Log.error("[CardArt] No product code: ${e.message}")
@@ -86,13 +112,16 @@ object CardArt {
 
     private fun fetch(url: String): ByteArray? = try {
         val connection = URL(url).openConnection() as HttpURLConnection
-        connection.connectTimeout = 4000
-        connection.readTimeout = 6000
+        connection.connectTimeout = 5000
+        connection.readTimeout = 8000
         connection.instanceFollowRedirects = true
+        // GameTDB turns away requests without a browser-like user agent
+        connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) Frosty3D")
+        connection.setRequestProperty("Accept", "image/png,image/jpeg,image/*")
         try {
-            if (connection.responseCode ==
-                200
-            ) {
+            val status = connection.responseCode
+            Log.info("[CardArt] $url -> $status")
+            if (status == 200) {
                 connection.inputStream.use { it.readBytes() }
             } else {
                 null
@@ -101,6 +130,7 @@ object CardArt {
             connection.disconnect()
         }
     } catch (e: Exception) {
+        Log.error("[CardArt] $url failed: ${e.message}")
         null
     }
 

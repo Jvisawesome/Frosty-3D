@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import org.citra.citra_emu.CitraApplication
+import org.citra.citra_emu.display.insert.CardArt
 import org.citra.citra_emu.model.Game
 import org.citra.citra_emu.utils.GameHelper
 
@@ -84,6 +85,8 @@ class GamesViewModel : ViewModel() {
         }
 
         _games.value = filteredList
+        // card pictures for the insert animation, fetched quietly ahead of time
+        CardArt.prefetch(CitraApplication.appContext, filteredList)
     }
 
     fun setSearchedGames(games: List<Game>) {

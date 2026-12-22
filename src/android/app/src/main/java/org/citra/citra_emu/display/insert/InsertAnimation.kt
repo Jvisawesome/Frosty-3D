@@ -112,6 +112,8 @@ class InsertAnimation private constructor(
     @Volatile private var label: Bitmap? = null
 
     @Volatile private var labelTried = false
+
+    @Volatile private var labelChanged = false
     private var start = 0L
     private var started = false
     private var skipTo = -1f
@@ -145,11 +147,17 @@ class InsertAnimation private constructor(
         setRenderer(this)
         renderMode = RENDERMODE_CONTINUOUSLY
         isClickable = true
+        // the drawn label right away; the real card's label replaces it when it arrives
+        label = CardArt.fallback(game)
         thread(name = "CardArt") {
-            label = try {
+            val real = try {
                 CardArt.load(activity, game)
             } catch (e: Exception) {
                 null
+            }
+            if (real != null) {
+                label = real
+                labelChanged = true
             }
             labelTried = true
         }
@@ -272,7 +280,7 @@ class InsertAnimation private constructor(
         if (!started) {
             // give the card picture a moment to arrive
             if (start == 0L) start = SystemClock.uptimeMillis()
-            if (!labelTried && SystemClock.uptimeMillis() - start < 1500) {
+            if (!labelTried && SystemClock.uptimeMillis() - start < 3000) {
                 drawBackground(s.shell, 0f, 1f, null)
                 return
             }
@@ -280,7 +288,13 @@ class InsertAnimation private constructor(
             started = true
             start = SystemClock.uptimeMillis()
         }
-        if (texLabel == 0) label?.let { texLabel = texture(it) }
+        if (texLabel == 0 || labelChanged) {
+            labelChanged = false
+            label?.let {
+                if (texLabel != 0) GLES30.glDeleteTextures(1, intArrayOf(texLabel), 0)
+                texLabel = texture(it)
+            }
+        }
         var t = (SystemClock.uptimeMillis() - start) / 1000f
         if (skipTo > 0 && t < skipTo) {
             start -= ((skipTo - t) * 1000).toLong()
