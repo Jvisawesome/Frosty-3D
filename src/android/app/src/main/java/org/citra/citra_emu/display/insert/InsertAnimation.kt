@@ -148,7 +148,12 @@ class InsertAnimation private constructor(
         renderMode = RENDERMODE_CONTINUOUSLY
         isClickable = true
         // the drawn label right away; the real card's label replaces it when it arrives
-        label = CardArt.fallback(game)
+        label = try {
+            CardArt.fallback(game)
+        } catch (e: Exception) {
+            Log.error("[InsertAnimation] No drawn label: ${e.message}")
+            null
+        }
         thread(name = "CardArt") {
             val real = try {
                 CardArt.load(activity, game)

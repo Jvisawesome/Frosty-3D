@@ -143,13 +143,22 @@ object CardArt {
         return Bitmap.createBitmap(card, crop.left, crop.top, crop.width(), crop.height())
     }
 
+    /** The game's 48x48 icon, which comes as RGB565 pixels packed two to an int */
+    private fun iconBitmap(pixels: IntArray): Bitmap? = try {
+        Bitmap.createBitmap(48, 48, Bitmap.Config.RGB_565).apply {
+            copyPixelsFromBuffer(java.nio.IntBuffer.wrap(pixels))
+        }
+    } catch (e: Exception) {
+        null
+    }
+
     /** A label drawn from the game's icon and title, in the style of a 3DS card label. */
     private fun drawn(game: Game): Bitmap {
         val w = 512
         val h = 560
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(out)
-        val icon = game.icon?.let { Bitmap.createBitmap(it, 48, 48, Bitmap.Config.ARGB_8888) }
+        val icon = game.icon?.let { iconBitmap(it) }
         // background: the icon's colours, blurred into a wash
         if (icon != null) {
             val wash = Bitmap.createScaledBitmap(
