@@ -43,7 +43,17 @@ object CardArt {
         val dir = cacheDir(context)
         val card = File(dir, "$code.png")
         val cover = File(dir, "$code-cover.jpg")
+        val none = File(dir, "$code.none")
         if (!card.exists() && !cover.exists()) {
+            // looked for recently and not there: don't ask GameTDB again for a week
+            if (none.exists() && System.currentTimeMillis() - none.lastModified() < WEEK) {
+                lastProblem = "GameTDB has no card or box for $code"
+                return null
+            }
+            if (System.currentTimeMillis() < pausedUntil) {
+                lastProblem = "GameTDB asked to slow down; trying again later"
+                return null
+            }
             // the card's own picture first; GameTDB doesn't have one for every game, and the
             // box front carries the same artwork, so that comes next
             val cardBytes = download(code, "cart", listOf("png", "jpg"))
@@ -54,6 +64,8 @@ object CardArt {
                     ?: download(code, "cover", listOf("jpg", "png"))
                 if (coverBytes == null) {
                     lastProblem = "GameTDB has no card or box for $code ($lastStatus)"
+                    // only remember a real miss, not a refusal or a lost connection
+                    if (lastStatus == "HTTP 404") none.writeText("")
                     return null
                 }
                 cover.writeBytes(coverBytes)
@@ -85,7 +97,10 @@ object CardArt {
             try {
                 for (game in games) {
                     if (game.isSystemTitle || isCached(context, game)) continue
+                    if (System.currentTimeMillis() < pausedUntil) break
                     load(context, game)
+                    // gently, so GameTDB doesn't turn the phone away
+                    Thread.sleep(1500)
                 }
             } finally {
                 prefetching = false
@@ -125,6 +140,11 @@ object CardArt {
         else -> listOf("EN", "US", "JA", "DE", "FR")
     }
 
+    private const val WEEK = 7L * 24 * 60 * 60 * 1000
+
+    /** After GameTDB refuses (too many requests), no more asking until this time */
+    @Volatile private var pausedUntil = 0L
+
     /** Why the last [load] found no picture, for showing while this is being worked on */
     @Volatile var lastProblem = ""
         private set
@@ -134,6 +154,7 @@ object CardArt {
     private fun download(code: String, kind: String, exts: List<String>): ByteArray? {
         for (region in regions(code)) {
             for (ext in exts) {
+                if (System.currentTimeMillis() < pausedUntil) return null
                 val bytes = fetch("$BASE/$kind/$region/$code.$ext")
                 if (bytes != null) return bytes
             }
@@ -153,6 +174,9 @@ object CardArt {
             val status = connection.responseCode
             Log.info("[CardArt] $url -> $status")
             lastStatus = "HTTP $status"
+            if (status == 403 || status == 429 || status == 503) {
+                pausedUntil = System.currentTimeMillis() + 10 * 60 * 1000
+            }
             if (status == 200) {
                 connection.inputStream.use { it.readBytes() }
             } else {
@@ -167,8 +191,6 @@ object CardArt {
         null
     }
 
-    /** The label part of a card picture: the picture shows the whole card, label in the middle. */
-
     /** The middle of a picture, cut to the label recess's shape so it fills it edge to edge */
     private fun fill(picture: Bitmap): Bitmap {
         val w = picture.width
@@ -182,6 +204,7 @@ object CardArt {
         }
     }
 
+    /** The label part of a card picture: the picture shows the whole card, label in the middle. */
     private fun label(card: Bitmap): Bitmap {
         val w = card.width
         val h = card.height
