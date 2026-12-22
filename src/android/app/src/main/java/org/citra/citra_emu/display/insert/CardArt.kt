@@ -35,27 +35,38 @@ object CardArt {
 
     /** The real card's label, from the phone or downloaded, or null. Runs off the main thread. */
     fun load(context: Context, game: Game): Bitmap? {
+        val dir = cacheDir(context)
+        // 1. the LaunchBox Games Database's picture of the card, found by the game's title
+        val key = titleKey(game.title)
+        val launchbox = File(dir, "lb-$key.img")
+        if (key.isNotEmpty() && !launchbox.exists()) {
+            launchboxFile(context, key, gameCode(game))?.let { file ->
+                fetch("https://images.launchbox-app.com/$file")?.let { launchbox.writeBytes(it) }
+            }
+        }
+        if (launchbox.exists()) {
+            BitmapFactory.decodeFile(launchbox.path)?.let { return fill(label(it)) }
+        }
+
+        // 2. GameTDB, by the product code: its picture of the card, or the box front
         val code = gameCode(game)
         if (code == null) {
-            lastProblem = "no product code in the game file"
+            lastProblem = "no card picture for '${game.title}' and no product code"
             return null
         }
-        val dir = cacheDir(context)
         val card = File(dir, "$code.png")
         val cover = File(dir, "$code-cover.jpg")
         val none = File(dir, "$code.none")
         if (!card.exists() && !cover.exists()) {
             // looked for recently and not there: don't ask GameTDB again for a week
             if (none.exists() && System.currentTimeMillis() - none.lastModified() < WEEK) {
-                lastProblem = "GameTDB has no card or box for $code"
+                lastProblem = "no card picture for '${game.title}' ($code)"
                 return null
             }
             if (System.currentTimeMillis() < pausedUntil) {
                 lastProblem = "GameTDB asked to slow down; trying again later"
                 return null
             }
-            // the card's own picture first; GameTDB doesn't have one for every game, and the
-            // box front carries the same artwork, so that comes next
             val cardBytes = download(code, "cart", listOf("png", "jpg"))
             if (cardBytes != null) {
                 card.writeBytes(cardBytes)
@@ -63,7 +74,7 @@ object CardArt {
                 val coverBytes = download(code, "coverHQ", listOf("jpg", "png"))
                     ?: download(code, "cover", listOf("jpg", "png"))
                 if (coverBytes == null) {
-                    lastProblem = "GameTDB has no card or box for $code ($lastStatus)"
+                    lastProblem = "no card picture for '${game.title}' ($code, $lastStatus)"
                     // only remember a real miss, not a refusal or a lost connection
                     if (lastStatus == "HTTP 404") none.writeText("")
                     return null
@@ -77,11 +88,57 @@ object CardArt {
         }
     }
 
-    /** True if the real card's picture is already on the phone */
+    /** True if a picture for the game is already on the phone */
     fun isCached(context: Context, game: Game): Boolean {
-        val code = gameCode(game) ?: return false
         val dir = cacheDir(context)
-        return File(dir, "$code.png").exists() || File(dir, "$code-cover.jpg").exists()
+        if (File(dir, "lb-${titleKey(game.title)}.img").exists()) return true
+        val code = gameCode(game) ?: return false
+        return File(dir, "$code.png").exists() || File(dir, "$code-cover.jpg").exists() ||
+            File(dir, "$code.none").exists()
+    }
+
+    // --- the LaunchBox index: titles of 3DS games and the file names of their card pictures, by
+    // region; built from the LaunchBox Games Database by tools/cardart/build_index.py
+
+    @Volatile private var index: org.json.JSONObject? = null
+
+    private fun index(context: Context): org.json.JSONObject? {
+        index?.let { return it }
+        return try {
+            val text = context.assets.open("insert/launchbox_3ds_carts.json")
+                .bufferedReader().use { it.readText() }
+            org.json.JSONObject(text).also { index = it }
+        } catch (e: Exception) {
+            Log.error("[CardArt] No LaunchBox index: ${e.message}")
+            null
+        }
+    }
+
+    /** The picture's file name for the title, in the game's region if there is one */
+    private fun launchboxFile(context: Context, key: String, code: String?): String? {
+        val entry = index(context)?.optJSONObject(key) ?: return null
+        val wanted = when (code?.lastOrNull()) {
+            'E' -> listOf("North America", "United States", "Canada", "World")
+            'P', 'D', 'F', 'S', 'I' -> listOf("Europe", "United Kingdom", "Australia", "World")
+            'J' -> listOf("Japan", "World")
+            'K' -> listOf("Korea", "World")
+            else -> listOf("World", "North America", "Europe", "Japan")
+        }
+        for (region in wanted) entry.optString(region).takeIf { it.isNotEmpty() }?.let { return it }
+        val any = entry.keys()
+        return if (any.hasNext()) entry.optString(any.next()) else null
+    }
+
+    /** As the index: lower case, no accents or punctuation, '&' as 'and', no leading 'the' */
+    private fun titleKey(title: String): String {
+        var s = java.text.Normalizer.normalize(
+            title.lineSequence().firstOrNull() ?: "",
+            java.text.Normalizer.Form.NFKD
+        )
+        s = s.replace(Regex("\\p{M}+"), "").lowercase().replace("&", " and ")
+        s = s.replace(Regex("[^a-z0-9]+"), " ").trim()
+        if (s.startsWith("the ")) s = s.substring(4)
+        return s.replace(" ", "")
     }
 
     /** A label drawn from the game's icon and title, shown until (or instead of) the real one */
