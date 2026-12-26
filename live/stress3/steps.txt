@@ -14,13 +14,4 @@ tap Allow 889 505
 NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
 tap Next 1155 802
 tap Continue 1019 428
-SIZE 0 
-SIZE 1 
-SIZE 2 
-SIZE 3 
-SIZE 4 
-SIZE 5 
-SIZE 6 
-SIZE 7 
-SIZE 8 
-SIZE 9 
+COVER 0 
