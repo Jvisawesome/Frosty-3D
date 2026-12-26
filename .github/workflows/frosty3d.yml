@@ -7,25 +7,40 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-latest
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_COMPILERCHECK: content
+      CCACHE_SLOPPINESS: time_macros
+      CCACHE_MAXSIZE: 2G
+      CCACHE_BASEDIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v6
         with: { submodules: recursive }
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-            ~/.m2
-          key: shots-${{ github.sha }}
-          restore-keys: |
-            shots-
-            frosty3d-
+            ${{ env.CCACHE_DIR }}
+          key: whole-${{ github.sha }}
+          restore-keys: whole-
       - run: |
-          export JAVA_HOME=$JAVA_HOME_17_X64
+          sudo apt-get update -y; sudo apt-get install ccache -y
+          echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
+      - run: |
+          export JAVA_HOME=$JAVA_HOME_17_X64 NDK_CCACHE=$(which ccache)
           export GIT_TAG_NAME="1.0-preview"
           cd src/android && chmod +x ./gradlew
-          ./gradlew :app:assembleVanillaDebug :app:assembleVanillaDebugAndroidTest -x lint 2>&1 | tail -40
-          find app/build/outputs -name '*.apk'
+          ./gradlew assembleVanillaRelease 2>&1 | grep -vE "^\[|^> Task" | tail -60
+          find app/build/outputs -name '*.apk'; ccache -s || true
+      - if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ${{ env.CCACHE_DIR }}
+          key: whole-${{ github.sha }}
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -35,9 +50,9 @@ jobs:
           target: google_apis
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash tools_live.sh
+          script: python3 tools_live.py
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f live && git commit -q -m "Live pictures [skip ci]" && git push -q origin HEAD:shelf-preview
+          mkdir -p live && git add -f live && git commit -q -m "Live pictures [skip ci]" && git push -q origin HEAD:shelf-preview
