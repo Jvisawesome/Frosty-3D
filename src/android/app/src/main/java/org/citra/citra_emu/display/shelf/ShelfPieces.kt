@@ -179,7 +179,7 @@ class BubbleView(context: Context, private val art: ShelfArt, private val halo: 
             canvas.save()
             canvas.rotate(bob * 1.6f, cx, cy)
             canvas.translate(0f, -bob * 1.5f * unit)
-            art.drawCard(canvas, label, cx - card * .52f, cy - card / 2, card)
+            art.drawCard(canvas, label, cx - card * .48f, cy - card / 2, card)
             canvas.restore()
         }
         art.draw(canvas, art.orbFront, cx - size / 2, cy - size / 2, size, size)
@@ -473,7 +473,7 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
         art.draw(canvas, art.tile, 0f, 0f, w, w)
         if (title == null) return
         val card = w * .56f
-        art.drawCard(canvas, label, (w - card) / 2 - w * .01f, w * .115f, card)
+        art.drawCard(canvas, label, (w - card) / 2 + w * .01f, w * .115f, card)
         val step = text.textSize * 1.08f
         val base = w * .803f + text.textSize * .36f - step * (lines.size - 1) / 2
         lines.forEachIndexed { i, line -> canvas.drawText(line, w / 2, base + i * step, text) }

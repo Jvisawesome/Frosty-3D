@@ -123,7 +123,7 @@ class ShelfArt(private val activity: Activity) {
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val glossPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-    /** The real cartridge with the game's label in its recess, in a square of the given size */
+    /** The real cartridge, its tab at the upper right, with the game's label in its recess, in a square of the given size */
     fun drawCard(canvas: Canvas, label: Bitmap?, l: Float, t: Float, size: Float) {
         draw(canvas, card, l, t, size, size)
         label ?: return
@@ -133,17 +133,17 @@ class ShelfArt(private val activity: Activity) {
         val from = floatArrayOf(0f, h, w, h, w, 0f, 0f, 0f)
         val to = FloatArray(8) { LABEL_CORNERS[it] * k + if (it % 2 == 0) l else t }
         cardMatrix.setPolyToPoly(from, 0, to, 0, 4)
-        // rounded corners, and the cut one at the lower right
+        // rounded corners, and the cut one at the lower left
         val r = w * .06f
         val cut = w * .10f
         labelPath.reset()
         labelPath.moveTo(r, 0f)
         labelPath.lineTo(w - r, 0f)
         labelPath.quadTo(w, 0f, w, r)
-        labelPath.lineTo(w, h - cut)
-        labelPath.lineTo(w - cut, h)
-        labelPath.lineTo(r, h)
-        labelPath.quadTo(0f, h, 0f, h - r)
+        labelPath.lineTo(w, h - r)
+        labelPath.quadTo(w, h, w - r, h)
+        labelPath.lineTo(cut, h)
+        labelPath.lineTo(0f, h - cut)
         labelPath.lineTo(0f, r)
         labelPath.quadTo(0f, 0f, r, 0f)
         labelPath.close()
@@ -180,7 +180,7 @@ class ShelfArt(private val activity: Activity) {
         /** Where the label recess is in card.webp: bottom left, bottom right, top right, top left */
         private const val CARD_UNITS = 370f
         private val LABEL_CORNERS =
-            floatArrayOf(75.8f, 311.1f, 316f, 324f, 319.9f, 58.7f, 79.6f, 45.9f)
+            floatArrayOf(54f, 324f, 294.2f, 311.1f, 290.4f, 45.9f, 50.1f, 58.7f)
 
         private fun load(context: Context, name: String): Bitmap? = try {
             context.assets.open("shelf/$name.webp").use { BitmapFactory.decodeStream(it) }
