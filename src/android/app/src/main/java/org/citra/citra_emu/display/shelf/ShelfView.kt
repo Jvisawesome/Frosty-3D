@@ -472,16 +472,27 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         val now = "$r $mode ${backdrop.width}x${backdrop.height} $hinge"
         if (now == city) return
         city = now
-        val margin = r.width() * .45f
-        val across = r.width() + 2 * margin
-        val scale = min(1f, 1100f / across)
-        val side = (across * scale).toInt()
-        val picture = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        // Only what there is of it: past the screen's edge the picture's own edge goes on
+        val margin = (r.width() * .45f).toInt()
+        val part = Rect(r.left - margin, r.top - margin, r.right + margin, r.bottom + margin)
+        if (!part.intersect(0, 0, backdrop.width, backdrop.height)) return
+        val scale = min(1f, 1100f / max(part.width(), part.height()))
+        val picture = Bitmap.createBitmap(
+            max(1, (part.width() * scale).toInt()),
+            max(1, (part.height() * scale).toInt()),
+            Bitmap.Config.ARGB_8888
+        )
         val canvas = Canvas(picture)
         canvas.scale(scale, scale)
-        canvas.translate(margin - r.left, margin - r.top)
+        canvas.translate(-part.left.toFloat(), -part.top.toFloat())
         backdrop.draw(canvas)
-        engine.setCity(picture, -margin, -margin, across, across)
+        engine.setCity(
+            picture,
+            (part.left - r.left).toFloat(),
+            (part.top - r.top).toFloat(),
+            part.width().toFloat(),
+            part.height().toFloat()
+        )
     }
 
     private fun showChosen(animated: Boolean) {
