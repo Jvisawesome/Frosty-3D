@@ -13,7 +13,7 @@ def homebrew(path, title, pub, rgb):
     s = smdh(title, pub, rgb); hdr = 44; body = hdr + 24
     h = b'3DSX' + struct.pack('<HHIIIIII', hdr, 8, 0, 0, 0x1000, 0, 0, 0) + struct.pack('<III', body + 0x1000, len(s), 0)
     open(path, 'wb').write(h + bytes(24) + bytes(0x1000) + s)
-GAMES = [('Star Garden', (79, 165, 69)), ('Turbo Comet Racers', (216, 64, 44)), ('Bubble Parade', (224, 112, 160)), ('Tiny Dungeon Tales', (46, 138, 91)), ('Skyline Drifters', (42, 112, 192)), ('Meadow Days', (122, 176, 64)), ('Moonlight Tactics', (58, 79, 160)), ('Sunset Safari', (224, 138, 32))]
+GAMES = [(t, (90 + 20 * i, 120, 200 - 15 * i)) for i, t in enumerate(['Super Mario 3D Land', 'Cubic Ninja', 'Garfield Kart', 'Tomodachi Life', 'Shin Megami Tensei IV', 'Fire Emblem Fates - Birthright', 'Pokémon Omega Ruby', 'Not A Real Game Anywhere'])]
 def pick_folder(name):
     """In the system's folder picker"""
     time.sleep(2)
@@ -65,6 +65,10 @@ def main():
             size(624, 986); time.sleep(4); p = sh(f'pidof {P}').strip(); say('COVER', i, p); shot('cover')
             if not p: return
             size(1224, 924); time.sleep(3)
+    if PART in ('art', 'backup'):
+        time.sleep(75); relook('Cream'); time.sleep(5); shot('cream'); sh(f'am force-stop {P}'); sh(f'monkey -p {P} 1'); time.sleep(12); shot('again')
+        say('\n'.join(l[-260:] for l in sh('logcat -d').splitlines() if 'CardArt' in l))
+        return
     if PART == 'glass':
         screens('glass'); tap('Turbo Comet Racers', long=True); shot('glass-game'); tap('Cheats', 2); shot('glass-cheats', 2); back(); back()
         relook('Classic'); shot('classic-menu'); tap('Options'); shot('classic-home'); tap('Settings'); shot('classic-settings')
