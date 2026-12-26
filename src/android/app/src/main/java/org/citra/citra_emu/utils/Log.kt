@@ -8,13 +8,13 @@ object Log {
     // Tracks whether we should share the old log or the current log
     var gameLaunched = false
 
-    external fun debug(message: String)
+    fun debug(message: String) { android.util.Log.i("Citra", message) }
 
-    external fun warning(message: String)
+    fun warning(message: String) { android.util.Log.i("Citra", message) }
 
-    external fun info(message: String)
+    fun info(message: String) { android.util.Log.i("Citra", message) }
 
-    external fun error(message: String)
+    fun error(message: String) { android.util.Log.i("Citra", message) }
 
-    external fun critical(message: String)
+    fun critical(message: String) { android.util.Log.i("Citra", message) }
 }
