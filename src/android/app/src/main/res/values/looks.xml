@@ -379,7 +379,7 @@
 
     <style name="ThemeOverlay.Look.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
-        <item name="android:windowDimAmount">0.45</item>
+        <item name="android:backgroundDimAmount">0.45</item>
     </style>
 
     <!-- The scenery goes on behind the bars -->
