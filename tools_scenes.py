@@ -21,7 +21,7 @@ def pick_folder(name):
         tap('Show roots', 2); tap('sdk_gphone.*|Android SDK.*', 2)
     tap(name, 3); tap('Use this folder', 3); tap('Allow', 3); time.sleep(2)
 def setup():
-    adb('install', '-r', '-t', glob.glob('src/android/app/build/outputs/apk/vanilla/release/*.apk')[0], t=200)
+    adb('install', '-r', '-t', 'apk/app.apk', t=200)
     os.makedirs('/tmp/g', exist_ok=True)
     sh('mkdir -p /sdcard/Frosty /sdcard/Games')
     for t, c in GAMES:
@@ -34,7 +34,7 @@ def setup():
     shot('setup-folders')
     tap('Select User Folder|Select User Directory|Select Azahar User Folder|User Folder'); pick_folder('Frosty'); tap('OK'); time.sleep(3)
     shot('setup-after-folder')
-    tap('Games|Applications'); pick_folder('Games'); tap('OK', 1); tap('Next', 2); shot('setup-done'); tap('Done|Continue'); time.sleep(6)
+    tap('Games|Applications'); pick_folder('Games'); tap('OK', 1); tap('Next', 2); shot('setup-done'); tap('Continue'); time.sleep(6)
 def screens(tag, all=True):
     shot(tag + '-menu', 3)
     tap('Look and music'); shot(tag + '-look'); back()
@@ -50,16 +50,18 @@ def relook(name):
     if not tap('Look and music', 2): tap('Settings', 2); tap('Look and music')
     tap(name); time.sleep(5)
 def main():
-    size(1224, 924); sh('wm density 210'); time.sleep(2)
+    size(1224, 924); sh('wm density 210'); sh('settings put global window_animation_scale 0'); time.sleep(2)
     setup()
-    if find('Get started|Next|Select User Folder|OK', 1): say('SETUP DID NOT END'); return
-    screens('glass')
-    tap('Turbo Comet Racers', long=True); shot('glass-game'); tap('Cheats', 2); shot('glass-cheats', 2); back(); back()
-    relook('Cream'); screens('cream')
-    tap('Turbo Comet Racers', long=True); shot('cream-game'); back()
-    tap('Play'); [shot('cream-fly', .05) for _ in range(6)]; time.sleep(4); shot('cream-after'); back(); back(); time.sleep(2)
-    sh(f'am force-stop {P}'); size(924, 1224); sh(f'monkey -p {P} 1'); time.sleep(9)
-    shot('cream-tall'); tap('Settings'); shot('cream-tall-home'); back()
-    relook('Glass city'); shot('glass-tall'); tap('Settings'); shot('glass-tall-home'); back()
-    size(624, 986); time.sleep(3); shot('glass-cover'); tap('Settings'); shot('glass-cover-home'); back(); relook('Cream'); shot('cream-cover'); tap('Settings'); shot('cream-cover-home'); back()
-    relook('Classic'); shot('classic-menu'); tap('Settings'); shot('classic-home'); tap('Settings'); shot('classic-settings')
+    if not find('Surprise me', 3): say('NO MENU', [(t, d) for t, d, *_ in nodes()]); shot('stuck'); return
+    if PART == 'glass':
+        screens('glass'); tap('Turbo Comet Racers', long=True); shot('glass-game'); tap('Cheats', 2); shot('glass-cheats', 2); back(); back()
+        relook('Classic'); shot('classic-menu'); tap('Settings'); shot('classic-home'); tap('Settings'); shot('classic-settings')
+    if PART == 'cream':
+        relook('Cream'); screens('cream')
+        tap('Turbo Comet Racers', long=True); shot('cream-game'); back(); time.sleep(1)
+        tap('Tiny Dungeon Tales'); shot('cream-chosen', 1); tap('Play'); [shot('cream-fly', .03) for _ in range(6)]; time.sleep(4); shot('cream-after')
+    if PART == 'sizes':
+        size(924, 1224); shot('glass-tall', 3); tap('Settings'); shot('glass-tall-home'); tap('Games|Applications'); time.sleep(2)
+        relook('Cream'); shot('cream-tall'); tap('Settings'); shot('cream-tall-home'); tap('Games|Applications'); time.sleep(2)
+        size(624, 986); shot('cream-cover', 3); tap('Look and music'); shot('cream-cover-look'); back(); tap('Settings'); shot('cream-cover-home'); tap('Settings'); shot('cream-cover-settings'); back(); tap('Games|Applications'); time.sleep(2)
+        relook('Glass city'); shot('glass-cover'); tap('Settings'); shot('glass-cover-home')

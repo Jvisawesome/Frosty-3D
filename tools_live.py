@@ -2,8 +2,9 @@
 import glob, os, re, struct, subprocess, sys, time, traceback
 import xml.etree.ElementTree as ET
 P = 'io.github.jvisawesome.frosty3d'
-os.makedirs('live', exist_ok=True)
-log = open('live/steps.txt', 'w')
+PART = sys.argv[1]; OUT = f'live/{PART}'
+import shutil; shutil.rmtree('live', ignore_errors=True); os.makedirs(OUT)
+log = open(f'{OUT}/steps.txt', 'w')
 def say(*a): print(*a, flush=True); print(*a, file=log, flush=True)
 def adb(*a, out=False, t=60):
     try: r = subprocess.run(['adb', *a], capture_output=True, timeout=t)
@@ -13,7 +14,7 @@ def sh(c, **k): return adb('shell', c, out=True, **k).decode(errors='replace')
 n = 0
 def shot(name, wait=1.2):
     global n; time.sleep(wait)
-    open(f'live/{n:02d}-{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', out=True)); n += 1
+    open(f'{OUT}/{n:02d}-{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', out=True)); n += 1
 def nodes():
     sh('uiautomator dump /sdcard/ui.xml')
     try: root = ET.fromstring(adb('exec-out', 'cat', '/sdcard/ui.xml', out=True))
@@ -44,5 +45,5 @@ exec(open('tools_scenes.py').read())
 try: main()
 except Exception: say(traceback.format_exc())
 crash = sh('logcat -d -b crash')
-open('live/crash.txt', 'w').write(crash[-20000:])
-open('live/log.txt', 'w').write('\n'.join(l for l in sh('logcat -d').splitlines() if re.search('Citra|Azahar|AndroidRuntime|Shelf|GLES|System.err', l))[-30000:])
+open(f'{OUT}/crash.txt', 'w').write(crash[-20000:])
+open(f'{OUT}/log.txt', 'w').write('\n'.join(l for l in sh('logcat -d').splitlines() if re.search('Citra|Azahar|AndroidRuntime|Shelf|GLES|System.err', l))[-30000:])

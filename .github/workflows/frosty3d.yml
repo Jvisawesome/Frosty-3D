@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 jobs:
-  shots:
+  build:
     runs-on: ubuntu-latest
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
@@ -16,7 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with: { submodules: recursive }
-      - uses: actions/cache/restore@v5
+      - id: apk
+        uses: actions/cache@v5
+        with:
+          path: apk
+          key: apk-${{ hashFiles('src/android/app/src/main/**') }}
+      - if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v5
         with:
           path: |
             ~/.gradle/caches
@@ -24,10 +30,12 @@ jobs:
             ${{ env.CCACHE_DIR }}
           key: whole-${{ github.sha }}
           restore-keys: whole-
-      - run: |
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: |
           sudo apt-get update -y; sudo apt-get install ccache -y
           echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
-      - run: |
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: |
           export JAVA_HOME=$JAVA_HOME_17_X64 NDK_CCACHE=$(which ccache)
           export GIT_TAG_NAME="1.0-preview"
           cd src/android && chmod +x ./gradlew
@@ -35,7 +43,8 @@ jobs:
           case "$(git log -1 --format=%s)" in Check*) exit 1;; esac
           ./gradlew assembleVanillaRelease 2>&1 | grep -vE "^\[|^> Task" | tail -60
           find app/build/outputs -name '*.apk'; ccache -s || true
-      - if: always()
+          mkdir -p ../../apk && cp app/build/outputs/apk/vanilla/release/*.apk ../../apk/app.apk
+      - if: always() && steps.apk.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
           path: |
@@ -43,6 +52,18 @@ jobs:
             ~/.gradle/wrapper
             ${{ env.CCACHE_DIR }}
           key: whole-${{ github.sha }}
+      - uses: actions/upload-artifact@v7
+        with: { name: apk, path: apk/app.apk }
+  tour:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { part: [glass, cream, sizes] }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { name: apk, path: apk }
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -52,9 +73,11 @@ jobs:
           target: google_apis
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 tools_live.py
+          script: python3 tools_live.py ${{ matrix.part }}
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p live && git add -f live && git commit -q -m "Live pictures [skip ci]" && { git pull -q --rebase origin shelf-preview; git push -q origin HEAD:shelf-preview; }
+          git rm -rq --cached live/${{ matrix.part }} || true
+          git add -f live && git commit -q -m "Live pictures [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin shelf-preview && git push -q origin HEAD:shelf-preview && break; sleep $((RANDOM % 9)); done
