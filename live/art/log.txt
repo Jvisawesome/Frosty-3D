@@ -1,0 +1,164 @@
+2-26 22:10:46.761  4180  5651 I CitraNative: [  43.005786] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:10:47.553  6503  6503 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:10:47.557  6503  6503 I AndroidRuntime: Using default boot image
+12-26 22:10:47.557  6503  6503 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:10:47.609  6503  6503 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:10:47.636  6503  6503 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:10:47.753  4180  5651 I CitraNative: [  43.997889] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:47.753  4180  5651 I CitraNative: [  43.998722] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:47.754  4180  5651 I CitraNative: [  43.999275] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:47.840  4180  5651 I CitraNative: [  44.085160] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/04013d13-0ba7-4a29-a447-66f7b00d5126.png -> 200
+12-26 22:10:48.097  4180  5651 I CitraNative: [  44.342230] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: CARD from https://images.launchbox-app.com/04013d13-0ba7-4a29-a447-66f7b00d5126.png
+12-26 22:10:48.105  4180  5651 I CitraNative: [  44.349747] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:48.105  4180  5651 I CitraNative: [  44.350390] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:48.666  6503  6503 D AndroidRuntime: Shutting down VM
+12-26 22:10:49.098  4180  5651 I CitraNative: [  45.343325] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:10:49.099  4180  5651 I CitraNative: [  45.344234] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:10:49.100  4180  5651 I CitraNative: [  45.344832] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:10:49.100  4180  5651 I CitraNative: [  45.345142] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: nothing better
+12-26 22:10:50.101  4180  5651 I CitraNative: [  46.346308] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:50.102  4180  5651 I CitraNative: [  46.347347] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:50.103  4180  5651 I CitraNative: [  46.347892] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:50.134  4180  5651 I CitraNative: [  46.378922] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/d5e94cb3-e350-45fc-948d-86d98d8cf972.png -> 200
+12-26 22:10:50.216  4180  5651 I CitraNative: [  46.461578] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: CARD from https://images.launchbox-app.com/d5e94cb3-e350-45fc-948d-86d98d8cf972.png
+12-26 22:10:50.225  4180  5651 I CitraNative: [  46.469714] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:50.225  4180  5651 I CitraNative: [  46.470680] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:50.573  6523  6523 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:10:50.576  6523  6523 I AndroidRuntime: Using default boot image
+12-26 22:10:50.576  6523  6523 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:10:50.628  6523  6523 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:10:50.655  6523  6523 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:10:51.218  4180  5651 I CitraNative: [  47.463025] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:10:51.219  4180  5651 I CitraNative: [  47.464016] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:10:51.219  4180  5651 I CitraNative: [  47.464694] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:10:51.304  4180  5651 I CitraNative: [  47.549259] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/fb848191-d133-4aa9-af5e-e3d36045b4a5.jpg -> 200
+12-26 22:10:51.689  6523  6523 D AndroidRuntime: Shutting down VM
+12-26 22:10:51.732  4180  5651 I CitraNative: [  47.977067] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: BOX from https://images.launchbox-app.com/fb848191-d133-4aa9-af5e-e3d36045b4a5.jpg
+12-26 22:10:51.740  4180  5651 I CitraNative: [  47.984784] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:10:51.741  4180  5651 I CitraNative: [  47.985691] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:10:52.600  6542  6542 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:10:52.604  6542  6542 I AndroidRuntime: Using default boot image
+12-26 22:10:52.604  6542  6542 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:10:52.657  6542  6542 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:10:52.689  6542  6542 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:10:52.733  4180  5651 I CitraNative: [  48.978026] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:10:52.734  4180  5651 I CitraNative: [  48.978838] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:10:52.734  4180  5651 I CitraNative: [  48.979396] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:10:52.757  4180  5651 I CitraNative: [  49.002234] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/r2_5c57db46-db3d-4c26-9847-6aabc6ce7319.png -> 200
+12-26 22:10:52.828  4180  5651 I CitraNative: [  49.073181] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: CARD from https://images.launchbox-app.com/r2_5c57db46-db3d-4c26-9847-6aabc6ce7319.png
+12-26 22:10:52.836  4180  5651 I CitraNative: [  49.080890] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:10:52.836  4180  5651 I CitraNative: [  49.081696] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:10:53.710  6542  6542 D AndroidRuntime: Shutting down VM
+12-26 22:10:53.829  4180  5651 I CitraNative: [  50.074261] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:53.830  4180  5651 I CitraNative: [  50.075039] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:53.830  4180  5651 I CitraNative: [  50.075621] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:53.931  4180  5651 I CitraNative: [  50.176008] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/r2_a4341870-adec-40a9-9c2e-a8af72a5e4a7.png -> 200
+12-26 22:10:54.746  4180  5651 I CitraNative: [  50.991559] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: CARD from https://images.launchbox-app.com/r2_a4341870-adec-40a9-9c2e-a8af72a5e4a7.png
+12-26 22:10:54.763  4180  5651 I CitraNative: [  51.007730] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:54.764  4180  5651 I CitraNative: [  51.009210] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:57.416  6579  6579 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:10:57.420  6579  6579 I AndroidRuntime: Using default boot image
+12-26 22:10:57.420  6579  6579 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:10:57.474  6579  6579 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:10:57.502  6579  6579 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:10:58.529  6579  6579 D AndroidRuntime: Shutting down VM
+12-26 22:10:59.482  4180  5651 I CitraNative: [  55.727534] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [GamepadHelper] Migrating old shared preference input settings to config.ini. This is a one-time action.
+12-26 22:10:59.631  4180  5651 I CitraNative: [  55.875887] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:59.633  4180  5651 I CitraNative: [  55.878655] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:59.676  4180  5651 I CitraNative: [  55.921628] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:59.677  4180  5651 I CitraNative: [  55.922683] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:59.711  4180  5651 I CitraNative: [  55.955905] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:10:59.712  4180  5651 I CitraNative: [  55.956970] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:10:59.753  4180  5651 I CitraNative: [  55.997982] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:59.754  4180  5651 I CitraNative: [  55.999017] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:59.788  4180  5651 I CitraNative: [  56.032954] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:10:59.789  4180  5651 I CitraNative: [  56.034247] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:10:59.812  4180  5651 I CitraNative: [  56.057064] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:59.815  4180  5651 I CitraNative: [  56.060617] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:59.898  4180  5651 I CitraNative: [  56.143467] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:10:59.926  4180  5651 I CitraNative: [  56.171111] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:11:00.024  4180  5651 I CitraNative: [  56.269070] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:11:00.025  4180  5651 I CitraNative: [  56.270090] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:11:06.877  6638  6638 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:11:06.883  6638  6638 I AndroidRuntime: Using default boot image
+12-26 22:11:06.884  6638  6638 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:11:07.010  6638  6638 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:11:07.079  6638  6638 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:11:08.987  6638  6638 D AndroidRuntime: Shutting down VM
+12-26 22:12:25.247  6817  6817 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:12:25.254  6817  6817 I AndroidRuntime: Using default boot image
+12-26 22:12:25.254  6817  6817 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:12:25.352  6817  6817 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:12:25.426  6817  6817 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:12:26.958  6817  6817 D AndroidRuntime: Shutting down VM
+12-26 22:12:29.386  6842  6842 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:12:29.392  6842  6842 I AndroidRuntime: Using default boot image
+12-26 22:12:29.392  6842  6842 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:12:29.614  6842  6842 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:12:29.727  6842  6842 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:12:31.520  6842  6842 D AndroidRuntime: Shutting down VM
+12-26 22:12:34.244  4180  5651 I CitraNative: [ 150.489193] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:34.245  4180  5651 I CitraNative: [ 150.489908] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:34.268  4180  5651 I CitraNative: [ 150.512518] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:12:34.269  4180  5651 I CitraNative: [ 150.513740] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:12:34.352  4180  5651 I CitraNative: [ 150.596738] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:34.353  4180  5651 I CitraNative: [ 150.598118] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:34.432  4180  5651 I CitraNative: [ 150.676555] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:34.433  4180  5651 I CitraNative: [ 150.677958] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:34.492  4180  5651 I CitraNative: [ 150.736789] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:34.497  4180  5651 I CitraNative: [ 150.742123] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:34.533  4180  5651 I CitraNative: [ 150.777941] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:34.538  4180  5651 I CitraNative: [ 150.783082] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:34.588  4180  5651 I CitraNative: [ 150.832849] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:34.589  4180  5651 I CitraNative: [ 150.834328] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:34.688  4180  5651 I CitraNative: [ 150.933136] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:12:34.689  4180  5651 I CitraNative: [ 150.934453] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:12:46.026  6885  6885 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:12:46.115  6885  6885 I AndroidRuntime: Using default boot image
+12-26 22:12:46.115  6885  6885 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:12:46.220  6885  6885 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:12:46.309  6885  6885 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-26 22:12:46.540  6885  6885 I AndroidRuntime: VM exiting with result code 0.
+12-26 22:12:46.662  6904  6904 D [Azahar Frontend]: [DirectoryInitialization] User Dir: content://com.android.externalstorage.documents/tree/primary%3AFrosty
+12-26 22:12:46.764  6904  6931 I CitraNative: [   0.000061] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_createLogFile:1087: Logging backend initialised
+12-26 22:12:46.764  6904  6931 I CitraNative: [   0.000089] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logUserDirectory:1094: User directory path: content://com.android.externalstorage.documents/tree/primary%3AFrosty
+12-26 22:12:46.768  6904  6931 I CitraNative: [   0.003438] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012466] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1332: Azahar Version: 9d60070 | shelf-preview-9d60070
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012542] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1333: Host CPU: Android virtual processor
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012550] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1335: Host OS: Android API level 34
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012571] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Manufacturer - Google
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012577] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Model - sdk_gphone64_x86_64
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012587] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Manufacturer - AOSP
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012594] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Model - ranchu
+12-26 22:12:46.777  6904  6931 I CitraNative: [   0.012864] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Total System Memory - 4.0 GB
+12-26 22:12:46.781  6904  6932 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 22:12:46.782  6904  6932 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 22:12:46.822  6904  6931 I CitraNative: [   0.057808] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: OpenGL ES Renderer - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-26 22:12:46.896  6904  6931 E CitraNative: [   0.131897] Service.FS <Error> core/file_sys/savedata_archive.cpp:OpenFile:76: Non-existing file /nand/data/00000000000000000000000000000000/sysdata/00010017/00000000/config can't be open without mode create.
+12-26 22:12:46.904  6904  6931 E CitraNative: [   0.140095] Service.FS <Error> core/file_sys/savedata_archive.cpp:DeleteFile:117: File not found /nand/data/00000000000000000000000000000000/sysdata/00010017/00000000/config
+12-26 22:12:46.918  6904  6931 I CitraNative: [   0.153623] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
+12-26 22:12:46.919  6904  6931 E CitraNative: [   0.154404] Service.CFG <Error> core/hle/service/cfg/cfg.cpp:SaveMacAddress:1162: Cannot open mac address file for write
+12-26 22:12:47.289  6904  6931 I CitraNative: [   0.525297] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:47.296  6904  6931 I CitraNative: [   0.531861] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:47.298  6904  6931 I CitraNative: [   0.533453] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:47.301  6904  6931 I CitraNative: [   0.536411] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:47.303  6904  6931 I CitraNative: [   0.538519] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:47.305  6904  6931 I CitraNative: [   0.540855] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:47.307  6904  6931 I CitraNative: [   0.542504] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:12:47.308  6904  6931 I CitraNative: [   0.544223] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:12:48.889  6904  6931 I CitraNative: [   2.124916] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:49.018  6904  6931 I CitraNative: [   2.251619] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:49.204  6904  6931 I CitraNative: [   2.440058] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:12:49.209  6904  6931 I CitraNative: [   2.445305] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:12:49.476  6904  6931 I CitraNative: [   2.711674] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:49.477  6904  6931 I CitraNative: [   2.713036] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:49.557  6904  6931 I CitraNative: [   2.792727] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:49.558  6904  6931 I CitraNative: [   2.793816] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:49.620  6904  6931 I CitraNative: [   2.856045] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:49.621  6904  6931 I CitraNative: [   2.857213] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:49.652  6904  6931 I CitraNative: [   2.887338] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:49.653  6904  6931 I CitraNative: [   2.888385] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:49.681  6904  6931 I CitraNative: [   2.916673] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:49.682  6904  6931 I CitraNative: [   2.917706] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:49.746  6904  6931 I CitraNative: [   2.981959] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:12:49.747  6904  6931 I CitraNative: [   2.983192] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
