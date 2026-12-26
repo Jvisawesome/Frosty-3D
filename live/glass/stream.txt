@@ -1,0 +1,464 @@
+id-Received-Millis=[1798324034613], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798324034604]}
+12-26 22:27:14.753  6493  6518 D EGL_emulation: app_time_stats: avg=59.09ms min=29.79ms max=127.27ms count=17
+12-26 22:27:14.835  5201  6653 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+12-26 22:27:14.846   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(10)
+12-26 22:27:15.048   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(20)
+12-26 22:27:15.147  6493  6521 D EGL_emulation: app_time_stats: avg=33.62ms min=27.04ms max=45.17ms count=30
+12-26 22:27:15.560  5201  5307 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-26 22:27:15.771  6493  6518 D EGL_emulation: app_time_stats: avg=53.50ms min=8.45ms max=134.36ms count=19
+12-26 22:27:15.860  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 2334/2339 (recycle/alloc) - 11/4668 (fetch/transfer)
+12-26 22:27:15.862   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 2326/2333 (recycle/alloc) - 22/2331 (fetch/transfer)
+12-26 22:27:16.058  1677  2790 W A       : [Download] response code: 400
+12-26 22:27:16.153  6493  6521 D EGL_emulation: app_time_stats: avg=38.46ms min=29.63ms max=49.59ms count=26
+12-26 22:27:16.181   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(6)
+12-26 22:27:16.260   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(10)
+12-26 22:27:16.362   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(12)
+12-26 22:27:16.431   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:16.828  6493  6518 D EGL_emulation: app_time_stats: avg=62.08ms min=33.46ms max=143.60ms count=17
+12-26 22:27:17.170  6493  6521 D EGL_emulation: app_time_stats: avg=37.11ms min=30.36ms max=47.56ms count=27
+12-26 22:27:17.790   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(12)
+12-26 22:27:17.878  6493  6518 D EGL_emulation: app_time_stats: avg=48.94ms min=30.37ms max=97.04ms count=20
+12-26 22:27:18.193  6493  6521 D EGL_emulation: app_time_stats: avg=34.00ms min=27.39ms max=40.94ms count=30
+12-26 22:27:18.894  6493  6518 D EGL_emulation: app_time_stats: avg=55.91ms min=34.61ms max=109.40ms count=18
+12-26 22:27:19.224  6493  6521 D EGL_emulation: app_time_stats: avg=35.51ms min=28.92ms max=44.92ms count=29
+12-26 22:27:19.331   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 22:27:19.718   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(1)
+12-26 22:27:19.830   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:19.899  6493  6518 D EGL_emulation: app_time_stats: avg=49.90ms min=32.57ms max=97.65ms count=20
+12-26 22:27:20.012   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(52)
+12-26 22:27:20.170   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(30)
+12-26 22:27:20.238  6493  6521 D EGL_emulation: app_time_stats: avg=34.64ms min=28.24ms max=41.27ms count=29
+12-26 22:27:20.930  6493  6518 D EGL_emulation: app_time_stats: avg=52.11ms min=5.83ms max=96.05ms count=18
+12-26 22:27:20.990  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 2749/2754 (recycle/alloc) - 11/5498 (fetch/transfer)
+12-26 22:27:21.019   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 2749/2756 (recycle/alloc) - 27/2754 (fetch/transfer)
+12-26 22:27:21.249  6493  6521 D EGL_emulation: app_time_stats: avg=35.75ms min=27.31ms max=43.24ms count=28
+12-26 22:27:21.851   519  2805 D OomAdjuster: Not killing cached processes
+12-26 22:27:21.937  6493  6518 D EGL_emulation: app_time_stats: avg=56.14ms min=6.00ms max=135.68ms count=17
+12-26 22:27:22.267  6493  6521 D EGL_emulation: app_time_stats: avg=35.98ms min=27.41ms max=47.77ms count=28
+12-26 22:27:22.943  6493  6518 D EGL_emulation: app_time_stats: avg=58.76ms min=31.90ms max=104.54ms count=17
+12-26 22:27:23.095   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(30)
+12-26 22:27:23.277  6493  6521 D EGL_emulation: app_time_stats: avg=34.48ms min=25.94ms max=48.86ms count=29
+12-26 22:27:23.491   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(9)
+12-26 22:27:23.971  6493  6518 D EGL_emulation: app_time_stats: avg=57.09ms min=28.09ms max=129.80ms count=18
+12-26 22:27:24.252   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(81)
+12-26 22:27:24.282  6493  6521 D EGL_emulation: app_time_stats: avg=34.46ms min=26.82ms max=39.72ms count=29
+12-26 22:27:24.785   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(10)
+12-26 22:27:24.892   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:24.997   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 22:27:25.076  6493  6518 D EGL_emulation: app_time_stats: avg=60.74ms min=31.10ms max=137.23ms count=18
+12-26 22:27:25.143   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(4)
+12-26 22:27:25.285  6493  6521 D EGL_emulation: app_time_stats: avg=34.58ms min=27.05ms max=41.66ms count=29
+12-26 22:27:25.452   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(9)
+12-26 22:27:25.837   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(36)
+12-26 22:27:25.837  2646  3912 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.840  2646  2646 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.842  2646  2646 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.843  2646  2646 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-26 22:27:25.843  2646  2646 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.843  2646  2646 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.843  2646  2646 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.844  2646  2646 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #4 for com.android.voicemail.impl.ActivationTask@976fcf6 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.845  2646  2646 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@976fcf6 added [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.846  2646  2646 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4998 [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.846  2646  2646 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4998 millis [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:25.849   519  2808 W ProcessStats: Tracking association SourceState{2ede435 com.google.android.googlequicksearchbox:search/10132 Service #13421} whose proc state 8 is better than process ProcessState{3df8dfc com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (15 skipped)
+12-26 22:27:26.008   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(20)
+12-26 22:27:26.085  6493  6518 D EGL_emulation: app_time_stats: avg=59.30ms min=32.12ms max=130.20ms count=17
+12-26 22:27:26.123   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(4)
+12-26 22:27:26.159   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(1)
+12-26 22:27:26.159  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 3144/3149 (recycle/alloc) - 11/6288 (fetch/transfer)
+12-26 22:27:26.161   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 3136/3143 (recycle/alloc) - 30/3141 (fetch/transfer)
+12-26 22:27:26.231   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(2)
+12-26 22:27:26.299  6493  6521 D EGL_emulation: app_time_stats: avg=35.74ms min=29.39ms max=44.74ms count=28
+12-26 22:27:26.381   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(9)
+12-26 22:27:26.494   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(23)
+12-26 22:27:27.184  6493  6518 D EGL_emulation: app_time_stats: avg=57.65ms min=6.43ms max=139.09ms count=18
+12-26 22:27:27.330  6493  6521 D EGL_emulation: app_time_stats: avg=34.84ms min=29.50ms max=47.29ms count=29
+12-26 22:27:28.195  6493  6518 D EGL_emulation: app_time_stats: avg=50.25ms min=30.68ms max=74.84ms count=20
+12-26 22:27:28.360  6493  6521 D EGL_emulation: app_time_stats: avg=35.38ms min=29.69ms max=41.97ms count=29
+12-26 22:27:28.852   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:28.889   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:28.925   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(3)
+12-26 22:27:29.008   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:29.082   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(30)
+12-26 22:27:29.248  6493  6518 D EGL_emulation: app_time_stats: avg=47.87ms min=8.21ms max=110.10ms count=22
+12-26 22:27:29.318   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 22:27:29.403  6493  6521 D EGL_emulation: app_time_stats: avg=37.10ms min=30.22ms max=47.55ms count=28
+12-26 22:27:30.273  6493  6518 D EGL_emulation: app_time_stats: avg=51.24ms min=29.89ms max=111.74ms count=20
+12-26 22:27:30.432  6493  6521 D EGL_emulation: app_time_stats: avg=34.13ms min=26.68ms max=45.37ms count=30
+12-26 22:27:30.854     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-26 22:27:30.827   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(19)
+12-26 22:27:30.847  2646  3912 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@976fcf6 [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:30.848  2646  2646 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-26 22:27:30.850  2646  3912 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:30.854  2646  3912 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-26 22:27:30.854  2646  3912 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-26 22:27:30.856  2646  3912 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-26 22:27:30.862  2646  6656 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-26 22:27:30.862  2646  6656 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-26 22:27:30.934  2646  6656 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 22:27:30.934  2646  6656 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-26 22:27:30.935  2646  3912 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:30.936  2646  3912 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:30.936  2646  3912 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:30.937  2646  3912 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-26 22:27:30.938  2646  3912 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-26 22:27:30.949  2646  6656 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 22:27:30.949  2646  6656 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-26 22:27:30.951  2646  3912 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:30.966  1044  1386 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-26 22:27:30.966  1044  1386 D SmsNumberUtils: destAddr is not formatted.
+12-26 22:27:30.966  1044  1386 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-26 22:27:30.980  2646  3912 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-26 22:27:31.040   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 22:27:31.283  6493  6518 D EGL_emulation: app_time_stats: avg=50.40ms min=8.49ms max=99.22ms count=18
+12-26 22:27:31.333  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 3544/3549 (recycle/alloc) - 11/7088 (fetch/transfer)
+12-26 22:27:31.335   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 3536/3543 (recycle/alloc) - 33/3541 (fetch/transfer)
+12-26 22:27:31.456  6493  6521 D EGL_emulation: app_time_stats: avg=34.20ms min=28.48ms max=41.61ms count=29
+12-26 22:27:31.500  2646  2646 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-26 22:27:32.061   519   519 I ResourceTimer: GetResourceValue count=9053 pvalues=1000,5000,7000,22000
+12-26 22:27:32.061   519   519 I ResourceTimer: RetrieveAttributes count=12452 pvalues=1000,1000,3000,13000
+12-26 22:27:32.320  6493  6518 D EGL_emulation: app_time_stats: avg=57.38ms min=33.41ms max=135.21ms count=18
+12-26 22:27:32.406   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(79)
+12-26 22:27:32.457  6493  6521 D EGL_emulation: app_time_stats: avg=35.17ms min=28.29ms max=49.61ms count=28
+12-26 22:27:32.743   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:32.769   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(7)
+12-26 22:27:32.862   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:32.936   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:33.004   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(34)
+12-26 22:27:33.357  6493  6518 D EGL_emulation: app_time_stats: avg=79.80ms min=38.71ms max=147.42ms count=13
+12-26 22:27:33.459  6493  6521 D EGL_emulation: app_time_stats: avg=38.32ms min=29.36ms max=46.54ms count=26
+12-26 22:27:34.395  6493  6518 D EGL_emulation: app_time_stats: avg=69.10ms min=32.42ms max=113.62ms count=15
+12-26 22:27:34.469  6493  6521 D EGL_emulation: app_time_stats: avg=37.19ms min=27.80ms max=46.61ms count=27
+12-26 22:27:34.863   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(22)
+12-26 22:27:34.957   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:35.109   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(34)
+12-26 22:27:35.253   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(31)
+12-26 22:27:35.296   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(22)
+12-26 22:27:35.335   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(9)
+12-26 22:27:35.376   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(3)
+12-26 22:27:35.408  6659  6659 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 22:27:35.411  6659  6659 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 22:27:35.459  6493  6518 D EGL_emulation: app_time_stats: avg=53.02ms min=32.54ms max=96.34ms count=20
+12-26 22:27:35.470   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 22:27:35.639     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 22:27:35.473  6659  6660 I Gralloc4: mapper 4.x is not supported
+12-26 22:27:35.502   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(16)
+12-26 22:27:35.514  6493  6521 D EGL_emulation: app_time_stats: avg=36.14ms min=27.83ms max=44.32ms count=28
+12-26 22:27:36.147  6661  6661 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:27:36.154  6661  6661 I AndroidRuntime: Using default boot image
+12-26 22:27:36.155  6661  6661 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:27:36.159  6661  6661 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 22:27:36.161  6661  6661 I app_process: Using CollectorTypeCC GC.
+12-26 22:27:36.251  6661  6661 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:27:36.261  6661  6661 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 22:27:36.262  6661  6661 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-26 22:27:36.268  6661  6661 W app_process: Unexpected CPU variant for x86: x86_64.
+12-26 22:27:36.268  6661  6661 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 22:27:36.271  6661  6661 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-26 22:27:36.272  6661  6661 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-26 22:27:36.286  6661  6661 W main    : type=1400 audit(0.0:143): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:36.292  6661  6661 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-26 22:27:36.297  6661  6661 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-26 22:27:36.297  6661  6661 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-26 22:27:36.298  6661  6661 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:27:36.290  6661  6661 W main    : type=1400 audit(0.0:144): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:36.306  6661  6661 D UiAutomationConnection: Created on user UserHandle{0}
+12-26 22:27:36.306  6661  6661 I UiAutomation: Initialized for user 0 on display 0
+12-26 22:27:36.306  6661  6661 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-26 22:27:36.294  6661  6661 W main    : type=1400 audit(0.0:145): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:36.311   519  2808 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-26 22:27:36.311   519  2808 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-26 22:27:36.313   519  2808 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:36.315  1610  3318 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:36.315  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:36.315  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:36.315  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:36.315  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:36.317  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:36.317  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:36.317  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:36.317  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:36.318   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-26 22:27:36.321  6661  6674 V UiAutomation: Init UiAutomation@8a66c2f[id=29, displayId=0, flags=0]
+12-26 22:27:36.322  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:36.323   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:36.323  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:36.325   519   532 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:36.340  1610  2971 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:36.342  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:36.343  1677  2286 I A       : NGA disabled due to not being eligible.
+12-26 22:27:36.345  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:36.345  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:36.346  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:36.346  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:36.348  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:36.348  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:36.348  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:36.353  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:36.354   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:36.356  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:36.478  6493  6518 D EGL_emulation: app_time_stats: avg=57.90ms min=5.31ms max=100.25ms count=17
+12-26 22:27:36.518  6493  6521 D EGL_emulation: app_time_stats: avg=39.66ms min=28.76ms max=56.91ms count=25
+12-26 22:27:36.564  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 3928/3933 (recycle/alloc) - 11/7856 (fetch/transfer)
+12-26 22:27:36.565   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 3920/3927 (recycle/alloc) - 37/3925 (fetch/transfer)
+12-26 22:27:37.006   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 22:27:37.482  6493  6518 D EGL_emulation: app_time_stats: avg=66.89ms min=38.11ms max=103.06ms count=15
+12-26 22:27:37.518  6661  6661 W AccessibilityNodeInfoDumper: Fetch time: 65ms
+12-26 22:27:37.520   519  2808 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:37.520   519  2808 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-26 22:27:37.521   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-26 22:27:37.524  6661  6661 D AndroidRuntime: Shutting down VM
+12-26 22:27:37.527  1610  2971 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:37.528  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:37.528  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:37.528  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:37.529  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:37.530  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:37.530  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:37.530  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:37.530  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:37.531  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:37.531  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:37.532   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:37.547  1677  2290 I A       : NGA disabled due to not being eligible.
+12-26 22:27:37.547  6493  6521 D EGL_emulation: app_time_stats: avg=33.80ms min=27.30ms max=52.26ms count=30
+12-26 22:27:37.760   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(41)
+12-26 22:27:37.988   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:38.112   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(4)
+12-26 22:27:38.145   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(1)
+12-26 22:27:38.372   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(33)
+12-26 22:27:38.438  1097  1097 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=353.99902, y[0]=763.001, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=317345, downTime=317345, deviceId=-1, source=0x1002, displayId=0, eventId=-204404818 }
+12-26 22:27:38.440  1097  1097 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=353.99902, y[0]=763.001, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=317345, downTime=317345, deviceId=-1, source=0x1002, displayId=0, eventId=-610662376 }
+12-26 22:27:38.553   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(24)
+12-26 22:27:38.582  6493  6521 D EGL_emulation: app_time_stats: avg=36.55ms min=30.35ms max=62.65ms count=28
+12-26 22:27:38.675   397  3142 D audioserver: FGS Logger Transaction failed
+12-26 22:27:38.675   397  3142 D audioserver: -129
+12-26 22:27:38.689   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(9)
+12-26 22:27:38.791  6493  6518 D EGL_emulation: app_time_stats: avg=78.47ms min=8.75ms max=344.87ms count=15
+12-26 22:27:38.848   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(9)
+12-26 22:27:38.893   397   498 D audioserver: FGS Logger Transaction failed
+12-26 22:27:38.893   397   498 D audioserver: -129
+12-26 22:27:38.965  6493  6493 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cf296c
+12-26 22:27:38.970   519  2808 D CoreBackPreview: Window{a88f8c u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback null
+12-26 22:27:39.007   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(15)
+12-26 22:27:39.060   519  2808 W InputManager-JNI: Input channel object 'a88f8c io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 22:27:39.065  6493  6493 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@42dd52
+12-26 22:27:39.066   519  2808 D CoreBackPreview: Window{77f83b5 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback null
+12-26 22:27:39.068   519  2808 W InputManager-JNI: Input channel object '77f83b5 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 22:27:39.088   519   541 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-26 22:27:39.162   519  2808 I ImeTracker: io.github.jvisawesome.frosty3d:2ad3ae9f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 22:27:39.162   519  2808 I ImeTracker: io.github.jvisawesome.frosty3d:2ad3ae9f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 22:27:39.162  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 22:27:39.163  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 22:27:39.164  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jvisawesome.frosty3d fieldId=0 fieldName=null extras=null}, false)
+12-26 22:27:39.164  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 22:27:39.164  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 22:27:39.305   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:39.358   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:39.363   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 22:27:39.541   827   900 D EGL_emulation: app_time_stats: avg=18338.70ms min=36.08ms max=36641.32ms count=2
+12-26 22:27:39.608  6493  6521 D EGL_emulation: app_time_stats: avg=39.06ms min=27.18ms max=66.48ms count=26
+12-26 22:27:39.651   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(114)
+12-26 22:27:39.719   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(6)
+12-26 22:27:39.809   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:39.814  6493  6518 D EGL_emulation: app_time_stats: avg=113.56ms min=32.38ms max=267.29ms count=9
+12-26 22:27:39.852   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:39.877   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:40.088   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(1)
+12-26 22:27:40.196   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(33)
+12-26 22:27:40.568   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(6)
+12-26 22:27:40.610  6493  6521 D EGL_emulation: app_time_stats: avg=38.44ms min=30.75ms max=48.55ms count=26
+12-26 22:27:40.677   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(6)
+12-26 22:27:40.853   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:40.895  6493  6518 D EGL_emulation: app_time_stats: avg=43.65ms min=3.42ms max=94.19ms count=24
+12-26 22:27:40.998   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(2)
+12-26 22:27:41.033   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(21)
+12-26 22:27:41.611  6493  6521 D EGL_emulation: app_time_stats: avg=34.25ms min=27.76ms max=50.96ms count=29
+12-26 22:27:41.791  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 4335/4340 (recycle/alloc) - 11/8670 (fetch/transfer)
+12-26 22:27:41.792   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 4327/4334 (recycle/alloc) - 40/4332 (fetch/transfer)
+12-26 22:27:41.928  6493  6518 D EGL_emulation: app_time_stats: avg=55.50ms min=7.36ms max=112.40ms count=18
+12-26 22:27:42.100   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(56)
+12-26 22:27:42.235   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(34)
+12-26 22:27:42.371   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:42.508   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:42.620   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:42.626  6493  6521 D EGL_emulation: app_time_stats: avg=36.12ms min=29.05ms max=43.15ms count=28
+12-26 22:27:42.688   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:42.892   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(10)
+12-26 22:27:42.957  6493  6518 D EGL_emulation: app_time_stats: avg=53.98ms min=30.05ms max=112.92ms count=19
+12-26 22:27:43.076   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(12)
+12-26 22:27:43.416   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(32)
+12-26 22:27:43.653  6493  6521 D EGL_emulation: app_time_stats: avg=35.24ms min=26.80ms max=50.97ms count=29
+12-26 22:27:43.686   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(1)
+12-26 22:27:43.870   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(22)
+12-26 22:27:43.935   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(37)
+12-26 22:27:43.980  6493  6518 D EGL_emulation: app_time_stats: avg=56.79ms min=15.40ms max=132.75ms count=18
+12-26 22:27:44.001  6688  6688 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 22:27:44.002  6688  6688 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 22:27:44.238     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 22:27:44.067   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 22:27:44.067  6688  6689 I Gralloc4: mapper 4.x is not supported
+12-26 22:27:44.142   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(24)
+12-26 22:27:44.181   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(10)
+12-26 22:27:44.225   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:44.275   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:44.320   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(12)
+12-26 22:27:44.680  6493  6521 D EGL_emulation: app_time_stats: avg=37.96ms min=29.37ms max=53.49ms count=27
+12-26 22:27:44.967   519   548 D OomAdjuster: Not killing cached processes
+12-26 22:27:44.968   519   548 D ActivityManager: sync unfroze 1045 com.android.settings for 10
+12-26 22:27:44.968   519   548 D ActivityManager: sync unfroze 3600 com.android.dynsystem:dynsystem for 10
+12-26 22:27:44.968   519   548 D ActivityManager: sync unfroze 3452 com.android.dynsystem for 10
+12-26 22:27:44.968   519   548 D ActivityManager: sync unfroze 2438 com.android.localtransport for 10
+12-26 22:27:44.976   519   548 D ActivityManager: sync unfroze 1782 com.android.keychain for 10
+12-26 22:27:44.977   519   548 W ProcessStats: Tracking association SourceState{2ede435 com.google.android.googlequicksearchbox:search/10132 Service #13422} whose proc state 8 is better than process ProcessState{3df8dfc com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (3 skipped)
+12-26 22:27:44.981  6493  6518 D EGL_emulation: app_time_stats: avg=51.90ms min=6.13ms max=124.80ms count=19
+12-26 22:27:45.135  6691  6691 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:27:45.157  6691  6691 I AndroidRuntime: Using default boot image
+12-26 22:27:45.157  6691  6691 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:27:45.162  6691  6691 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 22:27:45.162  6691  6691 I app_process: Using CollectorTypeCC GC.
+12-26 22:27:45.407  6691  6691 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:27:45.446  6691  6691 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 22:27:45.446  6691  6691 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-26 22:27:45.481  6691  6691 W app_process: Unexpected CPU variant for x86: x86_64.
+12-26 22:27:45.481  6691  6691 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 22:27:45.484  6691  6691 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-26 22:27:45.515  6691  6691 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-26 22:27:45.560  6691  6691 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-26 22:27:45.560  6691  6691 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-26 22:27:45.560  6691  6691 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-26 22:27:45.561  6691  6691 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:27:45.558  6691  6691 W main    : type=1400 audit(0.0:146): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:45.558  6691  6691 W main    : type=1400 audit(0.0:147): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:45.558  6691  6691 W main    : type=1400 audit(0.0:148): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:45.587  6691  6691 D UiAutomationConnection: Created on user UserHandle{0}
+12-26 22:27:45.589  6691  6691 I UiAutomation: Initialized for user 0 on display 0
+12-26 22:27:45.590  6691  6691 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-26 22:27:45.599   519   809 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-26 22:27:45.599   519   809 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-26 22:27:45.601   519   809 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:45.623   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-26 22:27:45.629  1677  2290 I A       : NGA disabled due to not being eligible.
+12-26 22:27:45.629  1610  2971 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:45.630  6691  6706 V UiAutomation: Init UiAutomation@5dd9e0[id=30, displayId=0, flags=0]
+12-26 22:27:45.633  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:45.633  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:45.633  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:45.633  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:45.633  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:45.633  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:45.633  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:45.633  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:45.636   519  1400 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:45.637  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:45.691  6493  6521 D EGL_emulation: app_time_stats: avg=35.83ms min=26.89ms max=43.17ms count=28
+12-26 22:27:45.696  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:45.697   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:45.699  1610  3318 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:45.699  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:45.699  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:45.699  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:45.710   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:45.748   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(28)
+12-26 22:27:45.825   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(8)
+12-26 22:27:45.931   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(23)
+12-26 22:27:45.997  6493  6518 D EGL_emulation: app_time_stats: avg=45.55ms min=4.28ms max=119.54ms count=20
+12-26 22:27:46.201   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(19)
+12-26 22:27:46.432   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(2)
+12-26 22:27:46.548   519   540 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:46.549   519   540 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:46.550   519   540 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:46.550   519   540 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:46.632   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(45)
+12-26 22:27:46.711  6493  6521 D EGL_emulation: app_time_stats: avg=33.88ms min=27.52ms max=42.02ms count=30
+12-26 22:27:46.785  6691  6691 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cf9a; boundsInParent: Rect(0, 0 - 321, 322); boundsInScreen: Rect(18, 116 - 339, 438); boundsInWindow: Rect(18, 116 - 339, 438); packageName: io.github.jvisawesome.frosty3d; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 22:27:46.787  6691  6691 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-26 22:27:46.789   519  2808 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:46.789   519  2808 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-26 22:27:46.790  1610  3318 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:46.790  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: Predicting[0]: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: EchoTargets: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:46.791  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:46.792  1610  1900 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:46.792   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:46.794  6691  6691 D AndroidRuntime: Shutting down VM
+12-26 22:27:46.795  1677  2286 I A       : NGA disabled due to not being eligible.
+12-26 22:27:46.798   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-26 22:27:46.891   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:46.913  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 4627/4632 (recycle/alloc) - 11/9254 (fetch/transfer)
+12-26 22:27:46.984   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 4622/4629 (recycle/alloc) - 41/4627 (fetch/transfer)
+12-26 22:27:47.023  6493  6518 D EGL_emulation: app_time_stats: avg=56.84ms min=21.80ms max=134.06ms count=18
+12-26 22:27:47.089   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:47.307   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(73)
+12-26 22:27:47.335   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(6)
+12-26 22:27:47.430   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(11)
+12-26 22:27:47.541   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(42)
+12-26 22:27:47.806     0     0 I binder  : undelivered transaction 771415, process died.
+12-26 22:27:47.675   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(7)
+12-26 22:27:47.718  6493  6521 D EGL_emulation: app_time_stats: avg=37.29ms min=29.67ms max=53.80ms count=27
+12-26 22:27:47.744  1097  1097 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=709.0, y[0]=537.999, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=326663, downTime=326663, deviceId=-1, source=0x1002, displayId=0, eventId=-749988184 }
+12-26 22:27:48.024  6493  6518 D EGL_emulation: app_time_stats: avg=47.61ms min=31.66ms max=102.84ms count=21
+12-26 22:27:48.278   397  3142 D audioserver: FGS Logger Transaction failed
+12-26 22:27:48.278   397  3142 D audioserver: -129
+12-26 22:27:48.330   519   758 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-26 22:27:48.332   519  1400 D CoreBackPreview: Window{a08ffd4 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb01e1f, mPriority=0, mIsAnimationCallback=false}
+12-26 22:27:48.359   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(2)
+12-26 22:27:48.395   827   900 D EGL_emulation: app_time_stats: avg=4426.64ms min=50.03ms max=8803.26ms count=2
+12-26 22:27:48.469   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(15)
+12-26 22:27:48.744  1097  1097 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=709.0, y[0]=537.999, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=327664, downTime=326663, deviceId=-1, source=0x1002, displayId=0, eventId=-864189080 }
+12-26 22:27:48.763   397   498 D audioserver: FGS Logger Transaction failed
+12-26 22:27:48.763   397   498 D audioserver: -129
+12-26 22:27:48.774  6493  6521 D EGL_emulation: app_time_stats: avg=37.32ms min=28.05ms max=64.22ms count=28
+12-26 22:27:48.829   519   809 I ImeTracker: io.github.jvisawesome.frosty3d:b9c942c2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 22:27:48.829   519   809 I ImeTracker: io.github.jvisawesome.frosty3d:b9c942c2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 22:27:48.830  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 22:27:48.831  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 22:27:48.831  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jvisawesome.frosty3d fieldId=0 fieldName=null extras=null}, false)
+12-26 22:27:48.831  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 22:27:48.835  1511  1511 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 22:27:49.035   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(5)
+12-26 22:27:49.070  6493  6518 D EGL_emulation: app_time_stats: avg=130.14ms min=34.20ms max=425.68ms count=8
+12-26 22:27:49.192   519  2805 D ActivityManager: sync unfroze 1649 com.google.process.gservices for 7
+12-26 22:27:49.226   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(61)
+12-26 22:27:49.362   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 22:27:49.804  6493  6521 D EGL_emulation: app_time_stats: avg=37.93ms min=30.74ms max=92.76ms count=27
+12-26 22:27:50.074  6493  6518 D EGL_emulation: app_time_stats: avg=70.89ms min=22.86ms max=134.77ms count=14
+12-26 22:27:50.178   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(3)
+12-26 22:27:50.323   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(23)
+12-26 22:27:50.355   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(1)
+12-26 22:27:50.814  6493  6521 D EGL_emulation: app_time_stats: avg=34.75ms min=27.41ms max=47.44ms count=29
+12-26 22:27:50.922   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(14)
+12-26 22:27:51.097  6493  6518 D EGL_emulation: app_time_stats: avg=53.64ms min=31.25ms max=132.92ms count=19
+12-26 22:27:51.398   397   498 D AudioFlinger: mixer(0x7bbcbc30c930) throttle end: throttle time(2)
+12-26 22:27:51.420   336  6725 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-26 22:27:51.426   336  6726 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-26 22:27:51.426   336  6726 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x721a79a2d0f0
+12-26 22:27:51.426   336  6726 I resolv  : doQuery: rcode=0, ancount=8, return value=485
+12-26 22:27:51.434   336  6727 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-26 22:27:51.434   336  6727 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x721aa9a1be20
+12-26 22:27:51.434   336  6727 I resolv  : doQuery: rcode=0, ancount=8, return value=389
+12-26 22:27:51.834  6493  6521 D EGL_emulation: app_time_stats: avg=34.99ms min=26.71ms max=40.36ms count=29
+12-26 22:27:52.044   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 22:27:52.067  6493  6540 D BufferPoolAccessor2.0: bufferpool2 0x7cf05ac33ab8 : 4(131072 size) total buffers - 4(131072 size) used buffers - 4934/4939 (recycle/alloc) - 11/9868 (fetch/transfer)
+12-26 22:27:52.124  6493  6518 D EGL_emulation: app_time_stats: avg=54.01ms min=33.33ms max=82.14ms count=19
+12-26 22:27:52.169   478  6541 D BufferPoolAccessor2.0: bufferpool2 0x7193ae7f1598 : 4(131072 size) total buffers - 1(32768 size) used buffers - 4930/4937 (recycle/alloc) - 43/4935 (fetch/transfer)
+12-26 22:27:52.225  6729  6729 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 22:27:52.225  6729  6729 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 22:27:52.316   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 22:27:52.316  6729  6731 I Gralloc4: mapper 4.x is not supported
+12-26 22:27:52.483     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 22:27:52.863  6493  6521 D EGL_emulation: app_time_stats: avg=37.29ms min=27.75ms max=48.79ms count=27
