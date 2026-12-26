@@ -1237,6 +1237,16 @@
     <string name="shelf_note_days">%1$d days ago</string>
     <string name="shelf_note_missed">Missed you</string>
 
+    <!-- Cartridge pictures -->
+    <string name="art_title">Cartridge art</string>
+    <string name="art_looking">Looking for pictures…</string>
+    <string name="art_pick">Tap the one to show</string>
+    <string name="art_none">No other pictures could be found right now</string>
+    <string name="art_automatic">Automatic</string>
+    <string name="art_card">Cartridge</string>
+    <string name="art_box">Box art</string>
+    <string name="art_drawn">Game icon</string>
+
     <!-- The looks -->
     <string name="look_title">Look and music</string>
     <string name="look_description">Glass city, cream or classic menus, and the music that plays in them</string>

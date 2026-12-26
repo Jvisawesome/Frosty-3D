@@ -43,7 +43,8 @@ REGIONS = {
 # and whose picture to borrow when the game's own region has none
 SISTERS = {"E": "PXYDFSIJKWC", "J": "EPKWCXYDFSI", "K": "JEPWCXYDFSI"}
 EUROPEAN_SISTERS = "PXYZDFSIHEJKWC"
-MOST_CARDS = 3
+MOST_CARDS = 6
+MOST_BOXES = 3
 
 
 def norm(name):
@@ -228,7 +229,7 @@ def main(src, out, work="."):
             box += ["B" + n for n in full.get(c, ()) if n in boxes][:1]
         cards = list(dict.fromkeys(own + other))[:MOST_CARDS]
         # libretro's boxes are kept by No-Intro name, so surely of this very game: they go first
-        box = sorted(dict.fromkeys(box), key=lambda b: b[0] != "B")[:2]
+        box = sorted(dict.fromkeys(box), key=lambda b: b[0] != "B")[:MOST_BOXES]
         if cards or box:
             index[code] = cards + box
 
@@ -249,6 +250,13 @@ def main(src, out, work="."):
                 titles[k] = list(dict.fromkeys(found))[:MOST_CARDS + 1]
     for k, files in packs.items():
         titles.setdefault(k, ["A" + f for _, f in files])
+    # a listed game's title leads to the same pictures as its code
+    for code, names in full.items():
+        for k in {key(plain(n)) for n in names}:
+            if len(k) > 2 and code in index:
+                both = list(dict.fromkeys(titles.get(k, []) + index[code]))
+                cards = [p for p in both if p[0] in "LA"][:MOST_CARDS]
+                titles[k] = cards + [p for p in both if p[0] in "BF"][:MOST_BOXES]
 
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"codes": index, "titles": titles}, f, separators=(",", ":"), sort_keys=True,
