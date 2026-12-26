@@ -12,6 +12,7 @@ def adb(*a, out=False, t=60):
     return r.stdout if out else r
 def sh(c, **k): return adb('shell', c, out=True, **k).decode(errors='replace')
 n = 0
+stream = subprocess.Popen(['adb', 'logcat'], stdout=open(f'{OUT}/stream.txt', 'wb'))
 def shot(name, wait=1.2):
     global n; time.sleep(wait)
     open(f'{OUT}/{n:02d}-{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', out=True)); n += 1
@@ -44,6 +45,7 @@ def size(w, h):
 exec(open('tools_scenes.py').read())
 try: main()
 except Exception: say(traceback.format_exc())
+stream.kill(); t = open(f'{OUT}/stream.txt', 'rb').read()[-60000:]; open(f'{OUT}/stream.txt', 'wb').write(t)
 crash = sh('logcat -d -b crash')
 open(f'{OUT}/crash.txt', 'w').write(crash[-20000:])
 open(f'{OUT}/log.txt', 'w').write('\n'.join(l for l in sh('logcat -d').splitlines() if re.search('Citra|Azahar|AndroidRuntime|Shelf|GLES|System.err', l))[-30000:])

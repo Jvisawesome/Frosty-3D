@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: { part: [glass, cream, sizes] }
+      matrix: { part: [stress1, stress2, stress3] }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
