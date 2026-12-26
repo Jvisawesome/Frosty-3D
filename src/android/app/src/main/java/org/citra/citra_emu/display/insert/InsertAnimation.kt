@@ -11,6 +11,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PixelFormat
+import android.graphics.drawable.BitmapDrawable
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.opengl.GLES30
@@ -19,22 +20,16 @@ import android.opengl.GLUtils
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.preference.PreferenceManager
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import kotlin.concurrent.thread
-import kotlin.math.PI
-import kotlin.math.asin
-import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.min
 import kotlin.math.sin
-import kotlin.math.sqrt
 import org.citra.citra_emu.R
-import org.citra.citra_emu.display.insert.InsertMeshes.SLOT_X
-import org.citra.citra_emu.display.insert.InsertMeshes.SLOT_Y
 import org.citra.citra_emu.display.insert.InsertMeshes.XW
 import org.citra.citra_emu.display.insert.InsertMeshes.YB
 import org.citra.citra_emu.display.insert.InsertMeshes.ZD
@@ -53,6 +48,7 @@ import org.citra.citra_emu.utils.Log
 class InsertAnimation private constructor(
     private val activity: Activity,
     private val game: Game,
+    @Volatile private var still: ImageView?,
     private val onDone: () -> Unit
 ) : GLSurfaceView(activity),
     GLSurfaceView.Renderer {
@@ -69,14 +65,17 @@ class InsertAnimation private constructor(
 
         /** Plays the animation over [activity]'s content; [onDone] runs on the main thread after. */
         fun show(activity: Activity, game: Game, onDone: () -> Unit): Boolean = try {
-            val view = InsertAnimation(activity, game, onDone)
-            activity.addContentView(
-                view,
-                ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                )
-            )
+            val full = ViewGroup.LayoutParams.MATCH_PARENT
+            // the menu's last picture stays until the first frame here, which continues it
+            val still = CardHandoff.take()?.let { picture ->
+                ImageView(activity).apply {
+                    setImageBitmap(picture)
+                    scaleType = ImageView.ScaleType.FIT_XY
+                    activity.addContentView(this, ViewGroup.LayoutParams(full, full))
+                }
+            }
+            val view = InsertAnimation(activity, game, still, onDone)
+            activity.addContentView(view, ViewGroup.LayoutParams(full, full))
             true
         } catch (e: Exception) {
             Log.error("[InsertAnimation] Can't start: ${e.message}")
@@ -84,10 +83,9 @@ class InsertAnimation private constructor(
         }
 
         // the timeline, in seconds
-        private const val PUSH = 2.62f
-        private const val CLICK = 3.1f
-        private const val ORB0 = 3.45f
-        private const val ORB1 = 4.95f
+        private const val PUSH = InsertPath.PUSH
+        private const val CLICK = InsertPath.CLICK
+        private const val ORB0 = InsertPath.ORB0
         private const val OPEN0 = 3.8f
         private const val OPEN1 = 5.1f
         private const val FADE0 = 5.2f
@@ -219,7 +217,22 @@ class InsertAnimation private constructor(
         width = w
         height = h
         GLES30.glViewport(0, 0, w, h)
+        val picture = (still?.drawable as? BitmapDrawable)?.bitmap
+        if (picture != null) {
+            // the game turned the screen: start from the beginning instead
+            handedOver = picture.width == w && picture.height == h
+            if (!handedOver) dropStill(0)
+        }
         if (scene == null) thread(name = "InsertScene") { scene = loadScene(w, h) }
+    }
+
+    /** True if the card comes from the menu, already in full view */
+    private var handedOver = false
+
+    private fun dropStill(delay: Long) {
+        val view = still ?: return
+        still = null
+        postDelayed({ (view.parent as? ViewGroup)?.removeView(view) }, delay)
     }
 
     /** The skin in use for this screen size, its lid, and its two halves with the screens dark */
@@ -289,19 +302,21 @@ class InsertAnimation private constructor(
         if (finished) return
         val s = scene
         if (s == null) {
-            drawBackground(floatArrayOf(.1f, .1f, .1f), 0f, 1f, null)
+            if (still == null) drawBackground(floatArrayOf(.1f, .1f, .1f), 0f, 1f, null)
             return
         }
         if (!started) {
             // give the card picture a moment to arrive
             if (start == 0L) start = SystemClock.uptimeMillis()
             if (!labelTried && SystemClock.uptimeMillis() - start < 3000) {
-                drawBackground(s.shell, 0f, 1f, null)
+                if (still == null) drawBackground(s.shell, 0f, 1f, null)
                 return
             }
             setUp(s)
             started = true
             start = SystemClock.uptimeMillis()
+            if (handedOver) start -= (InsertPath.HANDOFF * 1000).toLong()
+            dropStill(250)
         }
         if (texLabel == 0 || labelChanged) {
             labelChanged = false
@@ -339,91 +354,10 @@ class InsertAnimation private constructor(
         finished = true
         post {
             sounds.release()
+            dropStill(0)
             (parent as? ViewGroup)?.removeView(this)
             onDone()
         }
-    }
-
-    // --- camera: the same as the video sketches ----------------------------------------------
-    private class Camera(
-        val eye: FloatArray,
-        val r: FloatArray,
-        val u: FloatArray,
-        val f: FloatArray,
-        val focal: Float
-    )
-
-    private fun camera(t: Float): Camera {
-        val tc = min(t, ORB0)
-        val drift = ease(tc / ORB0)
-        val eye0 =
-            floatArrayOf(lerp(6f, -3f, drift), lerp(232f, 220f, drift), lerp(168f, 158f, drift))
-        val tgt0 = floatArrayOf(0f, -6f, 22f)
-        val rel = sub(eye0, tgt0)
-        val r0 = len(rel)
-        var ph0 = atan2(rel[0], -rel[2])
-        if (ph0 < 0) ph0 += (2 * PI).toFloat()
-        val th0 = asin(rel[1] / r0)
-        val k = eio((t - ORB0) / (ORB1 - ORB0))
-        val tgt = lerp3(tgt0, floatArrayOf(0f, 0f, -ZD), k)
-        val rr = lerp(r0, 330f, k)
-        val ph = lerp(ph0, PI.toFloat(), k)
-        val th = lerp(th0, Math.toRadians(79.0).toFloat(), k)
-        val eye = floatArrayOf(
-            tgt[0] + rr * sin(ph) * cos(th),
-            tgt[1] + rr * sin(th),
-            tgt[2] - rr * cos(ph) * cos(th)
-        )
-        val f = norm(sub(tgt, eye))
-        val r = norm(cross(floatArrayOf(0f, 1f, 0f), f))
-        val u = cross(f, r)
-        val focal = min(1650f * height / 1440f, 1650f * width / 1080f)
-        return Camera(eye, r, u, f, focal)
-    }
-
-    /** As the sketches: x = W/2 + f*vx/vz, y = .47H - f*vy/vz, in pixels from the top-left */
-    private fun project(c: Camera, p: FloatArray): FloatArray {
-        val d = sub(p, c.eye)
-        val vx = dot(c.r, d)
-        val vy = dot(c.u, d)
-        val vz = dot(c.f, d)
-        return floatArrayOf(width / 2f + c.focal * vx / vz, height * .47f - c.focal * vy / vz)
-    }
-
-    /** View and projection together, column-major, matching [project] */
-    private fun viewProj(c: Camera): FloatArray {
-        val near = 10f
-        val far = 3000f
-        val fx = 2 * c.focal / width
-        val fy = 2 * c.focal / height
-        val a = (far + near) / (far - near)
-        val b = -2 * far * near / (far - near)
-        val ex = -dot(c.r, c.eye)
-        val ey = -dot(c.u, c.eye)
-        val ez = -dot(c.f, c.eye)
-        // rows of P*V: [fx*r, fx*ex], [fy*u + .06*f, fy*ey + .06*ez], [a*f, a*ez + b], [f, ez]
-        val row0 = floatArrayOf(fx * c.r[0], fx * c.r[1], fx * c.r[2], fx * ex)
-        val row1 = floatArrayOf(
-            fy * c.u[0] + .06f * c.f[0],
-            fy * c.u[1] + .06f * c.f[1],
-            fy * c.u[2] + .06f * c.f[2],
-            fy * ey + .06f * ez
-        )
-        val row2 = floatArrayOf(a * c.f[0], a * c.f[1], a * c.f[2], a * ez + b)
-        val row3 = floatArrayOf(c.f[0], c.f[1], c.f[2], ez)
-        val m = FloatArray(16)
-        for (col in 0 until 4) {
-            m[col * 4] = row0[col]
-            m[col * 4 + 1] = row1[col]
-            m[col * 4 + 2] = row2[col]
-            m[
-                col *
-                    4 +
-                    3
-            ] =
-                row3[col]
-        }
-        return m
     }
 
     // --- motion -------------------------------------------------------------------------------
@@ -447,99 +381,19 @@ class InsertAnimation private constructor(
         return m
     }
 
-    private fun cardPose(t: Float): Pair<FloatArray, FloatArray> {
-        val hand = floatArrayOf(sin(t * 2.3f) * .6f, sin(t * 3.1f) * .5f, 0f)
-        val p00 = floatArrayOf(0f, 80f, 175f)
-        val p0 = floatArrayOf(2f, 128f, 136f)
-        val p1 = floatArrayOf(SLOT_X, SLOT_Y + 1.2f, ZD + 17.5f + 9f)
-        val p1b = floatArrayOf(p1[0], p1[1] - 1.2f, p1[2] - 2f)
-        val p2 = floatArrayOf(SLOT_X, SLOT_Y, ZD - 17.5f + .2f)
-        val p2over = floatArrayOf(p2[0], p2[1], p2[2] - .9f)
-        val showA = Math.toRadians(31.0).toFloat()
-        val pi = PI.toFloat()
-        var pos: FloatArray
-        var a: Float
-        var b: Float
-        when {
-            t < 1.35f -> {
-                val k = 1 - (1 - ((t - .2f) / .9f).coerceIn(0f, 1f)).let { it * it * it }
-                pos = lerp3(p00, p0, k)
-                pos[1] += sin(t * 2.4f) * 1.4f * k
-                a = showA + (1 - k) * .35f
-                b = Math.toRadians(10.0).toFloat() * (1 - k) + sin(t * 1.6f) * .05f
-            }
-
-            t < 2.3f -> {
-                val k = eio((t - 1.35f) / .95f)
-                pos = lerp3(p0, p1, k)
-                pos[1] += sin(k * pi) * 14f
-                for (i in 0..2) pos[i] += hand[i] * k
-                a = lerp(showA, pi, k)
-                b = sin(1.35f * 1.6f) * .05f * (1 - k)
-            }
-
-            t < PUSH -> {
-                val k = ease((t - 2.3f) / (PUSH - 2.3f))
-                pos = lerp3(p1, p1b, k)
-                for (i in 0..2) pos[i] += hand[i] * .5f
-                a = pi
-                b = 0f
-            }
-
-            t < CLICK -> {
-                pos = lerp3(p1b, p2over, eio((t - PUSH) / (CLICK - PUSH)))
-                a = pi
-                b =
-                    0f
-            }
-
-            t < CLICK + .18f -> {
-                pos = lerp3(p2over, p2, ease((t - CLICK) / .18f))
-                a = pi
-                b = 0f
-            }
-
-            else -> {
-                pos = p2
-                a = pi
-                b = 0f
-            }
-        }
-        // model = T(pos) * Ry(b) * Rx(a)
-        val ca = cos(a)
-        val sa = sin(a)
-        val cb = cos(b)
-        val sb = sin(b)
-        val rx =
-            arrayOf(floatArrayOf(1f, 0f, 0f), floatArrayOf(0f, ca, -sa), floatArrayOf(0f, sa, ca))
-        val ry =
-            arrayOf(floatArrayOf(cb, 0f, sb), floatArrayOf(0f, 1f, 0f), floatArrayOf(-sb, 0f, cb))
-        val m = identity()
-        for (i in 0..2) {
-            for (j in 0..2) {
-                var v = 0f
-                for (k in 0..2) v += ry[i][k] * rx[k][j]
-                m[j * 4 + i] = v
-            }
-        }
-        m[12] = pos[0]
-        m[13] = pos[1]
-        m[14] = pos[2]
-        return Pair(m, pos)
-    }
-
     // --- drawing --------------------------------------------------------------------------
     private fun drawScene(s: Scene, t: Float) {
-        val cam = camera(t)
-        val vp = viewProj(cam)
+        val cam = InsertPath.camera(t, width, height)
+        val vp = InsertPath.viewProj(cam, width, height)
         val shell = s.shell
-        val fadeIn = ease(t / .35f)
+        // the console comes up out of the dark; a card from the menu is there from the start
+        val fadeIn = if (handedOver) ease((t - InsertPath.HANDOFF) / .5f) else ease(t / .35f)
         val morph = eio((t - FADE0) / MORPH)
         val out = 1f - ease((t - FADE0 - MORPH) / OUT)
         val alpha = out
 
         // background and the console's soft shadow on the table
-        val c0 = project(cam, floatArrayOf(0f, YB, 4f))
+        val c0 = InsertPath.project(cam, floatArrayOf(0f, YB, 4f), width, height)
         drawBackground(
             shell,
             fadeIn * (1 - morph),
@@ -610,8 +464,9 @@ class InsertAnimation private constructor(
 
         // card, cut off where it passes into the slot
         if (t < ORB0 + .5f) {
-            val (model, _) = cardPose(t)
+            val (model, _) = InsertPath.cardPose(t)
             uniformMatrix(prog3d, "uModel", model)
+            if (handedOver) GLES30.glUniform1f(loc(prog3d, "uAlpha"), alpha * (1 - morph))
             GLES30.glUniform1i(loc(prog3d, "uClip"), if (t >= PUSH - .02f) 1 else 0)
             GLES30.glUniform1f(loc(prog3d, "uClipZ"), ZD)
             drawLit(card, floatArrayOf(.86f, .86f, .84f), .08f, 14f)
@@ -629,8 +484,12 @@ class InsertAnimation private constructor(
             texBottom != 0
         ) {
             val lidM = lidModel(ang)
-            val topSrc = console.lidInnerCorners.map { project(cam, transform(lidM, it)) }
-            val bottomSrc = console.baseInnerCorners.map { project(cam, it) }
+            val topSrc = console.lidInnerCorners.map {
+                InsertPath.project(cam, transform(lidM, it), width, height)
+            }
+            val bottomSrc = console.baseInnerCorners.map {
+                InsertPath.project(cam, it, width, height)
+            }
             drawMorph(texTop, topSrc, rectCorners(s.topRect), morph, alpha)
             drawMorph(texBottom, bottomSrc, rectCorners(s.bottomRect), morph, alpha)
         }
@@ -804,52 +663,6 @@ class InsertAnimation private constructor(
         GLES30.glLinkProgram(p)
         return p
     }
-
-    // --- small math -----------------------------------------------------------------------
-    private fun ease(x: Float): Float {
-        val t = x.coerceIn(0f, 1f)
-        return t * t * (3 - 2 * t)
-    }
-    private fun eio(x: Float): Float {
-        val t = x.coerceIn(0f, 1f)
-        return if (t < .5f) 4 * t * t * t else 1 - (-2 * t + 2).let { it * it * it } / 2
-    }
-    private fun lerp(a: Float, b: Float, t: Float) = a + (b - a) * t
-    private fun lerp3(a: FloatArray, b: FloatArray, t: Float) =
-        floatArrayOf(lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t))
-    private fun sub(a: FloatArray, b: FloatArray) = floatArrayOf(
-        a[0] - b[0],
-        a[1] - b[1],
-        a[2] - b[2]
-    )
-    private fun dot(a: FloatArray, b: FloatArray) = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-    private fun len(a: FloatArray) = sqrt(dot(a, a))
-    private fun norm(a: FloatArray): FloatArray {
-        val l = len(a)
-        return floatArrayOf(
-            a[0] / l,
-            a[1] / l,
-            a[2] / l
-        )
-    }
-    private fun cross(a: FloatArray, b: FloatArray) = floatArrayOf(
-        a[1] * b[2] - a[2] * b[1],
-        a[2] * b[0] - a[0] * b[2],
-        a[0] * b[1] - a[1] * b[0]
-    )
-    private fun scale(c: FloatArray, f: Float) = floatArrayOf(c[0] * f, c[1] * f, c[2] * f)
-    private fun identity() = FloatArray(16).apply {
-        this[0] = 1f
-        this[5] = 1f
-        this[10] = 1f
-        this[15] =
-            1f
-    }
-    private fun transform(m: FloatArray, p: FloatArray) = floatArrayOf(
-        m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12],
-        m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13],
-        m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]
-    )
 }
 
 private const val VERTEX_3D = """#version 300 es
