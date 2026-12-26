@@ -16,7 +16,6 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import android.text.TextPaint
-import android.text.TextUtils
 import android.view.View
 import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
@@ -370,7 +369,7 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
         typeface = art.textFont
         textAlign = Paint.Align.CENTER
     }
-    private var shown = ""
+    private var lines = emptyList<String>()
 
     init {
         isFocusable = true
@@ -420,14 +419,32 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         fill.shader = frost(h.toFloat(), .93f)
-        text.textSize = (w * .088f).coerceAtLeast(11.5f * resources.displayMetrics.density)
+        text.textSize = (w * .082f).coerceAtLeast(11f * resources.displayMetrics.density)
         fit()
     }
 
+    /** The name on one line, or on two; what does not fit then ends in an ellipsis */
     private fun fit() {
-        shown = title?.let {
-            TextUtils.ellipsize(it, text, width * .76f, TextUtils.TruncateAt.END).toString()
-        } ?: ""
+        val name = title ?: ""
+        val room = width * .78f
+        if (name.isEmpty() || room <= 0 || text.measureText(name) <= room) {
+            lines = listOf(name)
+            return
+        }
+        var first = ""
+        for (word in name.split(' ')) {
+            val longer = if (first.isEmpty()) word else "$first $word"
+            if (text.measureText(longer) > room) break
+            first = longer
+        }
+        if (first.isEmpty()) first = name.take(text.breakText(name, true, room, null))
+        lines = listOf(first, shortened(name.substring(first.length).trim(), room))
+    }
+
+    private fun shortened(line: String, room: Float): String {
+        if (text.measureText(line) <= room) return line
+        val fits = text.breakText(line, true, room - text.measureText("…"), null)
+        return line.take(fits).trimEnd() + "…"
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -455,9 +472,11 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
         canvas.drawRoundRect(e, e, w - e, w - e, r, r, fill)
         art.draw(canvas, art.tile, 0f, 0f, w, w)
         if (title == null) return
-        val card = w * .585f
-        art.drawCard(canvas, label, (w - card) / 2 - w * .01f, w * .125f, card)
-        canvas.drawText(shown, w / 2, w * .845f, text)
+        val card = w * .56f
+        art.drawCard(canvas, label, (w - card) / 2 - w * .01f, w * .115f, card)
+        val step = text.textSize * 1.08f
+        val base = w * .812f + text.textSize * .36f - step * (lines.size - 1) / 2
+        lines.forEachIndexed { i, line -> canvas.drawText(line, w / 2, base + i * step, text) }
     }
 }
 

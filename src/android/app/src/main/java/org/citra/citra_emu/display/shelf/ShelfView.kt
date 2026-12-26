@@ -88,7 +88,6 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
     private val places = HashMap<View, Rect>()
 
     init {
-        clipChildren = false
         ShelfMusic.prepareSounds(activity)
 
         panel.orientation = LinearLayout.VERTICAL
