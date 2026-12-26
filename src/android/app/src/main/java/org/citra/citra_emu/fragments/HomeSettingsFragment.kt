@@ -32,7 +32,7 @@ import org.citra.citra_emu.R
 import org.citra.citra_emu.adapters.HomeSettingAdapter
 import org.citra.citra_emu.databinding.DialogSoftwareKeyboardBinding
 import org.citra.citra_emu.databinding.FragmentHomeSettingsBinding
-import org.citra.citra_emu.display.shelf.ShelfMusic
+import org.citra.citra_emu.display.shelf.ShelfOptions
 import org.citra.citra_emu.display.shelf.ShelfPrefs
 import org.citra.citra_emu.features.settings.SettingKeys
 import org.citra.citra_emu.features.settings.model.CitraSettings
@@ -84,6 +84,12 @@ class HomeSettingsFragment : Fragment() {
                 R.string.settings_description,
                 R.drawable.ic_settings,
                 { SettingsActivity.launch(requireContext(), SettingsFile.FILE_NAME_CONFIG, "") }
+            ),
+            HomeSetting(
+                R.string.look_title,
+                R.string.look_description,
+                R.drawable.ic_palette,
+                { ShelfOptions.show(requireActivity(), null) }
             ),
             HomeSetting(
                 R.string.artic_base_connect,
@@ -191,21 +197,6 @@ class HomeSettingsFragment : Fragment() {
                 { SettingsActivity.launch(requireContext(), CitraSettings.SECTION_THEME, "") }
             ),
             HomeSetting(
-                R.string.shelf_switch,
-                R.string.shelf_switch_description,
-                R.drawable.ic_palette,
-                {
-                    val prefs = ShelfPrefs(requireContext())
-                    prefs.enabled = !prefs.enabled
-                    if (!prefs.enabled) ShelfMusic.leave()
-                    Toast.makeText(
-                        requireContext(),
-                        if (prefs.enabled) R.string.shelf_is_on else R.string.shelf_is_off,
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            ),
-            HomeSetting(
                 R.string.about,
                 R.string.about_description,
                 R.drawable.ic_info_outline,
@@ -215,7 +206,10 @@ class HomeSettingsFragment : Fragment() {
                         ?.navigate(R.id.action_homeSettingsFragment_to_aboutFragment)
                 }
             )
-        )
+        ).filter {
+            // colours of its own only has the classic look
+            it.titleId != R.string.preferences_theme || !ShelfPrefs(requireContext()).enabled
+        }
 
         binding.homeSettingsList.apply {
             layoutManager = GridLayoutManager(

@@ -10,14 +10,38 @@ import androidx.preference.PreferenceManager
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.model.Game
 
-/** What the glass city menu remembers */
+/** What the game menu remembers, and which look all the menus have */
 class ShelfPrefs(context: Context) {
     private val prefs = PreferenceManager.getDefaultSharedPreferences(context)
 
-    /** The glass city menu, or the plain game list */
+    /** One of the two looks, or the plain screens and game list */
     var enabled: Boolean
-        get() = prefs.getBoolean("shelfEnabled", true)
-        set(value) = prefs.edit { putBoolean("shelfEnabled", value) }
+        get() = prefs.getBoolean(KEY_ENABLED, true)
+        set(value) = prefs.edit {
+            putBoolean(KEY_ENABLED, value)
+            putLong(KEY_WORN, System.currentTimeMillis())
+        }
+
+    /** Which of the two */
+    val look: Int
+        get() = prefs.getInt(KEY_LOOK, LOOK_GLASS)
+
+    /** In one go, so that the screens change once */
+    fun wear(look: Int) = prefs.edit {
+        putInt(KEY_LOOK, look)
+        putBoolean(KEY_ENABLED, true)
+        // not a setting: something that surely changes, once
+        putLong(KEY_WORN, System.currentTimeMillis())
+    }
+
+    val cream get() = look == LOOK_CREAM
+
+    /** Which music: the look's own, or always the same */
+    var tune: Int
+        get() = prefs.getInt("shelfTune", TUNE_OF_LOOK)
+        set(value) = prefs.edit { putInt("shelfTune", value) }
+
+    val bouncy get() = if (tune == TUNE_OF_LOOK) cream else tune == TUNE_BOUNCY
 
     var music: Boolean
         get() = prefs.getBoolean("shelfMusic", true)
@@ -55,6 +79,17 @@ class ShelfPrefs(context: Context) {
     }
 
     companion object {
+        const val KEY_ENABLED = "shelfEnabled"
+        const val KEY_LOOK = "shelfLook"
+        const val KEY_WORN = "shelfWorn"
+
+        const val LOOK_GLASS = 0
+        const val LOOK_CREAM = 1
+
+        const val TUNE_OF_LOOK = 0
+        const val TUNE_GLASS = 1
+        const val TUNE_BOUNCY = 2
+
         const val SORT_RECENT = 0
         const val SORT_TITLE = 1
         const val SORT_PLAYED = 2

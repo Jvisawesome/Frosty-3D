@@ -34,6 +34,9 @@ object ShelfMusic {
     private const val LOOP_ENTRY = 8 * RATE
     private const val OPENING_FRAMES = 4992000
 
+    /** The bouncy tune; it has no opening, its first bars are one */
+    private const val BOUNCY_FRAMES = 3229091
+
     private val main = Handler(Looper.getMainLooper())
     private var player: Player? = null
     private var openingPlayed = false
@@ -72,6 +75,8 @@ object ShelfMusic {
     private fun start(context: Context, tries: Int) {
         val prefs = ShelfPrefs(context)
         if (!wanted || !prefs.music) return
+        // another tune was chosen
+        if (player != null && player?.bouncy != prefs.bouncy) stop(350)
         if (player == null) {
             // Something else is playing. If it is the game that was just left, it ends in a moment;
             // if it is the user's own music, leave it be.
@@ -83,10 +88,11 @@ object ShelfMusic {
                 }
                 return
             }
-            val opening = prefs.opening && !openingPlayed
+            val bouncy = prefs.bouncy
+            val opening = prefs.opening && !openingPlayed && !bouncy
             openingPlayed = true
             level = 0f
-            player = Player(context, opening).apply { start() }
+            player = Player(context, opening, bouncy).apply { start() }
         }
         fadeTo(prefs.volume, 900)
     }
@@ -132,8 +138,11 @@ object ShelfMusic {
         }
     }
 
-    private class Player(private val context: Context, private val opening: Boolean) :
-        Thread("ShelfMusic") {
+    private class Player(
+        private val context: Context,
+        private val opening: Boolean,
+        val bouncy: Boolean
+    ) : Thread("ShelfMusic") {
         @Volatile private var running = true
 
         @Volatile private var gain = 0f
@@ -184,7 +193,12 @@ object ShelfMusic {
                     decode(R.raw.shelf_opening, 0, OPENING_FRAMES, once = true)
                     skip = LOOP_ENTRY
                 }
-                if (running) decode(R.raw.shelf_menu, skip, LOOP_FRAMES, once = false)
+                if (!running) return
+                if (bouncy) {
+                    decode(R.raw.shelf_bouncy, 0, BOUNCY_FRAMES, once = false)
+                } else {
+                    decode(R.raw.shelf_menu, skip, LOOP_FRAMES, once = false)
+                }
             } catch (e: Exception) {
                 Log.error("[ShelfMusic] ${e.message}")
             } finally {
@@ -279,20 +293,26 @@ object ShelfMusic {
     private var pool: SoundPool? = null
     private var select = 0
     private var play = 0
+    private var pop = 0
+    private var plink = 0
 
     fun prepareSounds(context: Context) {
         if (pool != null) return
         pool = SoundPool.Builder().setMaxStreams(3).setAudioAttributes(attributes).build().also {
             select = it.load(context.applicationContext, R.raw.shelf_select, 1)
             play = it.load(context.applicationContext, R.raw.shelf_play, 1)
+            pop = it.load(context.applicationContext, R.raw.shelf_pop, 1)
+            plink = it.load(context.applicationContext, R.raw.shelf_plink, 1)
         }
     }
 
-    fun soundSelect(context: Context) = sound(context, select, .35f)
+    fun soundSelect(context: Context) = sound(context, select, pop, .35f)
 
-    fun soundPlay(context: Context) = sound(context, play, .55f)
+    fun soundPlay(context: Context) = sound(context, play, plink, .55f)
 
-    private fun sound(context: Context, id: Int, volume: Float) {
-        if (ShelfPrefs(context).sounds) pool?.play(id, volume, volume, 1, 0, 1f)
+    private fun sound(context: Context, glass: Int, cream: Int, volume: Float) {
+        val prefs = ShelfPrefs(context)
+        val id = if (prefs.cream) cream else glass
+        if (prefs.sounds) pool?.play(id, volume, volume, 1, 0, 1f)
     }
 }

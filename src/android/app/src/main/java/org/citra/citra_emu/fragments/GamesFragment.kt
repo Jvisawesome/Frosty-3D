@@ -277,11 +277,7 @@ class GamesFragment : Fragment() {
 
                 override fun onOptions() = ShelfOptions.show(
                     requireActivity(),
-                    onReload = { gamesViewModel.reloadGames(false) },
-                    onClassic = {
-                        ShelfPrefs(requireContext()).enabled = false
-                        showShelf(false)
-                    }
+                    onReload = { gamesViewModel.reloadGames(false) }
                 )
             }
         )

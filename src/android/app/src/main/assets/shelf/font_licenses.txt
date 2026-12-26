@@ -1,5 +1,10 @@
-Copyright (c) 2008-2012, 2014, Andrey V. Panov (panov@canopus.iacp.dvo.ru),
-with Reserved Font Name Istok.
+Fonts of the menu looks, all under the SIL Open Font License 1.1 below:
+
+Zen Dots - Copyright 2021 The Dots Project Authors (https://github.com/googlefonts/zen-dots)
+Exo 2 - Copyright 2013 The Exo 2 Project Authors (https://github.com/googlefonts/Exo-2.0)
+Fredoka - Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+Nunito - Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

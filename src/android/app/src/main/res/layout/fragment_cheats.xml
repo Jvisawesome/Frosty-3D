@@ -5,7 +5,7 @@
     android:id="@+id/sliding_pane_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface">
+    android:background="?attr/lookScreen">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/cheat_list_container"
