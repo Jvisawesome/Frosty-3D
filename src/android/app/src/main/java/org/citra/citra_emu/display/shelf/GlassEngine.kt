@@ -41,8 +41,8 @@ internal class GlassEngine(
 
     // --- all of these belong to the worker
     private val scene = GlassScene(this.context)
-    private var display: EGLDisplay = EGL14.EGL_NO_DISPLAY
-    private var egl: EGLContext = EGL14.EGL_NO_CONTEXT
+    private var display: EGLDisplay? = null
+    private var egl: EGLContext? = null
     private var config: EGLConfig? = null
     private var small: Target? = null
     private var full: Target? = null
@@ -75,20 +75,21 @@ internal class GlassEngine(
     }
 
     private fun open() {
-        if (display != EGL14.EGL_NO_DISPLAY) return
+        if (egl != null) return
         display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
         val version = IntArray(2)
         check(EGL14.eglInitialize(display, version, 0, version, 1)) { "no display" }
         // with smoothed edges if the phone can
         config = choose(4) ?: choose(0) ?: error("no config")
-        egl = EGL14.eglCreateContext(
+        val made = EGL14.eglCreateContext(
             display,
             config,
             EGL14.EGL_NO_CONTEXT,
             intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 3, EGL14.EGL_NONE),
             0
         )
-        check(egl != EGL14.EGL_NO_CONTEXT) { "no context" }
+        check(made != null && made != EGL14.EGL_NO_CONTEXT) { "no context" }
+        egl = made
     }
 
     private fun choose(samples: Int): EGLConfig? {
@@ -200,7 +201,7 @@ internal class GlassEngine(
     val bubbleListener = object : TextureView.SurfaceTextureListener {
         override fun onSurfaceTextureAvailable(texture: SurfaceTexture, w: Int, h: Int) =
             run("start") {
-                val first = egl == EGL14.EGL_NO_CONTEXT
+                val first = egl == null
                 small = target(texture, w, h).also { use(it) }
                 if (first) scene.create()
                 for (action in waiting) action()
@@ -335,9 +336,11 @@ internal class GlassEngine(
             drop(full)
             small = null
             full = null
-            if (egl != EGL14.EGL_NO_CONTEXT) EGL14.eglDestroyContext(display, egl)
-            egl = EGL14.EGL_NO_CONTEXT
-            EGL14.eglReleaseThread()
+            if (egl != null) {
+                EGL14.eglDestroyContext(display, egl)
+                EGL14.eglReleaseThread()
+            }
+            egl = null
             thread.quitSafely()
         }
     }
