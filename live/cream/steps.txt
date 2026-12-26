@@ -1,0 +1,25 @@
+tap Get started 1019 428
+tap Next 1155 802
+tap Select User Folder|Select User Directory|Select Azahar User Folder|User Folder 1019 381
+tap Frosty 352 498
+tap Use this folder 612 813
+tap Allow 885 505
+tap OK 842 499
+tap Games|Applications 1019 474
+NOT FOUND Show roots | on screen: ['sdk_gphone64_x86_64', 'Frosty', 'Files in Frosty', 'List view', 'Frosty', 'New folder', 'Sort by...', 'More options', 'config', 'gpu_drivers', 'log', 'USE THIS FOLDER']
+tap sdk_gphone.*|Android SDK.* 110 126
+tap Games 590 498
+tap Use this folder 612 813
+tap Allow 889 505
+NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
+tap Next 1155 802
+tap Continue 1019 428
+tap Look and music 1085 77
+tap Cream 612 297
+tap Super Mario 3D Land 513 580
+tap Cartridge art 689 728
+tap Box art 611 543
+tap Super Mario 3D Land 513 580
+tap Cartridge art 689 728
+tap Automatic 354 763
+tap Not A Real Game Anywhere 709 326

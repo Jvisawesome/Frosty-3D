@@ -1,0 +1,489 @@
+om.google.android.bluetooth]
+12-26 22:27:47.782   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.782   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:47.783   519   519 D BluetoothDeviceConfigChangeTracker: shouldRestartWhenPropertiesUpdated: INIT_gd_hal_snoop_logger_filtering='true',scan_timeout_millis='300000',location_denylist_name='',audio_policy_hf_enabled='true',INIT_gd_hal_snoop_logger_socket='true',location_denylist_advertising_data='⊈0016AAFE40/00FFFFFFF0,⊆0016AAFE/00FFFFFF,⊆00FF4C0002/00FFFFFFFF',le_audio_enabled_by_default='false',location_denylist_mac='',audio_policy_ag_enabled='true'
+12-26 22:27:47.783   519   519 D BluetoothDeviceConfigListener: All properties unchanged, skipping restart
+12-26 22:27:47.790   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.790   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:47.792   519   519 I ExplicitHealthCheckController: Explicit health check service is bound
+12-26 22:27:47.792   519   519 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-26 22:27:47.793   519   519 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-26 22:27:47.793   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.793   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:47.794   519  1081 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.794   519  1081 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.794   519  1081 D ExplicitHealthCheckController: Getting health check requested packages
+12-26 22:27:47.794   519  2501 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-26 22:27:47.794   519  2501 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-26 22:27:47.795   519  2501 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-26 22:27:47.796   519   615 I RescueParty: Starting to observe: [android, com.google.android.apps.nexuslauncher, com.android.systemui], updated namespace: latency_tracker
+12-26 22:27:47.799   519   546 I PackageWatchdog: Syncing state, reason: observing new packages
+12-26 22:27:47.799   519   546 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.apps.nexuslauncher, com.android.systemui]
+12-26 22:27:47.799   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.799   519   546 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-26 22:27:47.799   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:47.805   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.806   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:47.807   519   519 I ExplicitHealthCheckController: Explicit health check service is bound
+12-26 22:27:47.809   519   519 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-26 22:27:47.809   519   519 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-26 22:27:47.809   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.809   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:47.810   519   615 I RescueParty: Starting to observe: [android], updated namespace: battery_saver
+12-26 22:27:47.810   519   546 I PackageWatchdog: Syncing state, reason: observing new packages
+12-26 22:27:47.810   519   546 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-26 22:27:47.810   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.810   519   546 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-26 22:27:47.810   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:47.810   519  2602 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.822   519   615 I RescueParty: Starting to observe: [android], updated namespace: constrain_display_apis
+12-26 22:27:47.822   519  2602 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.822   519  2602 D ExplicitHealthCheckController: Getting health check requested packages
+12-26 22:27:47.822   519   546 I PackageWatchdog: Syncing state, reason: observing new packages
+12-26 22:27:47.822   519   546 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-26 22:27:47.822   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.822   519   546 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-26 22:27:47.822   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:47.822   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.822   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:47.822   519   519 E DeviceConfig: Parsing int failed for location_mode
+12-26 22:27:47.824   519  2501 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-26 22:27:47.825   519  2501 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-26 22:27:47.825   519  1081 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.825   519  1081 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.831   519  2501 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-26 22:27:47.832   519  1081 I ExplicitHealthCheckController: Service not ready to get health check requested packages. Binding...
+12-26 22:27:47.834   519  1081 I ExplicitHealthCheckController: Explicit health check service is bound
+12-26 22:27:47.836   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.837   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:47.837   519   519 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-26 22:27:47.837   519   519 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-26 22:27:47.837   519   519 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-26 22:27:47.839   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.839   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:47.841   519  1081 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.841   519  1081 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.841   519  1081 D ExplicitHealthCheckController: Getting health check requested packages
+12-26 22:27:47.845   519  1081 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-26 22:27:47.845   519  1081 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-26 22:27:47.847   519  1081 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-26 22:27:47.851   519   615 I RescueParty: Starting to observe: [android], updated namespace: backup_and_restore
+12-26 22:27:47.851   519   546 I PackageWatchdog: Syncing state, reason: observing new packages
+12-26 22:27:47.852   519   546 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-26 22:27:47.852   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.852   519   546 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-26 22:27:47.852   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:47.857   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.857   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:47.858   519   519 I ExplicitHealthCheckController: Explicit health check service is bound
+12-26 22:27:47.864   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.864   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:47.864   519   519 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-26 22:27:47.864   519   519 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-26 22:27:47.864   519   519 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-26 22:27:47.865   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.865   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:47.865   519  2501 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.867  6992  7021 D EGL_emulation: app_time_stats: avg=26.06ms min=10.25ms max=59.35ms count=37
+12-26 22:27:47.868   519  2501 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.869   519  2501 D ExplicitHealthCheckController: Getting health check requested packages
+12-26 22:27:47.873   519  2501 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-26 22:27:47.875   519  2501 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-26 22:27:47.878   519  2501 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-26 22:27:47.880   519   615 I RescueParty: Starting to observe: [android], updated namespace: nnapi_native
+12-26 22:27:47.880   519   546 I PackageWatchdog: Syncing state, reason: observing new packages
+12-26 22:27:47.880   519   546 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-26 22:27:47.880   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.880   519   546 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-26 22:27:47.880   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:47.888   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.888   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:47.891   519   519 I ExplicitHealthCheckController: Explicit health check service is bound
+12-26 22:27:47.892   519   519 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-26 22:27:47.892   519   519 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-26 22:27:47.892   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.893   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:47.895   519  2501 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.895   519  2501 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.895   519  2501 D ExplicitHealthCheckController: Getting health check requested packages
+12-26 22:27:47.895   519  2501 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-26 22:27:47.895   519  2501 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-26 22:27:47.897   519  2501 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-26 22:27:47.904   519   615 I RescueParty: Starting to observe: [android, com.google.android.networkstack], updated namespace: tethering
+12-26 22:27:47.933   519   546 I PackageWatchdog: Syncing state, reason: observing new packages
+12-26 22:27:47.933   519   546 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.networkstack]
+12-26 22:27:47.933   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.933   519   546 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-26 22:27:47.933   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:47.942   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.942   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:47.955   519   519 I ExplicitHealthCheckController: Explicit health check service is bound
+12-26 22:27:47.957   519   519 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-26 22:27:47.957   519   519 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-26 22:27:47.957   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:47.958   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:47.959   519  2501 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.960   519  2501 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:47.960   519  2501 D ExplicitHealthCheckController: Getting health check requested packages
+12-26 22:27:47.961   519  2501 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-26 22:27:47.961   519  2501 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-26 22:27:47.962   519  2501 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-26 22:27:47.971   519   615 I RescueParty: Starting to observe: [android], updated namespace: location
+12-26 22:27:47.976   519   546 I PackageWatchdog: Syncing state, reason: observing new packages
+12-26 22:27:47.976   519   546 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-26 22:27:47.976   519   546 I PackageWatchdog: Syncing state, reason: updated observers
+12-26 22:27:47.976   519   546 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-26 22:27:47.976   519   546 I PackageWatchdog: Saving observer state to file
+12-26 22:27:48.012   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:48.012   519   519 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-26 22:27:48.032   519   519 I ExplicitHealthCheckController: Explicit health check service is bound
+12-26 22:27:48.033   519   519 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-26 22:27:48.034   519   519 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-26 22:27:48.034   519   519 I PackageWatchdog: Syncing health check requests for packages: {}
+12-26 22:27:48.034   519   519 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 22:27:48.035   519  2501 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:48.036   519  2501 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-26 22:27:48.036   519  2501 D ExplicitHealthCheckController: Getting health check requested packages
+12-26 22:27:48.036   519  2501 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-26 22:27:48.038   519  2501 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-26 22:27:48.041   519  2501 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-26 22:27:48.081   519   529 I system_server: Background young concurrent copying GC freed 548577(22MB) AllocSpace objects, 26(512KB) LOS objects, 45% free, 27MB/50MB, paused 52us,147us total 215.373ms
+12-26 22:27:48.102   519   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:48.472   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(3)
+12-26 22:27:48.519  6992  7018 D EGL_emulation: app_time_stats: avg=45.37ms min=27.74ms max=83.07ms count=22
+12-26 22:27:48.874  6992  7021 D EGL_emulation: app_time_stats: avg=22.12ms min=9.48ms max=45.10ms count=45
+12-26 22:27:48.938  1770  3024 W A       : [Download] response code: 400
+12-26 22:27:48.993   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(37)
+12-26 22:27:49.023   519   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:49.024   519   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:49.024   519   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:49.024   519   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-26 22:27:49.087   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(5)
+12-26 22:27:49.447   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(6)
+12-26 22:27:49.551  6992  7018 D EGL_emulation: app_time_stats: avg=41.41ms min=18.98ms max=76.32ms count=24
+12-26 22:27:49.877  6992  7021 D EGL_emulation: app_time_stats: avg=21.87ms min=9.80ms max=56.59ms count=45
+12-26 22:27:50.172   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(21)
+12-26 22:27:50.577  6992  7018 D EGL_emulation: app_time_stats: avg=45.53ms min=30.63ms max=65.94ms count=22
+12-26 22:27:50.620   519  2501 D OomAdjuster: Not killing cached processes
+12-26 22:27:50.690   519  1081 D ActivityManager: sync unfroze 5724 com.google.android.gms for 6
+12-26 22:27:50.727  5724  7173 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+12-26 22:27:50.889  6992  7021 D EGL_emulation: app_time_stats: avg=20.89ms min=8.95ms max=46.97ms count=48
+12-26 22:27:51.370   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(11)
+12-26 22:27:51.396   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(9)
+12-26 22:27:51.438  6992  7039 D BufferPoolAccessor2.0: bufferpool2 0x7c89f0a1c768 : 4(131072 size) total buffers - 4(131072 size) used buffers - 3426/3431 (recycle/alloc) - 13/6852 (fetch/transfer)
+12-26 22:27:51.439   475  7041 D BufferPoolAccessor2.0: bufferpool2 0x7c55a5464bf8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 3417/3425 (recycle/alloc) - 39/3423 (fetch/transfer)
+12-26 22:27:51.585  6992  7018 D EGL_emulation: app_time_stats: avg=43.74ms min=28.14ms max=59.65ms count=23
+12-26 22:27:51.645   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(6)
+12-26 22:27:51.804   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(1)
+12-26 22:27:51.909  6992  7021 D EGL_emulation: app_time_stats: avg=22.57ms min=9.00ms max=59.31ms count=45
+12-26 22:27:52.291   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(33)
+12-26 22:27:52.474   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(18)
+12-26 22:27:52.510   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(2)
+12-26 22:27:52.612  6992  7018 D EGL_emulation: app_time_stats: avg=41.98ms min=17.00ms max=60.95ms count=23
+12-26 22:27:52.643   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(1)
+12-26 22:27:52.915  6992  7021 D EGL_emulation: app_time_stats: avg=20.77ms min=9.51ms max=42.51ms count=48
+12-26 22:27:53.617   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(37)
+12-26 22:27:53.620  6992  7018 D EGL_emulation: app_time_stats: avg=44.91ms min=16.92ms max=72.01ms count=22
+12-26 22:27:53.726  7179  7179 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 22:27:53.729  7179  7179 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 22:27:53.954     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 22:27:53.760   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 22:27:53.760  7179  7180 I Gralloc4: mapper 4.x is not supported
+12-26 22:27:53.821   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(7)
+12-26 22:27:53.889   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(1)
+12-26 22:27:53.943  6992  7021 D EGL_emulation: app_time_stats: avg=21.52ms min=10.43ms max=54.74ms count=47
+12-26 22:27:54.296  7181  7181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:27:54.302  7181  7181 I AndroidRuntime: Using default boot image
+12-26 22:27:54.302  7181  7181 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:27:54.305  7181  7181 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 22:27:54.306  7181  7181 I app_process: Using CollectorTypeCC GC.
+12-26 22:27:54.421  7181  7181 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:27:54.445  7181  7181 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 22:27:54.445  7181  7181 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-26 22:27:54.451  7181  7181 W app_process: Unexpected CPU variant for x86: x86_64.
+12-26 22:27:54.451  7181  7181 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 22:27:54.453  7181  7181 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-26 22:27:54.454  7181  7181 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-26 22:27:54.489  7181  7181 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-26 22:27:54.489  7181  7181 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-26 22:27:54.489  7181  7181 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-26 22:27:54.490  7181  7181 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:27:54.481  7181  7181 W main    : type=1400 audit(0.0:159): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:54.485  7181  7181 W main    : type=1400 audit(0.0:160): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:54.511  7181  7181 D UiAutomationConnection: Created on user UserHandle{0}
+12-26 22:27:54.511  7181  7181 I UiAutomation: Initialized for user 0 on display 0
+12-26 22:27:54.511  7181  7181 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-26 22:27:54.485  7181  7181 W main    : type=1400 audit(0.0:161): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:27:54.513   519  2501 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-26 22:27:54.513   519  2501 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-26 22:27:54.518   519  2501 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:54.525  1642  2493 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:54.526   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-26 22:27:54.527  1770  2205 I A       : NGA disabled due to not being eligible.
+12-26 22:27:54.528  7181  7195 V UiAutomation: Init UiAutomation@8154791[id=31, displayId=0, flags=0]
+12-26 22:27:54.529   519   534 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:54.553  1642  6756 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:54.553  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:27:54.553  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:27:54.553  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:54.553  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:54.554  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:27:54.554  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:27:54.554  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:54.554  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:54.555  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:54.555   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:54.555  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:54.556  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:54.558  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:54.559  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:54.559   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:54.646  6992  7018 D EGL_emulation: app_time_stats: avg=45.99ms min=22.37ms max=80.52ms count=22
+12-26 22:27:54.953  6992  7021 D EGL_emulation: app_time_stats: avg=21.85ms min=10.56ms max=51.25ms count=45
+12-26 22:27:55.568  7181  7181 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-26 22:27:55.570  1642  6756 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:27:55.571   519  2602 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:27:55.571  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:27:55.571  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:27:55.571  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:55.571  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:55.571  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:27:55.572  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:27:55.572  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:27:55.572  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:27:55.572   519  2602 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-26 22:27:55.572  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:27:55.572   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:27:55.573  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:27:55.573  1770  2171 I A       : NGA disabled due to not being eligible.
+12-26 22:27:55.578   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-26 22:27:55.583  7181  7181 D AndroidRuntime: Shutting down VM
+12-26 22:27:55.690  6992  7018 D EGL_emulation: app_time_stats: avg=47.64ms min=20.69ms max=93.97ms count=21
+12-26 22:27:55.958  6992  7021 D EGL_emulation: app_time_stats: avg=22.23ms min=9.25ms max=56.82ms count=45
+12-26 22:27:56.092   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 22:27:56.201   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(8)
+12-26 22:27:56.519  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=353.99902, y[0]=763.001, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=338589, downTime=338589, deviceId=-1, source=0x1002, displayId=0, eventId=-737184455 }
+12-26 22:27:56.520  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=353.99902, y[0]=763.001, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=338589, downTime=338589, deviceId=-1, source=0x1002, displayId=0, eventId=-557662631 }
+12-26 22:27:56.542  6992  7039 D BufferPoolAccessor2.0: bufferpool2 0x7c89f0a1c768 : 4(131072 size) total buffers - 4(131072 size) used buffers - 3789/3794 (recycle/alloc) - 13/7578 (fetch/transfer)
+12-26 22:27:56.588   394   394 D audioserver: FGS Logger Transaction failed
+12-26 22:27:56.588   394   394 D audioserver: -129
+12-26 22:27:56.638   475  7041 D BufferPoolAccessor2.0: bufferpool2 0x7c55a5464bf8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 3783/3791 (recycle/alloc) - 41/3789 (fetch/transfer)
+12-26 22:27:56.674   519  2154 D OomAdjuster: Not killing cached processes
+12-26 22:27:56.678  6992  6992 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e50572b
+12-26 22:27:56.679   519  2154 D CoreBackPreview: Window{95a573e u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback null
+12-26 22:27:56.751  6992  7018 D EGL_emulation: app_time_stats: avg=50.49ms min=17.57ms max=177.03ms count=20
+12-26 22:27:56.753   519  2154 W InputManager-JNI: Input channel object '95a573e io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 22:27:56.756  6992  6992 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c1b926f
+12-26 22:27:56.757   519  2154 D CoreBackPreview: Window{25af37f u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback null
+12-26 22:27:56.773   519  2154 W InputManager-JNI: Input channel object '25af37f io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 22:27:56.795   519   540 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-26 22:27:56.817   519  2527 I ImeTracker: io.github.jvisawesome.frosty3d:6ead7f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 22:27:56.817   519  2527 I ImeTracker: io.github.jvisawesome.frosty3d:6ead7f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 22:27:56.819  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 22:27:56.819  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 22:27:56.819  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jvisawesome.frosty3d fieldId=0 fieldName=null extras=null}, false)
+12-26 22:27:56.819  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 22:27:56.820  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 22:27:56.837   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(4)
+12-26 22:27:56.838   394   502 D audioserver: FGS Logger Transaction failed
+12-26 22:27:56.838   394   502 D audioserver: -129
+12-26 22:27:56.927   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(3)
+12-26 22:27:56.959  6992  7021 D EGL_emulation: app_time_stats: avg=21.09ms min=9.14ms max=64.58ms count=47
+12-26 22:27:57.153   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(2)
+12-26 22:27:57.187   832   887 D EGL_emulation: app_time_stats: avg=17749.24ms min=15.69ms max=35482.80ms count=2
+12-26 22:27:57.426   519   609 D ActivityManager: freezing 2885 com.android.externalstorage
+12-26 22:27:57.427   519   609 D ActivityManager: freezing 1876 com.google.process.gapps
+12-26 22:27:57.449   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(3)
+12-26 22:27:57.625   519  2527 W ProcessStats: Tracking association SourceState{20fc1f1 system/1000 BFgs #13541} whose proc state 4 is better than process ProcessState{fea475c com.google.android.apps.messaging:rcs/10129 pkg=com.google.android.apps.messaging} proc state 14 (10 skipped)
+12-26 22:27:57.636   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 22:27:57.762  6992  7018 D EGL_emulation: app_time_stats: avg=54.33ms min=26.03ms max=142.46ms count=18
+12-26 22:27:57.964  6992  7021 D EGL_emulation: app_time_stats: avg=21.51ms min=9.86ms max=77.13ms count=46
+12-26 22:27:58.604   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(26)
+12-26 22:27:58.717   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(24)
+12-26 22:27:58.764  6992  7018 D EGL_emulation: app_time_stats: avg=41.99ms min=25.35ms max=62.86ms count=23
+12-26 22:27:58.990  6992  7021 D EGL_emulation: app_time_stats: avg=21.18ms min=8.17ms max=36.29ms count=48
+12-26 22:27:59.054   519   537 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+12-26 22:27:59.055   519  7206 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+12-26 22:27:59.125   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(1)
+12-26 22:27:59.549   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(11)
+12-26 22:27:59.601   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(27)
+12-26 22:27:59.805  6992  7018 D EGL_emulation: app_time_stats: avg=40.19ms min=22.45ms max=62.36ms count=25
+12-26 22:27:59.997  6992  7021 D EGL_emulation: app_time_stats: avg=21.78ms min=9.91ms max=36.83ms count=46
+12-26 22:28:00.051   832   887 D EGL_emulation: app_time_stats: avg=1431.80ms min=34.86ms max=2828.74ms count=2
+12-26 22:28:00.081  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:28:00.082  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:28:00.082  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:28:00.082  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:28:00.082  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:28:00.083   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:28:00.100   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(6)
+12-26 22:28:00.827  6992  7018 D EGL_emulation: app_time_stats: avg=40.07ms min=17.44ms max=68.39ms count=25
+12-26 22:28:00.997  6992  7021 D EGL_emulation: app_time_stats: avg=21.04ms min=9.72ms max=37.25ms count=47
+12-26 22:28:01.632  6992  7039 D BufferPoolAccessor2.0: bufferpool2 0x7c89f0a1c768 : 4(131072 size) total buffers - 4(131072 size) used buffers - 4147/4152 (recycle/alloc) - 13/8294 (fetch/transfer)
+12-26 22:28:01.772   475  7041 D BufferPoolAccessor2.0: bufferpool2 0x7c55a5464bf8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 4150/4158 (recycle/alloc) - 45/4156 (fetch/transfer)
+12-26 22:28:01.876  6992  7018 D EGL_emulation: app_time_stats: avg=47.60ms min=27.08ms max=79.26ms count=22
+12-26 22:28:02.004  6992  7021 D EGL_emulation: app_time_stats: avg=19.11ms min=9.27ms max=39.18ms count=52
+12-26 22:28:02.049   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(2)
+12-26 22:28:02.111  7209  7209 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 22:28:02.112  7209  7209 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 22:28:02.134   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 22:28:02.135  7209  7210 I Gralloc4: mapper 4.x is not supported
+12-26 22:28:02.327     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 22:28:02.435   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(6)
+12-26 22:28:02.525   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(1)
+12-26 22:28:02.649  7211  7211 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 22:28:02.655  7211  7211 I AndroidRuntime: Using default boot image
+12-26 22:28:02.655  7211  7211 I AndroidRuntime: Leaving lock profiling enabled
+12-26 22:28:02.658  7211  7211 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 22:28:02.658  7211  7211 I app_process: Using CollectorTypeCC GC.
+12-26 22:28:02.707   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(3)
+12-26 22:28:02.789  7211  7211 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 22:28:02.804  7211  7211 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 22:28:02.804  7211  7211 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-26 22:28:02.832  7211  7211 W app_process: Unexpected CPU variant for x86: x86_64.
+12-26 22:28:02.832  7211  7211 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 22:28:02.834  7211  7211 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-26 22:28:02.835  7211  7211 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-26 22:28:02.859  7211  7211 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-26 22:28:02.860  7211  7211 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-26 22:28:02.860  7211  7211 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-26 22:28:02.862  7211  7211 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 22:28:02.865   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(2)
+12-26 22:28:02.857  7211  7211 W main    : type=1400 audit(0.0:162): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:28:02.874  7211  7211 D UiAutomationConnection: Created on user UserHandle{0}
+12-26 22:28:02.874  7211  7211 I UiAutomation: Initialized for user 0 on display 0
+12-26 22:28:02.874  7211  7211 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-26 22:28:02.857  7211  7211 W main    : type=1400 audit(0.0:163): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:28:02.884   519  2527 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-26 22:28:02.884   519  2527 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-26 22:28:02.886   519  2527 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:28:02.857  7211  7211 W main    : type=1400 audit(0.0:164): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-26 22:28:02.887  7211  7225 V UiAutomation: Init UiAutomation@d2a1ad9[id=32, displayId=0, flags=0]
+12-26 22:28:02.887  1642  6756 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:28:02.888  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:28:02.888  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:28:02.888  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:28:02.888  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:28:02.888  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:28:02.888  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:28:02.888  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:28:02.888  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:28:02.890  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:28:02.891   519  2154 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:28:02.893  1770  2179 I A       : NGA disabled due to not being eligible.
+12-26 22:28:02.895  1642  6756 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:28:02.895  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:28:02.895  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:28:02.895  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:28:02.895  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:28:02.896  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:28:02.896   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-26 22:28:02.896  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:28:02.896  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:28:02.896  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:28:02.896  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:28:02.896  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:28:02.897  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:28:02.898  6992  7018 D EGL_emulation: app_time_stats: avg=42.37ms min=21.89ms max=75.92ms count=24
+12-26 22:28:02.902   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:28:02.903   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:28:03.016  6992  7021 D EGL_emulation: app_time_stats: avg=22.52ms min=9.40ms max=49.98ms count=40
+12-26 22:28:03.098   519  2602 D OomAdjuster: Not killing cached processes
+12-26 22:28:03.387   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(16)
+12-26 22:28:03.772   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(1)
+12-26 22:28:03.898  6992  7018 D EGL_emulation: app_time_stats: avg=50.01ms min=26.39ms max=75.44ms count=20
+12-26 22:28:03.921  7211  7211 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-26 22:28:03.923   519  2602 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 22:28:03.923   519  2602 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-26 22:28:03.924  1642  6756 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-26 22:28:03.925   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-26 22:28:03.925  1770  2200 I A       : NGA disabled due to not being eligible.
+12-26 22:28:03.926  7211  7211 D AndroidRuntime: Shutting down VM
+12-26 22:28:03.936  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:28:03.936  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:28:03.936  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:28:03.937  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:28:03.937  1642  1881 I AiAiEcho: Predicting[0]: 
+12-26 22:28:03.937  1642  1881 I AiAiEcho: EchoTargets: 
+12-26 22:28:03.937  1642  1881 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 22:28:03.937  1642  1881 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 22:28:03.938  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 22:28:03.940  1642  1881 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 22:28:03.944   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 22:28:03.953   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(16)
+12-26 22:28:04.019  6992  7021 D EGL_emulation: app_time_stats: avg=18.61ms min=8.68ms max=42.87ms count=53
+12-26 22:28:04.067   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(11)
+12-26 22:28:04.624  2935  2935 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+12-26 22:28:04.624  2935  2935 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-26 22:28:04.627  2935  3049 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=e63e411a-997e-4bea-8db8-76c43d3a9a80, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+12-26 22:28:04.648  2935  3052 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+12-26 22:28:04.648  2935  3052 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+12-26 22:28:04.836  2935  2935 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+12-26 22:28:04.875  2935  3045 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=65fd8025-9aa1-4faf-b4d0-fb16aeab766a, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+12-26 22:28:04.923  6992  7018 D EGL_emulation: app_time_stats: avg=52.61ms min=25.98ms max=114.40ms count=19
+12-26 22:28:04.956   519   547 D ActivityManager: sync unfroze 1051 com.android.settings for 10
+12-26 22:28:04.956   519   547 D ActivityManager: sync unfroze 3651 com.android.dynsystem:dynsystem for 10
+12-26 22:28:04.956   519   547 D ActivityManager: sync unfroze 3552 com.android.dynsystem for 10
+12-26 22:28:04.956   519   547 D ActivityManager: sync unfroze 2311 com.android.localtransport for 10
+12-26 22:28:04.958   519   547 D ActivityManager: sync unfroze 1944 com.android.keychain for 10
+12-26 22:28:04.972  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=709.0, y[0]=326.00098, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=347042, downTime=347042, deviceId=-1, source=0x1002, displayId=0, eventId=-836364478 }
+12-26 22:28:05.028  6992  7021 D EGL_emulation: app_time_stats: avg=19.15ms min=9.26ms max=44.49ms count=52
+12-26 22:28:05.415   394   394 D audioserver: FGS Logger Transaction failed
+12-26 22:28:05.415   394   394 D audioserver: -129
+12-26 22:28:05.446   519   764 D ConnectivityService: NetReassign [no changes] [c 1] [a 0] [i 1]
+12-26 22:28:05.450   519  2154 D CoreBackPreview: Window{b522d37 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5541a0e, mPriority=0, mIsAnimationCallback=false}
+12-26 22:28:05.513   832   887 D EGL_emulation: app_time_stats: avg=5461.52ms min=5461.52ms max=5461.52ms count=1
+12-26 22:28:05.728   519  2527 I ImeTracker: io.github.jvisawesome.frosty3d:16a79bc6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 22:28:05.728   519  2527 I ImeTracker: io.github.jvisawesome.frosty3d:16a79bc6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 22:28:05.731  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 22:28:05.732  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 22:28:05.733  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jvisawesome.frosty3d fieldId=0 fieldName=null extras=null}, false)
+12-26 22:28:05.733  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 22:28:05.735  1539  1539 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 22:28:05.793   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(33)
+12-26 22:28:05.837   394   502 D audioserver: FGS Logger Transaction failed
+12-26 22:28:05.837   394   502 D audioserver: -129
+12-26 22:28:05.880  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=709.0, y[0]=326.00098, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=347951, downTime=347042, deviceId=-1, source=0x1002, displayId=0, eventId=-1054573004 }
+12-26 22:28:05.906   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(47)
+12-26 22:28:05.951  6992  7018 D EGL_emulation: app_time_stats: avg=66.56ms min=29.18ms max=189.94ms count=15
+12-26 22:28:06.039  6992  7021 D EGL_emulation: app_time_stats: avg=23.43ms min=8.51ms max=88.30ms count=42
+12-26 22:28:06.091  2935  2935 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-26 22:28:06.126   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 22:28:06.405   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(7)
+12-26 22:28:06.646   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 22:28:06.762  6992  7039 D BufferPoolAccessor2.0: bufferpool2 0x7c89f0a1c768 : 4(131072 size) total buffers - 4(131072 size) used buffers - 4537/4542 (recycle/alloc) - 13/9074 (fetch/transfer)
+12-26 22:28:06.790   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(4)
+12-26 22:28:06.987   475  7041 D BufferPoolAccessor2.0: bufferpool2 0x7c55a5464bf8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 4548/4556 (recycle/alloc) - 51/4554 (fetch/transfer)
+12-26 22:28:06.994   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(5)
+12-26 22:28:07.012  6992  7018 D EGL_emulation: app_time_stats: avg=52.04ms min=25.11ms max=71.17ms count=20
+12-26 22:28:07.059  6992  7021 D EGL_emulation: app_time_stats: avg=19.43ms min=10.42ms max=52.25ms count=52
+12-26 22:28:07.085   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(8)
+12-26 22:28:07.561   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(31)
+12-26 22:28:07.749   519   609 D ActivityManager: freezing 5724 com.google.android.gms
+12-26 22:28:08.037  6992  7018 D EGL_emulation: app_time_stats: avg=40.62ms min=17.15ms max=75.16ms count=24
+12-26 22:28:08.061  6992  7021 D EGL_emulation: app_time_stats: avg=22.02ms min=8.46ms max=48.28ms count=45
+12-26 22:28:08.528   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(16)
+12-26 22:28:08.558   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(1)
+12-26 22:28:08.974   334  7240 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-26 22:28:08.975   334  7241 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-26 22:28:08.975   334  7241 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7dd815219310
+12-26 22:28:08.975   334  7241 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-26 22:28:08.977   334  7242 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-26 22:28:08.977   334  7242 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7dd8f5214fb0
+12-26 22:28:08.977   334  7242 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-26 22:28:09.041  6992  7018 D EGL_emulation: app_time_stats: avg=47.63ms min=27.90ms max=68.88ms count=21
+12-26 22:28:09.068  6992  7021 D EGL_emulation: app_time_stats: avg=19.53ms min=9.39ms max=44.32ms count=51
+12-26 22:28:09.260  7245  7245 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 22:28:09.261  7245  7245 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 22:28:09.325   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(29)
+12-26 22:28:09.330   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 22:28:09.331  7245  7246 I Gralloc4: mapper 4.x is not supported
+12-26 22:28:09.526     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-26 22:28:09.353   394   502 D AudioFlinger: mixer(0x768999191930) throttle end: throttle time(6)
