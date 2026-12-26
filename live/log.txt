@@ -1,0 +1,121 @@
+12-26 18:21:48.580  3443  3443 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:21:48.593  3443  3443 I AndroidRuntime: Using default boot image
+12-26 18:21:48.593  3443  3443 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:21:48.735  3443  3443 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 18:21:48.928  3443  3443 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-26 18:21:49.022  1091  2040 D EGL_emulation: app_time_stats: avg=983.53ms min=976.93ms max=990.13ms count=2
+12-26 18:21:49.889  3504  3504 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:21:49.986  3511  3511 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:21:50.022  1091  2040 D EGL_emulation: app_time_stats: avg=995.40ms min=995.40ms max=995.40ms count=1
+12-26 18:21:50.265   837  3482 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 18:21:51.023  1091  2040 D EGL_emulation: app_time_stats: avg=1001.07ms min=1001.07ms max=1001.07ms count=1
+12-26 18:21:51.131   837   910 D EGL_emulation: app_time_stats: avg=3396.26ms min=122.70ms max=6669.81ms count=2
+12-26 18:21:51.735  3718  3718 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:21:52.033  1091  2040 D EGL_emulation: app_time_stats: avg=504.71ms min=26.72ms max=982.69ms count=2
+12-26 18:21:52.198   837   910 D EGL_emulation: app_time_stats: avg=533.28ms min=141.76ms max=924.79ms count=2
+12-26 18:21:52.344  3817  3817 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:21:52.572  3501  3841 I TestRunner: started: live(org.citra.citra_emu.LiveBubbleTest)
+12-26 18:21:52.733   837   872 V WindowManagerShell: Transition requested: android.os.BinderProxy@77ec474 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity } baseActivity=ComponentInfo{io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity} topActivity=ComponentInfo{io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity} origActivity=null realActivity=ComponentInfo{io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity} numActivities=1 lastActiveTime=50334 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@68d2d9d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2707212 org.citra.citra_emu.LiveActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:21:52.734   525  1116 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_PERMISSION) result code=0
+12-26 18:21:52.755  1091  2040 D EGL_emulation: app_time_stats: avg=6999.69ms min=6999.69ms max=6999.69ms count=1
+12-26 18:21:52.798   525   542 V WindowManager: Sent Transition #6 createdAt=12-26 18:21:52.720 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity } baseActivity=ComponentInfo{io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity} topActivity=ComponentInfo{io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity} origActivity=null realActivity=ComponentInfo{io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity} numActivities=1 lastActiveTime=50334 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d11bb0a Task{8707625 #8 type=standard A=10192:io.github.jvisawesome.frosty3d.debug}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{b45df7b org.citra.citra_emu.LiveActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:21:52.807  3501  3875 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 18:21:52.807  3501  3875 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 18:21:52.808  3501  3875 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 18:21:52.814  3501  3501 D LifecycleMonitor: Lifecycle status change: org.citra.citra_emu.LiveActivity@ceccef0 in: PRE_ON_CREATE
+12-26 18:21:53.115  3501  3501 D LifecycleMonitor: Lifecycle status change: org.citra.citra_emu.LiveActivity@ceccef0 in: CREATED
+12-26 18:21:53.116  3501  3501 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=org.citra.citra_emu.LiveActivity@ceccef0
+12-26 18:21:53.122  3501  3501 D LifecycleMonitor: Lifecycle status change: org.citra.citra_emu.LiveActivity@ceccef0 in: STARTED
+12-26 18:21:53.122  3501  3501 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=org.citra.citra_emu.LiveActivity@ceccef0
+12-26 18:21:53.138  3501  3501 D LifecycleMonitor: Lifecycle status change: org.citra.citra_emu.LiveActivity@ceccef0 in: RESUMED
+12-26 18:21:53.139  3501  3501 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=org.citra.citra_emu.LiveActivity@ceccef0
+12-26 18:21:53.255   525  2856 D CoreBackPreview: Window{b021616 u0 io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@93d168f, mPriority=0, mIsAnimationCallback=false}
+12-26 18:21:53.266  3501  3871 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 18:21:53.439   837   910 D EGL_emulation: app_time_stats: avg=411.97ms min=1.55ms max=983.07ms count=3
+12-26 18:21:53.474   525   542 I ActivityTaskManager: Displayed io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity for user 0: +751ms
+12-26 18:21:53.663  1091  2040 D EGL_emulation: app_time_stats: avg=543.22ms min=272.23ms max=900.29ms count=3
+12-26 18:21:54.228  3501  3501 I Citra   : [NativeLibrary] java.lang.UnsatisfiedLinkError: dlopen failed: library "libcitra-android.so" not found
+12-26 18:21:54.228  3501  3501 E .frosty3d.debug: No implementation found for long org.citra.citra_emu.NativeLibrary.playTimeManagerGetPlayTime(long) (tried Java_org_citra_citra_1emu_NativeLibrary_playTimeManagerGetPlayTime and Java_org_citra_citra_1emu_NativeLibrary_playTimeManagerGetPlayTime__J) - is the library loaded, e.g. System.loadLibrary?
+12-26 18:21:54.473  3501  3918 I Citra   : [Shelf] Glass program 1 ready
+12-26 18:21:54.909  3501  3918 I Citra   : [Shelf] Glass program 4 ready
+12-26 18:21:55.008  1473  3494 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 18:21:55.062  1473  3494 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 18:21:55.066  1473  3494 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 18:21:55.108   837   910 D EGL_emulation: app_time_stats: avg=556.43ms min=232.84ms max=1115.92ms count=3
+12-26 18:21:55.312  3948  3948 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:21:56.357  1091  2040 D EGL_emulation: app_time_stats: avg=1149.58ms min=101.53ms max=2197.62ms count=2
+12-26 18:21:56.540   837   910 D EGL_emulation: app_time_stats: avg=1431.64ms min=1431.64ms max=1431.64ms count=1
+12-26 18:21:57.388  4077  4077 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:21:57.622  3259  3292 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 18:21:57.623  3259  3292 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 18:21:57.895  1091  2040 D EGL_emulation: app_time_stats: avg=1533.94ms min=1533.94ms max=1533.94ms count=1
+12-26 18:21:58.085  3259  3292 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 18:21:58.494  3501  3871 D EGL_emulation: app_time_stats: avg=843.55ms min=23.67ms max=2625.84ms count=6
+12-26 18:21:59.519  3501  3871 D EGL_emulation: app_time_stats: avg=57.35ms min=5.53ms max=224.54ms count=17
+12-26 18:21:59.524  3501  3918 D EGL_emulation: app_time_stats: avg=63.38ms min=40.80ms max=222.08ms count=18
+12-26 18:21:59.797  1091  2040 D EGL_emulation: app_time_stats: avg=767.83ms min=5.82ms max=1529.84ms count=2
+12-26 18:22:00.416   837   910 D EGL_emulation: app_time_stats: avg=1937.56ms min=168.52ms max=3706.60ms count=2
+12-26 18:22:00.561  3501  3871 D EGL_emulation: app_time_stats: avg=58.32ms min=7.69ms max=167.94ms count=17
+12-26 18:22:00.562  3501  3918 D EGL_emulation: app_time_stats: avg=57.66ms min=37.40ms max=140.15ms count=18
+12-26 18:22:00.807  3443  4184 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 18:22:00.808  3443  4184 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 18:22:00.809  3443  4184 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 18:22:00.867  3443  4184 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 18:22:01.591  3501  3871 D EGL_emulation: app_time_stats: avg=63.92ms min=10.52ms max=206.35ms count=16
+12-26 18:22:01.593  3501  3918 D EGL_emulation: app_time_stats: avg=56.40ms min=34.29ms max=138.80ms count=18
+12-26 18:22:02.608  3501  3918 D EGL_emulation: app_time_stats: avg=63.40ms min=29.31ms max=167.76ms count=16
+12-26 18:22:02.667  1091  2040 D EGL_emulation: app_time_stats: avg=2869.59ms min=2869.59ms max=2869.59ms count=1
+12-26 18:22:02.681  3501  3871 D EGL_emulation: app_time_stats: avg=77.71ms min=19.42ms max=283.62ms count=14
+12-26 18:22:03.109  4224  4224 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:22:03.513  4262  4262 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:22:03.580  4238  4238 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:22:03.633  3501  3918 D EGL_emulation: app_time_stats: avg=59.44ms min=37.90ms max=101.14ms count=15
+12-26 18:22:03.687  3501  3871 D EGL_emulation: app_time_stats: avg=60.51ms min=5.27ms max=98.67ms count=16
+12-26 18:22:03.909   837   910 D EGL_emulation: app_time_stats: avg=1164.41ms min=109.11ms max=3165.54ms count=3
+12-26 18:22:04.663  3501  3918 D EGL_emulation: app_time_stats: avg=53.52ms min=34.27ms max=66.76ms count=19
+12-26 18:22:04.720  3501  3871 D EGL_emulation: app_time_stats: avg=54.29ms min=17.42ms max=98.74ms count=19
+12-26 18:22:05.689  3501  3918 D EGL_emulation: app_time_stats: avg=53.93ms min=35.42ms max=75.50ms count=19
+12-26 18:22:05.758  3501  3871 D EGL_emulation: app_time_stats: avg=60.04ms min=13.54ms max=100.27ms count=15
+12-26 18:22:06.743  3501  3918 D EGL_emulation: app_time_stats: avg=55.43ms min=41.12ms max=97.40ms count=19
+12-26 18:22:06.797  3501  3871 D EGL_emulation: app_time_stats: avg=57.41ms min=22.41ms max=114.56ms count=18
+12-26 18:22:07.436   837   910 D EGL_emulation: app_time_stats: avg=3526.97ms min=3526.97ms max=3526.97ms count=1
+12-26 18:22:07.759  3501  3918 D EGL_emulation: app_time_stats: avg=55.82ms min=35.27ms max=76.29ms count=18
+12-26 18:22:07.830  3501  3871 D EGL_emulation: app_time_stats: avg=59.95ms min=14.81ms max=97.26ms count=17
+12-26 18:22:08.009  3501  3501 E .frosty3d.debug: No implementation found for long org.citra.citra_emu.NativeLibrary.playTimeManagerGetPlayTime(long) (tried Java_org_citra_citra_1emu_NativeLibrary_playTimeManagerGetPlayTime and Java_org_citra_citra_1emu_NativeLibrary_playTimeManagerGetPlayTime__J) - is the library loaded, e.g. System.loadLibrary?
+12-26 18:22:08.766  3501  3918 D EGL_emulation: app_time_stats: avg=62.14ms min=40.12ms max=130.83ms count=16
+12-26 18:22:08.866  3501  3871 D EGL_emulation: app_time_stats: avg=79.55ms min=16.82ms max=225.05ms count=13
+12-26 18:22:09.782  3501  3918 D EGL_emulation: app_time_stats: avg=48.38ms min=36.00ms max=56.88ms count=21
+12-26 18:22:09.875  3501  3871 D EGL_emulation: app_time_stats: avg=47.84ms min=8.01ms max=99.52ms count=20
+12-26 18:22:10.802  3501  3918 D EGL_emulation: app_time_stats: avg=48.53ms min=35.30ms max=63.87ms count=21
+12-26 18:22:10.983  3501  3871 D EGL_emulation: app_time_stats: avg=57.71ms min=15.58ms max=181.67ms count=19
+12-26 18:22:11.000   837   910 D EGL_emulation: app_time_stats: avg=3563.54ms min=3563.54ms max=3563.54ms count=1
+12-26 18:22:12.042  3501  3871 D EGL_emulation: app_time_stats: avg=117.61ms min=23.83ms max=226.24ms count=9
+12-26 18:22:12.256  3501  3918 D EGL_emulation: app_time_stats: avg=102.05ms min=44.47ms max=202.44ms count=11
+12-26 18:22:12.432  1091  2040 D EGL_emulation: app_time_stats: avg=1950.94ms min=2.02ms max=8906.84ms count=5
+12-26 18:22:13.524  1091  2040 D EGL_emulation: app_time_stats: avg=1092.27ms min=1092.27ms max=1092.27ms count=1
+12-26 18:22:14.300  3501  3871 D EGL_emulation: app_time_stats: avg=250.94ms min=50.28ms max=1563.13ms count=9
+12-26 18:22:14.758  3501  3501 D LifecycleMonitor: Lifecycle status change: org.citra.citra_emu.LiveActivity@ceccef0 in: PAUSED
+12-26 18:22:14.759  3501  3501 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=org.citra.citra_emu.LiveActivity@ceccef0
+12-26 18:22:14.912  3501  4507 D EGL_emulation: app_time_stats: avg=34.45ms min=0.93ms max=1074.84ms count=38
+12-26 18:22:15.410  4582  4610 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 18:22:15.411  4582  4610 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 18:22:15.412  4582  4610 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 18:22:15.425   837   910 D EGL_emulation: app_time_stats: avg=4424.90ms min=4424.90ms max=4424.90ms count=1
+12-26 18:22:15.571  3501  3501 D LifecycleMonitor: Lifecycle status change: org.citra.citra_emu.LiveActivity@ceccef0 in: STOPPED
+12-26 18:22:15.572  3501  3501 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=org.citra.citra_emu.LiveActivity@ceccef0
+12-26 18:22:15.606   525  4619 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 18:22:15.748  3501  3501 D LifecycleMonitor: Lifecycle status change: org.citra.citra_emu.LiveActivity@ceccef0 in: DESTROYED
+12-26 18:22:15.761   525   914 D CoreBackPreview: Window{b021616 u0 io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity}: Setting back callback null
+12-26 18:22:15.768  4582  4608 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 18:22:16.050   525  2827 W InputManager-JNI: Input channel object 'b021616 io.github.jvisawesome.frosty3d.debug/org.citra.citra_emu.LiveActivity (client)' was disposed without first being removed with the input manager!
+12-26 18:22:16.378  1091  2040 D EGL_emulation: app_time_stats: avg=1423.95ms min=976.31ms max=1871.59ms count=2
+12-26 18:22:17.424   837   910 D EGL_emulation: app_time_stats: avg=399.62ms min=7.89ms max=1269.43ms count=5
+12-26 18:22:17.913  1091  2040 D EGL_emulation: app_time_stats: avg=294.35ms min=9.60ms max=1237.48ms count=5
+12-26 18:22:17.922  1091  2040 D EGL_emulation: app_time_stats: avg=146.97ms min=13.71ms max=548.97ms count=11
+12-26 18:22:19.021  1091  2040 D EGL_emulation: app_time_stats: avg=363.57ms min=11.13ms max=1015.11ms count=3
+12-26 18:22:20.354   837   910 D EGL_emulation: app_time_stats: avg=2930.33ms min=2930.33ms max=2930.33ms count=1
+12-26 18:22:20.475  4716  4716 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-26 18:22:21.005  1091  2040 D EGL_emulation: app_time_stats: avg=495.90ms min=14.44ms max=984.16ms count=4
+12-26 18:22:22.060  1091  2040 D EGL_emulation: app_time_stats: avg=526.95ms min=17.23ms max=1036.67ms count=2
+12-26 18:22:22.440  3501  3841 I TestRunner: finished: live(org.citra.citra_emu.LiveBubbleTest)
+12-26 18:22:22.477  3443  3443 I AndroidRuntime: VM exiting with result code 0.

@@ -1,0 +1,8 @@
+
+org.citra.citra_emu.LiveBubbleTest:.
+
+Time: 29.872
+
+OK (1 test)
+
+
