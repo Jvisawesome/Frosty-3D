@@ -10,8 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
-          curl -sSL --fail -A "Mozilla/5.0 Frosty3D" -o /tmp/m.zip https://gamesdb.launchbox-app.com/Metadata.zip; ls -la /tmp/m.zip
-          curl -sSL -A "Mozilla/5.0 Frosty3D" -o /tmp/t.zip -w "gametdb %{http_code} %{size_download}\n" "https://www.gametdb.com/3dstdb.zip"
-          python3 tools_probe.py
+          mkdir -p probe; python3 tools_probe.py
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f probe && git commit -q -m "Probe [skip ci]" && git push -q origin HEAD:shelf-preview
