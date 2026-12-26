@@ -1,0 +1,31 @@
+tap Get started 1019 428
+tap Next 1155 802
+tap Select User Folder|Select User Directory|Select Azahar User Folder|User Folder 1019 381
+tap Frosty 352 498
+tap Use this folder 612 813
+tap Allow 885 505
+tap OK 842 499
+tap Games|Applications 1019 474
+NOT FOUND Show roots | on screen: ['sdk_gphone64_x86_64', 'Frosty', 'Files in Frosty', 'List view', 'Frosty', 'New folder', 'Sort by...', 'More options', 'config', 'gpu_drivers', 'log', 'USE THIS FOLDER']
+tap sdk_gphone.*|Android SDK.* 110 126
+tap Games 590 498
+tap Use this folder 612 813
+tap Allow 889 505
+NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
+tap Next 1155 802
+tap Continue 1019 428
+tap Look and music 1085 77
+tap Settings 1161 77
+tap About 416 770
+tap System Files|Set Up System Files|.*System Files.* 975 332
+tap Settings 416 291
+tap Graphics 649 604
+tap Internal Resolution 612 705
+tap Search 52 161
+tap Applications|Games 52 240
+tap Turbo Comet Racers 318 745
+tap Cheats 541 802
+tap Look and music 1085 77
+tap Classic 978 297
+NOT FOUND Settings | on screen: ['Bubble Parade', 'Frosty Test Games', 'Invalid region', 'Meadow Days', 'Frosty Test Games', 'Invalid region', 'Moonlight Tactics', 'Frosty Test Games', 'Invalid region', 'Skyline Drifters', 'Frosty Test Games', 'Invalid region', 'Star Garden', 'Frosty Test Games', 'Invalid region', 'Sunset Safari', 'Frosty Test Games', 'Invalid region', 'Tiny Dungeon Tales', 'Frosty Test Games', 'Invalid region', 'Turbo Comet Racers', 'Frosty Test Games', 'Invalid region', 'Options', 'Search', 'Applications', 'Applications']
+NOT FOUND Settings | on screen: ['Bubble Parade', 'Frosty Test Games', 'Invalid region', 'Meadow Days', 'Frosty Test Games', 'Invalid region', 'Moonlight Tactics', 'Frosty Test Games', 'Invalid region', 'Skyline Drifters', 'Frosty Test Games', 'Invalid region', 'Star Garden', 'Frosty Test Games', 'Invalid region', 'Sunset Safari', 'Frosty Test Games', 'Invalid region', 'Tiny Dungeon Tales', 'Frosty Test Games', 'Invalid region', 'Turbo Comet Racers', 'Frosty Test Games', 'Invalid region', 'Options', 'Search', 'Applications', 'Applications']
