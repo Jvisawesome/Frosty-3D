@@ -30,6 +30,7 @@ import org.citra.citra_emu.utils.Log
  */
 internal class GlassEngine(
     context: Context,
+    bare: Boolean,
     /** The bubble has its first live frame; on the main thread */
     private val onReady: () -> Unit
 ) {
@@ -40,7 +41,7 @@ internal class GlassEngine(
     private val sensors = this.context.getSystemService(SensorManager::class.java)
 
     // --- all of these belong to the worker
-    private val scene = GlassScene(this.context)
+    private val scene = GlassScene(this.context, bare)
     private var display: EGLDisplay? = null
     private var egl: EGLContext? = null
     private var config: EGLConfig? = null

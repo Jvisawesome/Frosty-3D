@@ -17,6 +17,17 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="sliderStyle">@style/CitraSlider</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="lookScreen">?attr/colorSurface</item>
+        <item name="lookInner">?attr/colorSurface</item>
+        <item name="lookRow">?android:attr/selectableItemBackground</item>
+        <item name="lookCard">@drawable/look_classic_card</item>
+        <item name="lookBadge">@android:color/transparent</item>
+        <item name="lookBar">?attr/colorSurfaceContainer</item>
+        <item name="lookSheet">@android:color/transparent</item>
+        <item name="lookIcon">?attr/colorOnSurface</item>
+        <item name="lookHeader">?attr/colorPrimary</item>
+        <item name="lookRowPadding">16dp</item>
+        <item name="lookCardGap">24dp</item>
     </style>
 
     <style name="Theme.Citra.Blue" parent="Theme.Citra">

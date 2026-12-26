@@ -4,7 +4,7 @@
     android:id="@+id/list_settings_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface">
+    android:background="?attr/lookInner">
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/list_settings"

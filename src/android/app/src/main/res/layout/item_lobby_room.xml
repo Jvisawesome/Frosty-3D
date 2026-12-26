@@ -40,7 +40,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/room_name"
-                style="@style/TextAppearance.Material3.BodyMedium"
+                style="?attr/textAppearanceBodyMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAlignment="viewStart"
@@ -50,7 +50,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/room_owner"
-                style="@style/TextAppearance.Material3.BodySmall"
+                style="?attr/textAppearanceBodySmall"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
@@ -74,7 +74,7 @@
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/game_name"
-                    style="@style/TextAppearance.Material3.LabelMedium"
+                    style="?attr/textAppearanceLabelMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
@@ -102,7 +102,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/player_count"
-                style="@style/TextAppearance.Material3.BodyMedium"
+                style="?attr/textAppearanceBodyMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"

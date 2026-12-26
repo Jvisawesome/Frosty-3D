@@ -23,6 +23,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.R
 import org.citra.citra_emu.databinding.ActivitySettingsBinding
+import org.citra.citra_emu.display.shelf.ShelfPrefs
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.features.settings.model.SettingsViewModel
 import org.citra.citra_emu.features.settings.utils.SettingsFile
@@ -267,6 +268,12 @@ class SettingsActivity :
             mlpAppBar.leftMargin = barInsets.left + cutoutInsets.left
             mlpAppBar.rightMargin = barInsets.right + cutoutInsets.right
             binding.appbarSettings.layoutParams = mlpAppBar
+            if (ShelfPrefs(this).enabled) {
+                // the big title stands over the rows
+                binding.toolbarSettingsLayout.expandedTitleMarginStart =
+                    ShelfPrefs.spareSide(resources) +
+                    (28 * resources.displayMetrics.density).toInt()
+            }
 
             val mlpShade = binding.navigationBarShade.layoutParams as MarginLayoutParams
             mlpShade.height = barInsets.bottom

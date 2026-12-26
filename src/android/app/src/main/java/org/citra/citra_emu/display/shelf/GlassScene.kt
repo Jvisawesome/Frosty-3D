@@ -34,7 +34,14 @@ import org.citra.citra_emu.utils.Log
  * the insert animation takes it over. In millimetres of the real card, seen from the origin along
  * -z. Everything here belongs to the thread that has the GL context.
  */
-internal class GlassScene(private val context: Context) {
+internal class GlassScene(
+    private val context: Context,
+    /** The card on its own, larger, without the glass around it */
+    private val bare: Boolean
+) {
+    /** How many millimetres the bubble's view is wide */
+    private val span = if (bare) BARE_WIDTH else WIDTH
+
     /** Where the bubble was when the flight began, in pixels of the full view */
     class Flight(val x: Float, val y: Float, val size: Float)
 
@@ -239,7 +246,7 @@ internal class GlassScene(private val context: Context) {
         move(dt)
         GLES30.glViewport(0, 0, w, h)
         clear()
-        val focal = w * DISTANCE / WIDTH
+        val focal = w * DISTANCE / span
         val eye = Eye(w, h, focal, w / 2f, h / 2f)
         val bob = sin(clock * 1.21f) * .8f
         val centre = floatArrayOf(0f, bob, -DISTANCE)
@@ -271,7 +278,7 @@ internal class GlassScene(private val context: Context) {
         val insert = InsertPath.camera(InsertPath.HANDOFF, w, h)
         val eye = Eye(w, h, insert.focal, w / 2f, h * .47f)
         // as far away as makes the bubble as big as it was
-        val far = insert.focal * WIDTH / start.size
+        val far = insert.focal * span / start.size
         val centre = floatArrayOf(
             (start.x - eye.px) * far / eye.focal,
             (eye.py - start.y) * far / eye.focal,
@@ -319,6 +326,7 @@ internal class GlassScene(private val context: Context) {
     }
 
     private fun glass(eye: Eye, centre: FloatArray, pass: Int, size: Float, alpha: Float) {
+        if (bare) return
         GLES30.glDisable(GLES30.GL_DEPTH_TEST)
         GLES30.glUseProgram(ball)
         GLES30.glUniform1i(at(ball, "uPass"), pass)
@@ -368,6 +376,7 @@ internal class GlassScene(private val context: Context) {
 
     /** @param half -1 the part behind the ball, 1 the part in front, 0 all */
     private fun rings(eye: Eye, centre: FloatArray, half: Float, alpha: Float, size: Float) {
+        if (bare) return
         val turn = times(about(2, -.24f + tiltX * .3f), about(0, .28f + tiltY * .6f))
         val r = rotation(turn)
         val m = FloatArray(16)
@@ -468,6 +477,7 @@ internal class GlassScene(private val context: Context) {
     companion object {
         /** The bubble's radius around the 35 mm card */
         const val BALL = 30.1f
+        private const val BARE_WIDTH = 58f
 
         /** How far the eye is, and how much it sees across the view at that distance */
         private const val DISTANCE = 200f

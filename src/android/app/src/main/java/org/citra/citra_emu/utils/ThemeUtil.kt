@@ -16,6 +16,7 @@ import androidx.preference.PreferenceManager
 import kotlin.math.roundToInt
 import org.citra.citra_emu.CitraApplication
 import org.citra.citra_emu.R
+import org.citra.citra_emu.display.shelf.ShelfPrefs
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.ui.main.ThemeProvider
 
@@ -43,6 +44,13 @@ object ThemeUtil {
 
     fun setTheme(activity: AppCompatActivity) {
         setThemeMode(activity)
+        val shelf = ShelfPrefs(activity)
+        if (shelf.enabled) {
+            activity.setTheme(
+                if (shelf.cream) R.style.Theme_Citra_Cream else R.style.Theme_Citra_Glass
+            )
+            return
+        }
         if (preferences.getBoolean(CitraSettings.PREF_MATERIAL_YOU, false)) {
             activity.setTheme(R.style.Theme_Citra_Main_MaterialYou)
         } else {
@@ -60,8 +68,13 @@ object ThemeUtil {
     }
 
     fun setThemeMode(activity: AppCompatActivity) {
-        val themeMode = PreferenceManager.getDefaultSharedPreferences(activity.applicationContext)
-            .getInt(CitraSettings.PREF_THEME_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        // it is always day in the glass city and on the cream paper
+        val themeMode = if (ShelfPrefs(activity).enabled) {
+            AppCompatDelegate.MODE_NIGHT_NO
+        } else {
+            PreferenceManager.getDefaultSharedPreferences(activity.applicationContext)
+                .getInt(CitraSettings.PREF_THEME_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        }
         activity.delegate.localNightMode = themeMode
         val windowController = WindowCompat.getInsetsController(
             activity.window,
@@ -121,7 +134,8 @@ object ThemeUtil {
                 listOf(
                     CitraSettings.PREF_STATIC_THEME_COLOR,
                     CitraSettings.PREF_MATERIAL_YOU,
-                    CitraSettings.PREF_BLACK_BACKGROUNDS
+                    CitraSettings.PREF_BLACK_BACKGROUNDS,
+                    ShelfPrefs.KEY_WORN
                 )
             if (key in relevantKeys) {
                 activity.recreate()

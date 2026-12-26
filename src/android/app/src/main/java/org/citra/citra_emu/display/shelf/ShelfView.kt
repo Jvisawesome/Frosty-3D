@@ -44,8 +44,8 @@ import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.model.Game
 
 /**
- * The game menu as a glass city: the chosen game floats in a bubble over the skyline, the library
- * stands below in glass blocks. Three arrangements: wide, in two halves for a tall or half-folded
+ * The game menu. As a glass city: the chosen game floats in a bubble over the skyline, the library
+ * stands below in glass blocks. Or on cream paper, with the cartridges lying on it. Three arrangements: wide, in two halves for a tall or half-folded
  * screen (the show above, touch below), and a carousel for the cover screen.
  */
 @SuppressLint("ViewConstructor")
@@ -81,7 +81,7 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
 
     // The live bubble lies over the still one, which goes once there is a live frame
     private var liveReady = false
-    private val engine = GlassEngine(activity) {
+    private val engine = GlassEngine(activity, art.cream) {
         liveReady = true
         bubble.retire()
     }
@@ -96,14 +96,21 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
     /** Covers everything while the card flies out to the insert animation */
     private var flight: TextureView? = null
     private val panel = LinearLayout(activity)
-    private val mood = label(art.titleFont, ShelfArt.SOFT_INK)
-    private val title = label(art.titleFont, ShelfArt.INK)
-    private val detail = label(art.textFont, ShelfArt.SOFT_INK)
+
+    // Only on wide paper: a greeting, the last game, and the card at the side
+    private val board = BoardView(activity)
+    private val hero = HeroView(activity, art)
+    private val hello = label(art.textFont, art.softInk)
+    private val ask = label(art.titleFont, art.ink)
+    private var latest: Game? = null
+    private val mood = label(art.titleFont, art.softInk)
+    private val title = label(art.titleFont, art.ink)
+    private val detail = label(art.textFont, art.softInk)
     private val playOrb = GlassButton(activity, art, GlassButton.Shape.ORB)
     private val playPill = GlassButton(activity, art, GlassButton.Shape.PILL)
     private val clock = TextClock(activity)
     private val sorts = LinearLayout(activity)
-    private val surprise = knob(R.drawable.ic_shelf_dice, R.string.shelf_surprise)
+    private val surprise = knob(R.drawable.ic_shelf_dice, R.string.shelf_surprise, true)
     private val search = knob(R.drawable.ic_shelf_search, R.string.home_search)
     private val music = knob(R.drawable.ic_shelf_music, R.string.shelf_options)
     private val settings = knob(R.drawable.ic_shelf_settings, R.string.grid_menu_core_settings)
@@ -116,10 +123,19 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         ShelfMusic.prepareSounds(activity)
 
         panel.orientation = LinearLayout.VERTICAL
-        panel.background = PanelDrawable(art, dp)
+        if (!art.cream) panel.background = PanelDrawable(art, dp)
         val full = ViewGroup.LayoutParams.MATCH_PARENT
         val wrap = ViewGroup.LayoutParams.WRAP_CONTENT
-        panel.addView(mood, LinearLayout.LayoutParams(full, wrap))
+        // a tag as wide as its words on paper, a line of text on glass
+        panel.addView(mood, LinearLayout.LayoutParams(if (art.cream) wrap else full, wrap))
+        if (art.cream) {
+            mood.setPadding(
+                (12 * dp).toInt(),
+                (5 * dp).toInt(),
+                (12 * dp).toInt(),
+                (7 * dp).toInt()
+            )
+        }
         panel.addView(title, LinearLayout.LayoutParams(full, 0, 1f))
         panel.addView(detail, LinearLayout.LayoutParams(full, wrap))
         title.maxLines = 2
@@ -133,21 +149,25 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         )
 
         clock.typeface = art.titleFont
-        clock.setTextColor(ShelfArt.INK)
+        clock.setTextColor(art.ink)
         clock.gravity = Gravity.CENTER
-        clock.background = BarDrawable(dp)
+        clock.background =
+            if (art.cream) CreamPill(0xFFFFFFFF.toInt(), Cream.EDGE, dp) else BarDrawable(dp)
         clock.format12Hour = "h:mm a"
         clock.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f)
 
-        sorts.background = BarDrawable(dp)
-        sorts.setPadding((6 * dp).toInt(), (6 * dp).toInt(), (6 * dp).toInt(), (6 * dp).toInt())
+        if (!art.cream) {
+            sorts.background = BarDrawable(dp)
+            val rim = (6 * dp).toInt()
+            sorts.setPadding(rim, rim, rim, rim)
+        }
         val names = listOf(
             R.string.shelf_sort_recent,
             R.string.shelf_sort_title,
             R.string.shelf_sort_played
         )
         names.forEachIndexed { i, name ->
-            val tab = label(art.textFont, ShelfArt.INK)
+            val tab = label(art.textFont, art.ink)
             tab.setText(name)
             tab.gravity = Gravity.CENTER
             tab.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f)
@@ -155,7 +175,12 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             tab.isClickable = true
             tab.isFocusable = true
             tab.setOnClickListener { sortBy(i) }
-            sorts.addView(tab, LinearLayout.LayoutParams(wrap, full))
+            sorts.addView(
+                tab,
+                LinearLayout.LayoutParams(wrap, full).apply {
+                    if (art.cream) marginEnd = (6 * dp).toInt()
+                }
+            )
         }
         showSort()
 
@@ -175,6 +200,13 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         }
         playOrb.setOnClickListener(play)
         playPill.setOnClickListener(play)
+        hero.setOnClickListener {
+            val game = latest ?: return@setOnClickListener
+            choose(games.indexOf(game))
+            start(game, it)
+        }
+        before.tilt = 6f
+        after.tilt = -6f
         before.setOnClickListener { step(-1) }
         after.setOnClickListener { step(1) }
         surprise.setOnClickListener { surprise() }
@@ -228,8 +260,8 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         }
 
         for (view in listOf(
-            backdrop, stage, before, after, bubble, live, grid, panel, playOrb, playPill, dots,
-            sorts, clock, surprise, search, music, settings
+            backdrop, board, hello, ask, hero, stage, before, after, bubble, live, grid, panel,
+            playOrb, playPill, dots, sorts, clock, surprise, search, music, settings
         )) {
             addView(view)
         }
@@ -245,11 +277,12 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         gravity = Gravity.CENTER_VERTICAL
     }
 
-    private fun knob(icon: Int, name: Int) = GlassButton(
+    private fun knob(icon: Int, name: Int, bright: Boolean = false) = GlassButton(
         activity,
         art,
         GlassButton.Shape.KNOB,
-        AppCompatResources.getDrawable(activity, icon)
+        AppCompatResources.getDrawable(activity, icon)?.mutate(),
+        bright
     ).apply { contentDescription = activity.getString(name) }
 
     // --- the library -----------------------------------------------------------------------
@@ -291,7 +324,15 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             val tab = sorts.getChildAt(i) as TextView
             val on = i == prefs.sort
             tab.isSelected = on
-            tab.setTextColor(if (on) 0xFFFFFFFF.toInt() else ShelfArt.INK)
+            tab.setTextColor(if (on) 0xFFFFFFFF.toInt() else art.ink)
+            if (art.cream) {
+                tab.background = if (on) {
+                    CreamPill(Cream.INK, 0xFF1F1713.toInt(), dp)
+                } else {
+                    CreamPill(0xFFFFFDF9.toInt(), Cream.EDGE, dp)
+                }
+                continue
+            }
             tab.background = if (!on) {
                 null
             } else {
@@ -504,6 +545,8 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         dots.show(games.size, chosen)
         val picture = game?.let { labels.get(it) }
         bubble.show(game != null, picture, animated)
+        paintBoard(picture)
+        showHero()
         tellEngine(game, picture)
         if (animated) engine.pop()
         val left = neighbour(-1)
@@ -528,6 +571,14 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             days < 21 -> context.getString(R.string.shelf_mood_ready)
             else -> context.getString(R.string.shelf_mood_missed, days)
         }
+        detail.text = story(game)
+    }
+
+    /** How long and when it was played */
+    private fun story(game: Game): String {
+        val last = prefs.lastPlayed(game)
+        val played = ShelfPrefs.playTime(game)
+        val days = daysSince(last)
         val parts = ArrayList<String>()
         if (played >= 60) parts += context.getString(R.string.shelf_played, duration(played))
         if (last > 0) {
@@ -543,7 +594,48 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             }
         }
         if (parts.isEmpty() && game.company.isNotEmpty()) parts += game.company
-        detail.text = parts.joinToString(" · ")
+        return parts.joinToString(" · ")
+    }
+
+    /** On paper, what is about the chosen game has its colour */
+    private fun paintBoard(picture: Bitmap?) {
+        if (!art.cream) return
+        val tint = Cream.tint(picture)
+        board.tint = tint
+        val face = Cream.pale(tint)
+        mood.background = CreamPill(face, face, dp)
+        mood.setTextColor(Cream.mix(tint, 0xFF1E1A10.toInt(), .62f))
+    }
+
+    private fun showHero() {
+        if (!art.cream) return
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        hello.setText(
+            when (hour) {
+                in 5..11 -> R.string.shelf_hello_morning
+                in 12..17 -> R.string.shelf_hello_afternoon
+                else -> R.string.shelf_hello_evening
+            }
+        )
+        ask.setText(if (hour in 5..17) R.string.shelf_ask_today else R.string.shelf_ask_tonight)
+        val last = games.maxByOrNull { prefs.lastPlayed(it) }?.takeIf { prefs.lastPlayed(it) > 0 }
+        // comes and goes with the first game
+        if ((last == null) != (latest == null)) requestLayout()
+        latest = last ?: return
+        hero.show(ShelfPrefs.title(last), story(last), labels.get(last))
+    }
+
+    /** The tag under a card's name */
+    private fun note(game: Game): String {
+        val last = prefs.lastPlayed(game)
+        val days = daysSince(last)
+        return when {
+            last == 0L -> context.getString(R.string.shelf_note_new)
+            days == 0L -> context.getString(R.string.shelf_note_today)
+            days == 1L -> context.getString(R.string.shelf_note_yesterday)
+            days < 21 -> context.getString(R.string.shelf_note_days, days)
+            else -> context.getString(R.string.shelf_note_missed)
+        }
     }
 
     private fun neighbour(by: Int): Game? =
@@ -574,6 +666,8 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             bubble.setLabel(picture)
             tellEngine(game, picture)
         }
+        if (games.getOrNull(chosen)?.path == game.path) paintBoard(picture)
+        if (latest?.path == game.path) hero.show(ShelfPrefs.title(game), story(game), picture)
         if (neighbour(-1)?.path == game.path) before.setLabel(picture)
         if (neighbour(1)?.path == game.path) after.setLabel(picture)
         adapter.relabel(game)
@@ -629,9 +723,16 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             h > w * 1.05f -> Mode.HALVES
             else -> Mode.WIDE
         }
+        bubble.spot = mode != Mode.WIDE
         when (mode) {
-            Mode.WIDE -> arrangeWide(w.toFloat(), h.toFloat())
+            Mode.WIDE -> if (art.cream) {
+                arrangePaper(w.toFloat(), h.toFloat())
+            } else {
+                arrangeWide(w.toFloat(), h.toFloat())
+            }
+
             Mode.HALVES -> arrangeHalves(w.toFloat(), h.toFloat())
+
             Mode.COVER -> arrangeCover(w.toFloat(), h.toFloat())
         }
         places[bubble]?.let { places[live] = Rect(it) }
@@ -661,6 +762,11 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         panel.setPadding(side.toInt(), edge.toInt(), side.toInt(), edge.toInt())
         val gravity = Gravity.CENTER_VERTICAL or if (center) Gravity.CENTER else Gravity.START
         for (view in listOf(mood, title, detail)) view.gravity = gravity
+        if (art.cream) {
+            panel.gravity = if (center) Gravity.CENTER_HORIZONTAL else Gravity.START
+            if (!center) title.gravity = Gravity.TOP or Gravity.START
+            title.setPadding(0, (8 * dp).toInt(), 0, 0)
+        }
         mood.setTextSize(TypedValue.COMPLEX_UNIT_DIP, small)
         detail.setTextSize(TypedValue.COMPLEX_UNIT_DIP, small)
     }
@@ -722,6 +828,56 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         )
         panelText(false, 34 * dp, 26 * dp, 15f)
         grid(left, gridTop, right - left, h - gridTop, columns, bars.bottom + 10 * dp)
+    }
+
+    /** Wide paper: the shelf on the left, the chosen game's card on the right */
+    private fun arrangePaper(w: Float, h: Float) {
+        backdrop.arrange("", h.toInt(), 0)
+        put(backdrop, 0f, 0f, w, h)
+        val pad = 20 * dp
+        val left = bars.left + pad
+        val top = bars.top + 12 * dp
+        val bottom = h - bars.bottom - 12 * dp
+
+        val side = (w * .30f).coerceIn(min(230 * dp, w * .36f), 330 * dp)
+        val boardLeft = w - bars.right - pad - side
+        put(board, boardLeft, top, side, bottom - top)
+        val play = 64 * dp
+        val playTop = bottom - play - 20 * dp
+        val head = min(side * .88f, (playTop - top) * .56f)
+        board.head = head
+        put(stage, boardLeft, top, side, head)
+        val ball = head * 1.06f
+        put(bubble, boardLeft + (side - ball) / 2, top + (head - ball) / 2, ball, ball)
+        val panelTop = top + head + 6 * dp
+        put(panel, boardLeft, panelTop, side, playTop - panelTop - 4 * dp)
+        panelText(false, 20 * dp, 10 * dp, 14f)
+        put(playPill, boardLeft + 16 * dp, playTop, side - 32 * dp, play)
+
+        val right = boardLeft - 18 * dp
+        val row = 54 * dp
+        var x = right
+        for (view in listOf(settings, music, search, surprise)) {
+            put(view, x - row, top, row, row)
+            x -= row + 4 * dp
+        }
+        hello.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13f)
+        ask.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 21f)
+        val room = x - left - 6 * dp
+        put(hello, left + 4 * dp, top + 2 * dp, room, 20 * dp)
+        put(ask, left + 4 * dp, top + 22 * dp, room, 30 * dp)
+
+        var y = top + row + 10 * dp
+        if (latest != null && bottom - y > 380 * dp) {
+            val band = min(122 * dp, (bottom - y) * .24f)
+            put(hero, left, y, right - left, band)
+            y += band + 10 * dp
+        }
+        val bar = 42 * dp
+        put(sorts, left, y, widthOf(sorts, bar), bar)
+        y += bar + 2 * dp
+        val columns = max(3, ((right - left) / (140 * dp)).toInt())
+        grid(left, y, right - left, h - y, columns, bars.bottom + 10 * dp)
     }
 
     private fun arrangeHalves(w: Float, h: Float) {
@@ -810,7 +966,8 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         }
         grid.setPadding(rim.toInt(), rim.toInt(), rim.toInt(), below.toInt())
         // glass blocks to the end of the last row, and enough rows to fill what is seen
-        adapter.arrange(columns, ceil((h - below) / (w / columns) - .3f).toInt().coerceAtLeast(1))
+        val tall = w / columns * if (art.cream) TileView.PAPER_TALL else 1f
+        adapter.arrange(columns, ceil((h - below) / tall - .3f).toInt().coerceAtLeast(1))
     }
 
     // --- the blocks ----------------------------------------------------------------------------
@@ -846,7 +1003,8 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             tile.bind(
                 game?.let { ShelfPrefs.title(it) },
                 game?.let { labels.get(it) },
-                game != null && position == chosen
+                game != null && position == chosen,
+                if (art.cream && game != null) note(game) else ""
             )
             if (game == null) {
                 tile.setOnClickListener(null)

@@ -11,6 +11,8 @@ import android.graphics.BitmapFactory
 import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -19,23 +21,28 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
 import kotlin.math.abs
+import org.citra.citra_emu.R
 import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.utils.Log
 
 /** The rendered pictures the menu is made of, and how to put them on a canvas */
 class ShelfArt(private val activity: Activity) {
-    val titleFont: Typeface = font("title.ttf")
-    val textFont: Typeface = font("text.ttf")
+    val cream = ShelfPrefs(activity).cream
+    val titleFont: Typeface = font(if (cream) R.font.cream_title else R.font.glass_title)
+    val textFont: Typeface = font(if (cream) R.font.cream_text else R.font.glass_text)
+    val ink = if (cream) Cream.INK else INK
+    val softInk = if (cream) Cream.SOFT_INK else SOFT_INK
 
-    val card = picture("card")
-    val orbBack = picture("orb_back")
-    val orbFront = picture("orb_front")
-    val tile = picture("tile")
-    val panel = picture("panel")
-    val knob = picture("knob")
-    private val orbs = picture("orbs")
-    private val pills = picture("pills")
+    val card = picture("card")?.let { if (cream) warm(it) else it }
+    val orbBack = glass("orb_back")
+    val orbFront = glass("orb_front")
+    val tile = glass("tile")
+    val panel = glass("panel")
+    val knob = glass("knob")
+    private val orbs = glass("orbs")
+    private val pills = glass("pills")
 
     /** Which of the five glass colours goes with the skin in use */
     private val accentRow = accentFor(activity)
@@ -45,11 +52,23 @@ class ShelfArt(private val activity: Activity) {
     private val src = Rect()
     private val dst = RectF()
 
-    private fun font(name: String): Typeface = try {
-        Typeface.createFromAsset(activity.assets, "shelf/$name")
+    private fun font(id: Int): Typeface = try {
+        ResourcesCompat.getFont(activity, id) ?: Typeface.DEFAULT_BOLD
     } catch (_: Exception) {
         Typeface.DEFAULT_BOLD
     }
+
+    /** The card was pictured under a blue sky; on paper that light is wrong */
+    private fun warm(picture: Bitmap): Bitmap {
+        val made = Bitmap.createBitmap(picture.width, picture.height, Bitmap.Config.ARGB_8888)
+        val matrix = ColorMatrix().apply { setSaturation(.12f) }
+        matrix.postConcat(ColorMatrix().apply { setScale(1f, .985f, .95f, 1f) })
+        val paint = Paint().apply { colorFilter = ColorMatrixColorFilter(matrix) }
+        Canvas(made).drawBitmap(picture, 0f, 0f, paint)
+        return made
+    }
+
+    private fun glass(name: String) = if (cream) null else picture(name)
 
     fun picture(name: String): Bitmap? = load(activity, name)
 
@@ -165,8 +184,8 @@ class ShelfArt(private val activity: Activity) {
     }
 
     companion object {
-        const val INK = 0xFF06283F.toInt()
-        const val SOFT_INK = 0xFF174B69.toInt()
+        private const val INK = 0xFF06283F.toInt()
+        private const val SOFT_INK = 0xFF174B69.toInt()
 
         private val ACCENTS = intArrayOf(
             0xFF12A0DC.toInt(),

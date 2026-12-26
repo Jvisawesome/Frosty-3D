@@ -17,6 +17,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import kotlin.getValue
 import org.citra.citra_emu.databinding.FragmentSettingsBinding
+import org.citra.citra_emu.display.shelf.ShelfPrefs
 import org.citra.citra_emu.features.settings.model.SettingsViewModel
 import org.citra.citra_emu.features.settings.model.view.SettingsItem
 
@@ -108,9 +109,11 @@ class SettingsFragment :
             val barInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
 
+            val spare =
+                if (ShelfPrefs(requireContext()).enabled) ShelfPrefs.spareSide(resources) else 0
             binding.listSettings.updatePadding(
-                left = barInsets.left + cutoutInsets.left,
-                right = barInsets.right + cutoutInsets.right,
+                left = barInsets.left + cutoutInsets.left + spare,
+                right = barInsets.right + cutoutInsets.right + spare,
                 bottom = barInsets.bottom
             )
             windowInsets
