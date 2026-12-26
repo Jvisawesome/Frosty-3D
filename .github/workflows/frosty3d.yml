@@ -31,6 +31,8 @@ jobs:
           export JAVA_HOME=$JAVA_HOME_17_X64 NDK_CCACHE=$(which ccache)
           export GIT_TAG_NAME="1.0-preview"
           cd src/android && chmod +x ./gradlew
+          ./gradlew :app:compileVanillaReleaseKotlin 2>&1 | grep -E "^e: |rror|BUILD|\.xml" | head -60; [ ${PIPESTATUS[0]} = 0 ] || exit 1
+          case "$(git log -1 --format=%s)" in Check*) exit 1;; esac
           ./gradlew assembleVanillaRelease 2>&1 | grep -vE "^\[|^> Task" | tail -60
           find app/build/outputs -name '*.apk'; ccache -s || true
       - if: always()
