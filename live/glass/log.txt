@@ -1,0 +1,175 @@
+default boot image
+12-26 20:43:05.255  6346  6346 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:05.302  6346  6346 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:05.324  6346  6346 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:06.345  6346  6346 D AndroidRuntime: Shutting down VM
+12-26 20:43:06.752  3898  5927 I CitraNative: [  44.549244] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
+12-26 20:43:06.753  3898  5927 I CitraNative: [  44.549809] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
+12-26 20:43:06.753  3898  5927 I CitraNative: [  44.550106] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
+12-26 20:43:08.238  6364  6364 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:08.242  6364  6364 I AndroidRuntime: Using default boot image
+12-26 20:43:08.242  6364  6364 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:08.254  3898  5927 I CitraNative: [  46.051156] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
+12-26 20:43:08.255  3898  5927 I CitraNative: [  46.051699] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
+12-26 20:43:08.255  3898  5927 I CitraNative: [  46.052173] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
+12-26 20:43:08.288  6364  6364 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:08.311  6364  6364 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:09.328  6364  6364 D AndroidRuntime: Shutting down VM
+12-26 20:43:09.756  3898  5927 I CitraNative: [  47.553357] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
+12-26 20:43:09.757  3898  5927 I CitraNative: [  47.553712] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
+12-26 20:43:09.757  3898  5927 I CitraNative: [  47.553938] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
+12-26 20:43:10.227  6383  6383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:10.230  6383  6383 I AndroidRuntime: Using default boot image
+12-26 20:43:10.230  6383  6383 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:10.277  6383  6383 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:10.300  6383  6383 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:11.258  3898  5927 I CitraNative: [  49.055014] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 20:43:11.258  3898  5927 I CitraNative: [  49.055442] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 20:43:11.259  3898  5927 I CitraNative: [  49.055790] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 20:43:11.321  6383  6383 D AndroidRuntime: Shutting down VM
+12-26 20:43:12.760  3898  5927 I CitraNative: [  50.556902] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 20:43:12.760  3898  5927 I CitraNative: [  50.557417] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 20:43:12.761  3898  5927 I CitraNative: [  50.557727] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 20:43:14.852  6417  6417 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:14.855  6417  6417 I AndroidRuntime: Using default boot image
+12-26 20:43:14.855  6417  6417 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:14.904  6417  6417 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:14.927  6417  6417 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:15.951  6417  6417 D AndroidRuntime: Shutting down VM
+12-26 20:43:16.859  3898  5927 I CitraNative: [  54.656405] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [GamepadHelper] Migrating old shared preference input settings to config.ini. This is a one-time action.
+12-26 20:43:16.981  3898  5927 I CitraNative: [  54.777880] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Bubble Parade: product code ''
+12-26 20:43:16.994  3898  5927 I CitraNative: [  54.791162] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 20:43:17.027  3898  5927 I CitraNative: [  54.824171] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Meadow Days: product code ''
+12-26 20:43:17.071  3898  5927 I CitraNative: [  54.867863] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Moonlight Tactics: product code ''
+12-26 20:43:17.091  3898  5927 I CitraNative: [  54.888255] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
+12-26 20:43:17.101  3898  5927 I CitraNative: [  54.897588] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
+12-26 20:43:17.129  3898  5927 I CitraNative: [  54.926405] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
+12-26 20:43:17.165  3898  5927 I CitraNative: [  54.961646] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 20:43:24.285  6538  6538 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:24.291  6538  6538 I AndroidRuntime: Using default boot image
+12-26 20:43:24.292  6538  6538 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:24.389  6538  6538 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:24.463  6538  6538 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:25.879  6538  6538 D AndroidRuntime: Shutting down VM
+12-26 20:43:31.760  6593  6593 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:31.764  6593  6593 I AndroidRuntime: Using default boot image
+12-26 20:43:31.764  6593  6593 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:31.882  6593  6593 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:31.949  6593  6593 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:33.082  6593  6593 D AndroidRuntime: Shutting down VM
+12-26 20:43:38.927  6627  6627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:38.932  6627  6627 I AndroidRuntime: Using default boot image
+12-26 20:43:38.933  6627  6627 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:39.051  6627  6627 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:39.104  6627  6627 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:40.275  6627  6627 D AndroidRuntime: Shutting down VM
+12-26 20:43:48.716  6684  6684 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:48.719  6684  6684 I AndroidRuntime: Using default boot image
+12-26 20:43:48.719  6684  6684 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:48.765  6684  6684 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:48.788  6684  6684 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:49.830  6684  6684 D AndroidRuntime: Shutting down VM
+12-26 20:43:55.371  6719  6719 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:43:55.374  6719  6719 I AndroidRuntime: Using default boot image
+12-26 20:43:55.374  6719  6719 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:43:55.423  6719  6719 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:43:55.447  6719  6719 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:43:57.459  6719  6719 D AndroidRuntime: Shutting down VM
+12-26 20:43:58.331  3898  5927 E CitraNative: [  96.128345] Service.FS <Error> core/file_sys/savedata_archive.cpp:OpenFile:76: Non-existing file /nand/data/00000000000000000000000000000000/sysdata/00010017/00000000/config can't be open without mode create.
+12-26 20:43:58.332  3898  5927 E CitraNative: [  96.128643] Service.FS <Error> core/file_sys/savedata_archive.cpp:DeleteFile:117: File not found /nand/data/00000000000000000000000000000000/sysdata/00010017/00000000/config
+12-26 20:43:58.358  3898  5927 I CitraNative: [  96.153311] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
+12-26 20:43:58.358  3898  5927 E CitraNative: [  96.153595] Service.CFG <Error> core/hle/service/cfg/cfg.cpp:SaveMacAddress:1162: Cannot open mac address file for write
+12-26 20:43:58.458  3898  5927 I CitraNative: [  96.254627] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
+12-26 20:44:05.580  6779  6779 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:05.584  6779  6779 I AndroidRuntime: Using default boot image
+12-26 20:44:05.584  6779  6779 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:05.633  6779  6779 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:05.658  6779  6779 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:06.692  6779  6779 D AndroidRuntime: Shutting down VM
+12-26 20:44:12.198  6812  6812 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:12.202  6812  6812 I AndroidRuntime: Using default boot image
+12-26 20:44:12.202  6812  6812 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:12.245  6812  6812 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:12.268  6812  6812 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:13.292  6812  6812 D AndroidRuntime: Shutting down VM
+12-26 20:44:17.574  6856  6856 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:17.577  6856  6856 I AndroidRuntime: Using default boot image
+12-26 20:44:17.577  6856  6856 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:17.621  6856  6856 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:17.649  6856  6856 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:18.670  6856  6856 D AndroidRuntime: Shutting down VM
+12-26 20:44:28.867  6922  6922 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:28.870  6922  6922 I AndroidRuntime: Using default boot image
+12-26 20:44:28.870  6922  6922 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:28.916  6922  6922 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:28.943  6922  6922 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:29.971  6922  6922 D AndroidRuntime: Shutting down VM
+12-26 20:44:33.517  6953  6953 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:33.520  6953  6953 I AndroidRuntime: Using default boot image
+12-26 20:44:33.520  6953  6953 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:33.570  6953  6953 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:33.595  6953  6953 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:34.622  6953  6953 D AndroidRuntime: Shutting down VM
+12-26 20:44:35.584  3898  5927 I CitraNative: [ 133.380743] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Bubble Parade: product code ''
+12-26 20:44:35.597  3898  5927 I CitraNative: [ 133.394308] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 20:44:35.610  3898  5927 I CitraNative: [ 133.407050] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Meadow Days: product code ''
+12-26 20:44:35.632  3898  5927 I CitraNative: [ 133.428932] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Moonlight Tactics: product code ''
+12-26 20:44:35.677  3898  5927 I CitraNative: [ 133.473889] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
+12-26 20:44:35.717  3898  5927 I CitraNative: [ 133.514310] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
+12-26 20:44:35.752  3898  5927 I CitraNative: [ 133.548681] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
+12-26 20:44:35.768  3898  5927 I CitraNative: [ 133.564981] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 20:44:39.855  6978  6978 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:39.859  6978  6978 I AndroidRuntime: Using default boot image
+12-26 20:44:39.860  6978  6978 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:39.943  6978  6978 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:40.033  6978  6978 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:41.145  6978  6978 D AndroidRuntime: Shutting down VM
+12-26 20:44:47.647  7011  7011 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:47.657  7011  7011 I AndroidRuntime: Using default boot image
+12-26 20:44:47.657  7011  7011 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:47.750  7011  7011 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:47.873  7011  7011 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:48.950  7011  7011 D AndroidRuntime: Shutting down VM
+12-26 20:44:50.130  3898  5927 I CitraNative: [ 147.926938] Core.Cheats <Info> core/cheats/cheats.cpp:LoadCheatFile:92: Attempting to load cheats file: /cheats/0000000000000000.txt
+12-26 20:44:50.135  3898  5927 I CitraNative: [ 147.931775] Core.Cheats <Info> core/cheats/gateway_cheat.cpp:LoadFile:491: GatewayCheat::LoadFile failed, file doesn't exist: /cheats/0000000000000000.txt
+12-26 20:44:53.474  3898  5927 I CitraNative: [ 151.270608] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 20:44:53.482  3898  5927 I CitraNative: [ 151.278982] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 20:44:53.490  3898  5927 I CitraNative: [ 151.287127] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Bubble Parade: product code ''
+12-26 20:44:53.499  3898  5927 I CitraNative: [ 151.295873] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Meadow Days: product code ''
+12-26 20:44:53.513  3898  5927 I CitraNative: [ 151.310002] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Moonlight Tactics: product code ''
+12-26 20:44:53.599  3898  5927 I CitraNative: [ 151.395748] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
+12-26 20:44:53.651  3898  5927 I CitraNative: [ 151.447795] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
+12-26 20:44:53.671  3898  5927 I CitraNative: [ 151.467601] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
+12-26 20:44:54.529  3898  5927 I CitraNative: [ 152.325321] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 20:44:54.545  3898  5927 I CitraNative: [ 152.341873] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 20:44:54.564  3898  5927 I CitraNative: [ 152.361036] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Bubble Parade: product code ''
+12-26 20:44:54.580  3898  5927 I CitraNative: [ 152.377085] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Meadow Days: product code ''
+12-26 20:44:54.597  3898  5927 I CitraNative: [ 152.394058] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Moonlight Tactics: product code ''
+12-26 20:44:54.624  3898  5927 I CitraNative: [ 152.417428] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
+12-26 20:44:54.631  3898  5927 I CitraNative: [ 152.428173] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
+12-26 20:44:54.646  3898  5927 I CitraNative: [ 152.442415] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
+12-26 20:44:55.615  7082  7082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:44:55.621  7082  7082 I AndroidRuntime: Using default boot image
+12-26 20:44:55.621  7082  7082 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:44:55.700  7082  7082 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:44:55.757  7082  7082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:44:57.776  7082  7082 D AndroidRuntime: Shutting down VM
+12-26 20:45:00.214  7106  7106 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:45:00.228  7106  7106 I AndroidRuntime: Using default boot image
+12-26 20:45:00.231  7106  7106 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:45:00.320  7106  7106 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:45:00.388  7106  7106 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:45:01.994  7106  7106 D AndroidRuntime: Shutting down VM
+12-26 20:45:10.695  7145  7145 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:45:10.698  7145  7145 I AndroidRuntime: Using default boot image
+12-26 20:45:10.698  7145  7145 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:45:10.742  7145  7145 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:45:10.765  7145  7145 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:45:11.838  7145  7145 D AndroidRuntime: Shutting down VM
+12-26 20:45:15.301  7176  7176 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 20:45:15.304  7176  7176 I AndroidRuntime: Using default boot image
+12-26 20:45:15.304  7176  7176 I AndroidRuntime: Leaving lock profiling enabled
+12-26 20:45:15.349  7176  7176 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 20:45:15.373  7176  7176 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 20:45:16.864  7176  7176 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f683; boundsInParent: Rect(0, 0 - 413, 25); boundsInScreen: Rect(769, 925 - 1182, 924); boundsInWindow: Rect(769, 925 - 1182, 924); packageName: io.github.jvisawesome.frosty3d; className: android.widget.TextView; text: Allows Azahar to populate the application list; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: io.github.jvisawesome.frosty3d:id/option_description; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 20:45:16.875  7176  7176 D AndroidRuntime: Shutting down VM
