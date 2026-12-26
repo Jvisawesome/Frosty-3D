@@ -87,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:paddingVertical="16dp"
                 android:paddingHorizontal="16dp"
-                android:background="?attr/selectableItemBackground"
+                android:background="?attr/lookRow"
                 android:orientation="vertical">
 
                 <com.google.android.material.textview.MaterialTextView
@@ -120,7 +120,7 @@
                 android:layout_height="wrap_content"
                 android:paddingVertical="16dp"
                 android:paddingHorizontal="16dp"
-                android:background="?attr/selectableItemBackground"
+                android:background="?attr/lookRow"
                 android:orientation="vertical">
 
                 <com.google.android.material.textview.MaterialTextView
@@ -153,7 +153,7 @@
                 android:layout_height="wrap_content"
                 android:paddingVertical="16dp"
                 android:paddingHorizontal="16dp"
-                android:background="?attr/selectableItemBackground"
+                android:background="?attr/lookRow"
                 android:orientation="vertical">
 
                 <com.google.android.material.textview.MaterialTextView

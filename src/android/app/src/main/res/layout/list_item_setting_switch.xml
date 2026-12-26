@@ -30,7 +30,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/text_setting_name"
-            style="?attr/textAppearanceHeadlineMedium"
+            style="?attr/textAppearanceBodyLarge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"

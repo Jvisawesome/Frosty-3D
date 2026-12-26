@@ -109,13 +109,8 @@ class SettingsFragment :
             val barInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
 
-            // panes as wide as an unfolded screen are hard to read across
-            val metrics = resources.displayMetrics
-            val spare = if (ShelfPrefs(requireContext()).enabled) {
-                ((metrics.widthPixels - 760 * metrics.density) / 2).toInt().coerceAtLeast(0)
-            } else {
-                0
-            }
+            val spare =
+                if (ShelfPrefs(requireContext()).enabled) ShelfPrefs.spareSide(resources) else 0
             binding.listSettings.updatePadding(
                 left = barInsets.left + cutoutInsets.left + spare,
                 right = barInsets.right + cutoutInsets.right + spare,

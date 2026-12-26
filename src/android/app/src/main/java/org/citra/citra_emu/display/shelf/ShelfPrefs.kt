@@ -5,6 +5,7 @@
 package org.citra.citra_emu.display.shelf
 
 import android.content.Context
+import android.content.res.Resources
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import org.citra.citra_emu.NativeLibrary
@@ -93,6 +94,12 @@ class ShelfPrefs(context: Context) {
         const val SORT_RECENT = 0
         const val SORT_TITLE = 1
         const val SORT_PLAYED = 2
+
+        /** Panes as wide as an unfolded screen are hard to read across; what stays free beside them */
+        fun spareSide(resources: Resources): Int {
+            val metrics = resources.displayMetrics
+            return ((metrics.widthPixels - 760 * metrics.density) / 2).toInt().coerceAtLeast(0)
+        }
 
         /** Titles can hold line breaks */
         fun title(game: Game) = game.title.replace(Regex("\\s+"), " ").trim()

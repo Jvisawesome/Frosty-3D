@@ -126,7 +126,16 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         if (!art.cream) panel.background = PanelDrawable(art, dp)
         val full = ViewGroup.LayoutParams.MATCH_PARENT
         val wrap = ViewGroup.LayoutParams.WRAP_CONTENT
-        panel.addView(mood, LinearLayout.LayoutParams(full, wrap))
+        // a tag as wide as its words on paper, a line of text on glass
+        panel.addView(mood, LinearLayout.LayoutParams(if (art.cream) wrap else full, wrap))
+        if (art.cream) {
+            mood.setPadding(
+                (12 * dp).toInt(),
+                (5 * dp).toInt(),
+                (12 * dp).toInt(),
+                (7 * dp).toInt()
+            )
+        }
         panel.addView(title, LinearLayout.LayoutParams(full, 0, 1f))
         panel.addView(detail, LinearLayout.LayoutParams(full, wrap))
         title.maxLines = 2
@@ -536,7 +545,7 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         dots.show(games.size, chosen)
         val picture = game?.let { labels.get(it) }
         bubble.show(game != null, picture, animated)
-        board.tint = Cream.tint(picture)
+        paintBoard(picture)
         showHero()
         tellEngine(game, picture)
         if (animated) engine.pop()
@@ -586,6 +595,16 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         }
         if (parts.isEmpty() && game.company.isNotEmpty()) parts += game.company
         return parts.joinToString(" · ")
+    }
+
+    /** On paper, what is about the chosen game has its colour */
+    private fun paintBoard(picture: Bitmap?) {
+        if (!art.cream) return
+        val tint = Cream.tint(picture)
+        board.tint = tint
+        val face = Cream.pale(tint)
+        mood.background = CreamPill(face, face, dp)
+        mood.setTextColor(Cream.mix(tint, 0xFF1E1A10.toInt(), .62f))
     }
 
     private fun showHero() {
@@ -647,7 +666,7 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             bubble.setLabel(picture)
             tellEngine(game, picture)
         }
-        if (games.getOrNull(chosen)?.path == game.path) board.tint = Cream.tint(picture)
+        if (games.getOrNull(chosen)?.path == game.path) paintBoard(picture)
         if (latest?.path == game.path) hero.show(ShelfPrefs.title(game), story(game), picture)
         if (neighbour(-1)?.path == game.path) before.setLabel(picture)
         if (neighbour(1)?.path == game.path) after.setLabel(picture)
@@ -743,6 +762,11 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         panel.setPadding(side.toInt(), edge.toInt(), side.toInt(), edge.toInt())
         val gravity = Gravity.CENTER_VERTICAL or if (center) Gravity.CENTER else Gravity.START
         for (view in listOf(mood, title, detail)) view.gravity = gravity
+        if (art.cream) {
+            panel.gravity = if (center) Gravity.CENTER_HORIZONTAL else Gravity.START
+            if (!center) title.gravity = Gravity.TOP or Gravity.START
+            title.setPadding(0, (8 * dp).toInt(), 0, 0)
+        }
         mood.setTextSize(TypedValue.COMPLEX_UNIT_DIP, small)
         detail.setTextSize(TypedValue.COMPLEX_UNIT_DIP, small)
     }
@@ -827,7 +851,7 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         put(bubble, boardLeft + (side - ball) / 2, top + (head - ball) / 2, ball, ball)
         val panelTop = top + head + 6 * dp
         put(panel, boardLeft, panelTop, side, playTop - panelTop - 4 * dp)
-        panelText(false, 20 * dp, 8 * dp, 14f)
+        panelText(false, 20 * dp, 10 * dp, 14f)
         put(playPill, boardLeft + 16 * dp, playTop, side - 32 * dp, play)
 
         val right = boardLeft - 18 * dp

@@ -126,6 +126,8 @@ class BackdropView(context: Context, private val art: ShelfArt) : View(context) 
             hinge.color = color
             Cream.star(canvas, x * w, y * stage, r * dp, turn, hinge)
         }
+        // on the wide shelf there is no room for them
+        if (world.isEmpty()) return
         star(.955f, .17f, 9f, 10f, Cream.YELLOW)
         star(.045f, .60f, 7f, -14f, Cream.BLUE)
         star(.72f, .235f, 6f, 20f, Cream.BLUE)

@@ -55,11 +55,11 @@ def main():
     if not find('Surprise me', 3): say('NO MENU', [(t, d) for t, d, *_ in nodes()]); shot('stuck'); return
     if PART == 'glass':
         screens('glass'); tap('Turbo Comet Racers', long=True); shot('glass-game'); tap('Cheats', 2); shot('glass-cheats', 2); back(); back()
-        relook('Classic'); shot('classic-menu'); tap('Settings'); shot('classic-home'); tap('Settings'); shot('classic-settings')
+        relook('Classic'); shot('classic-menu'); tap('Options'); shot('classic-home'); tap('Settings'); shot('classic-settings')
     if PART == 'cream':
         relook('Cream'); screens('cream')
         tap('Turbo Comet Racers', long=True); shot('cream-game'); back(); time.sleep(1)
-        tap('Tiny Dungeon Tales'); shot('cream-chosen', 1); tap('Play'); [shot('cream-fly', .03) for _ in range(6)]; time.sleep(4); shot('cream-after')
+        tap('Tiny Dungeon Tales'); shot('cream-chosen', 1); tap('Play'); [shot('cream-fly', .03) for _ in range(2)]; sh(f'am force-stop {P}'); sh(f'monkey -p {P} 1'); time.sleep(10); shot('cream-hero')
     if PART == 'sizes':
         size(924, 1224); shot('glass-tall', 3); tap('Settings'); shot('glass-tall-home'); tap('Games|Applications'); time.sleep(2)
         relook('Cream'); shot('cream-tall'); tap('Settings'); shot('cream-tall-home'); tap('Games|Applications'); time.sleep(2)

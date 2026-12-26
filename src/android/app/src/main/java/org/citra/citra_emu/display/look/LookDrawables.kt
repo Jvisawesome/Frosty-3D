@@ -275,13 +275,8 @@ class GlassBar : LookDrawable() {
             0f,
             if (wide) 0f else box.right,
             if (wide) box.bottom else 0f,
-            intArrayOf(
-                0xF7FFFFFF.toInt(),
-                0xF7E3F4FA.toInt(),
-                0xF7CFE8F2.toInt(),
-                0xF7F0FAFE.toInt()
-            ),
-            floatArrayOf(0f, .48f, .52f, 1f),
+            if (wide) FLAT else UPRIGHT,
+            if (wide) floatArrayOf(0f, .48f, .52f, 1f) else null,
             Shader.TileMode.CLAMP
         )
         canvas.drawRect(box, paint)
@@ -291,6 +286,16 @@ class GlassBar : LookDrawable() {
         } else {
             canvas.drawRect(box.right - 1.2f * dp, 0f, box.right, box.bottom, paint)
         }
+    }
+
+    private companion object {
+        val FLAT = intArrayOf(
+            0xFFFFFFFF.toInt(),
+            0xFFE6F5FB.toInt(),
+            0xFFD4EBF4.toInt(),
+            0xFFF1FAFE.toInt()
+        )
+        val UPRIGHT = intArrayOf(0xFFF6FCFF.toInt(), 0xFFDDF0F8.toInt())
     }
 }
 

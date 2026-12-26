@@ -79,6 +79,7 @@
         <item name="materialCardViewStyle">@style/Widget.Look.Glass.Card</item>
         <item name="bottomNavigationStyle">@style/Widget.Look.BottomBar</item>
         <item name="navigationRailStyle">@style/Widget.Look.Rail</item>
+        <item name="materialDividerStyle">@style/Widget.Look.Divider</item>
         <item name="navigationViewStyle">@style/Widget.Look.Drawer</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Look.Dialog</item>
     </style>
@@ -259,6 +260,7 @@
         <item name="materialCardViewStyle">@style/Widget.Look.Cream.Card</item>
         <item name="bottomNavigationStyle">@style/Widget.Look.BottomBar</item>
         <item name="navigationRailStyle">@style/Widget.Look.Rail</item>
+        <item name="materialDividerStyle">@style/Widget.Look.Divider</item>
         <item name="navigationViewStyle">@style/Widget.Look.Drawer</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Look.Dialog</item>
     </style>
@@ -401,6 +403,11 @@
     <style name="Widget.Look.BottomBar" parent="Widget.Material3.BottomNavigationView">
         <item name="android:background">?attr/lookBar</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.Look.Indicator</item>
+    </style>
+
+    <!-- The cards keep things apart already -->
+    <style name="Widget.Look.Divider" parent="Widget.Material3.MaterialDivider">
+        <item name="dividerColor">@android:color/transparent</item>
     </style>
 
     <style name="Widget.Look.Rail" parent="Widget.Material3.NavigationRailView">

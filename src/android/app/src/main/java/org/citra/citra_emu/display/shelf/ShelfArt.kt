@@ -11,6 +11,8 @@ import android.graphics.BitmapFactory
 import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -33,7 +35,7 @@ class ShelfArt(private val activity: Activity) {
     val ink = if (cream) Cream.INK else INK
     val softInk = if (cream) Cream.SOFT_INK else SOFT_INK
 
-    val card = picture("card")
+    val card = picture("card")?.let { if (cream) warm(it) else it }
     val orbBack = glass("orb_back")
     val orbFront = glass("orb_front")
     val tile = glass("tile")
@@ -54,6 +56,16 @@ class ShelfArt(private val activity: Activity) {
         ResourcesCompat.getFont(activity, id) ?: Typeface.DEFAULT_BOLD
     } catch (_: Exception) {
         Typeface.DEFAULT_BOLD
+    }
+
+    /** The card was pictured under a blue sky; on paper that light is wrong */
+    private fun warm(picture: Bitmap): Bitmap {
+        val made = Bitmap.createBitmap(picture.width, picture.height, Bitmap.Config.ARGB_8888)
+        val matrix = ColorMatrix().apply { setSaturation(.12f) }
+        matrix.postConcat(ColorMatrix().apply { setScale(1f, .985f, .95f, 1f) })
+        val paint = Paint().apply { colorFilter = ColorMatrixColorFilter(matrix) }
+        Canvas(made).drawBitmap(picture, 0f, 0f, paint)
+        return made
     }
 
     private fun glass(name: String) = if (cream) null else picture(name)
