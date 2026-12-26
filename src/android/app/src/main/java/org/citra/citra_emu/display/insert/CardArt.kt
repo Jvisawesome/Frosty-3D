@@ -15,130 +15,207 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.net.Uri
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.text.Normalizer
+import java.util.concurrent.ConcurrentHashMap
 import org.citra.citra_emu.model.Game
 import org.citra.citra_emu.model.GameInfo
 import org.citra.citra_emu.utils.Log
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
- * The label for the game card: the real card picture from GameTDB, found by the product code in the
- * game's header (CTR-P-AREP -> AREP), downloaded once and kept. Without one, a label is drawn from
- * the game's own icon and title.
+ * The label for the game card. Real card pictures come first, from three places; then box fronts,
+ * made to look like a label; and until or instead of those, a label drawn from the game's icon.
+ *
+ * An index in the app, built by tools/cardart/build_index.py, says where a game's pictures are, by
+ * the product code in its header (CTR-P-AREP -> AREP) and by its title. If one place has no picture
+ * or can't be reached, the next one is asked. Pictures are downloaded once and kept.
  */
 object CardArt {
-    private const val BASE = "https://art.gametdb.com/3ds"
-
     /** Width over height of the card's label recess, which the picture fills */
     private const val LABEL_ASPECT = 26.9f / 29.5f
 
-    /** The real card's label, from the phone or downloaded, or null. Runs off the main thread. */
+    /** What a picture shows, which decides how it is cut */
+    private enum class Kind { CARD, LABEL, BOX }
+
+    /** One place to ask for a game's picture */
+    private class Place(val kind: Kind, val url: String)
+
+    /** The label from the phone or downloaded, or null. Runs off the main thread. */
     fun load(context: Context, game: Game): Bitmap? {
+        val name = fileName(game) ?: return null
         val dir = cacheDir(context)
-        // 1. the LaunchBox Games Database's picture of the card, found by the game's title
-        val key = titleKey(game.title)
-        val launchbox = File(dir, "lb-$key.img")
-        if (key.isNotEmpty() && !launchbox.exists()) {
-            launchboxFile(context, key, gameCode(game))?.let { file ->
-                fetch("https://images.launchbox-app.com/$file")?.let { launchbox.writeBytes(it) }
-            }
-        }
-        if (launchbox.exists()) {
-            BitmapFactory.decodeFile(launchbox.path)?.let { return fill(label(it)) }
-        }
+        val ready = File(dir, "$name.label")
+        val box = File(dir, "$name.box")
+        if (ready.exists()) BitmapFactory.decodeFile(ready.path)?.let { return it }
+        val boxed = if (box.exists()) BitmapFactory.decodeFile(box.path) else null
+        if (rested(box) || rested(File(dir, "$name.none"))) return boxed
 
-        // 2. GameTDB, by the product code: its picture of the card, or the box front
-        val code = gameCode(game)
-        if (code == null) {
-            lastProblem = "no card picture for '${game.title}' and no product code"
-            return null
-        }
-        val card = File(dir, "$code.png")
-        val cover = File(dir, "$code-cover.jpg")
-        val none = File(dir, "$code.none")
-        if (!card.exists() && !cover.exists()) {
-            // looked for recently and not there: don't ask GameTDB again for a week
-            if (none.exists() && System.currentTimeMillis() - none.lastModified() < WEEK) {
-                lastProblem = "no card picture for '${game.title}' ($code)"
-                return null
-            }
-            if (System.currentTimeMillis() < pausedUntil) {
-                lastProblem = "GameTDB asked to slow down; trying again later"
-                return null
-            }
-            val cardBytes = download(code, "cart", listOf("png", "jpg"))
-            if (cardBytes != null) {
-                card.writeBytes(cardBytes)
-            } else {
-                val coverBytes = download(code, "coverHQ", listOf("jpg", "png"))
-                    ?: download(code, "cover", listOf("jpg", "png"))
-                if (coverBytes == null) {
-                    lastProblem = "no card picture for '${game.title}' ($code, $lastStatus)"
-                    // only remember a real miss, not a refusal or a lost connection
-                    if (lastStatus == "HTTP 404") none.writeText("")
-                    return null
+        var unsure = false
+        for (place in places(context, game)) {
+            // a box front is there already, and nothing better was found
+            if (place.kind == Kind.BOX && boxed != null) break
+            val bytes = when (val answer = fetch(place.url)) {
+                is Answer.Picture -> answer.bytes
+
+                Answer.Nothing -> continue
+
+                Answer.Unreachable -> {
+                    unsure = true
+                    continue
                 }
-                cover.writeBytes(coverBytes)
+            }
+            val picture = try {
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            } catch (_: OutOfMemoryError) {
+                null
+            } ?: continue
+            val label = shrunk(
+                when (place.kind) {
+                    Kind.CARD -> fill(cut(picture, CARD_LABEL))
+                    Kind.LABEL -> fill(picture)
+                    Kind.BOX -> fromBox(picture)
+                }
+            )
+            // if a place with card pictures couldn't be reached, the box is not the last word
+            val file = if (place.kind == Kind.BOX) box else ready
+            if (place.kind != Kind.BOX || !unsure) keep(label, file)
+            if (place.kind != Kind.BOX) box.delete()
+            Log.info("[CardArt] ${game.title}: ${place.kind} from ${place.url}")
+            return label
+        }
+        // only remember a real miss, not a refusal or a lost connection
+        if (!unsure) {
+            if (boxed != null) {
+                box.setLastModified(System.currentTimeMillis())
+            } else {
+                File(dir, "$name.none").writeText("")
             }
         }
-        return when {
-            card.exists() -> BitmapFactory.decodeFile(card.path)?.let { fill(label(it)) }
-            else -> BitmapFactory.decodeFile(cover.path)?.let { fill(it) }
-        }
+        Log.info("[CardArt] ${game.title}: nothing better${if (unsure) ", will ask again" else ""}")
+        return boxed
     }
 
-    /** True if a picture for the game is already on the phone */
+    /** True if there is nothing to ask for now: the picture is there, or was looked for lately */
     fun isCached(context: Context, game: Game): Boolean {
+        val name = fileName(game) ?: return true
         val dir = cacheDir(context)
-        if (File(dir, "lb-${titleKey(game.title)}.img").exists()) return true
-        val code = gameCode(game) ?: return false
-        return File(dir, "$code.png").exists() || File(dir, "$code-cover.jpg").exists() ||
-            File(dir, "$code.none").exists()
+        return File(dir, "$name.label").exists() || rested(File(dir, "$name.box")) ||
+            rested(File(dir, "$name.none"))
     }
 
-    // --- the LaunchBox index: titles of 3DS games and the file names of their card pictures, by
-    // region; built from the LaunchBox Games Database by tools/cardart/build_index.py
+    /** Something may have turned up after a while; until then it isn't asked for again */
+    private fun rested(file: File) =
+        file.exists() && System.currentTimeMillis() - file.lastModified() < TWO_WEEKS
 
-    @Volatile private var index: org.json.JSONObject? = null
+    private const val TWO_WEEKS = 14L * 24 * 60 * 60 * 1000
 
-    private fun index(context: Context): org.json.JSONObject? {
+    /** The product code and, as homebrew shares codes, the title */
+    private fun fileName(game: Game): String? {
+        val title = titleKey(game.title)
+        val code = gameCode(game)
+        if (code == null && title.isEmpty()) return null
+        return "v2-${code ?: "none"}-${Integer.toHexString(title.hashCode())}"
+    }
+
+    // --- where to look -----------------------------------------------------------------------
+
+    @Volatile private var index: JSONObject? = null
+
+    private fun index(context: Context): JSONObject? {
         index?.let { return it }
         return try {
-            val text = context.assets.open("insert/launchbox_3ds_carts.json")
+            val text = context.assets.open("insert/card_art.json")
                 .bufferedReader().use { it.readText() }
-            org.json.JSONObject(text).also { index = it }
+            JSONObject(text).also { index = it }
         } catch (e: Exception) {
-            Log.error("[CardArt] No LaunchBox index: ${e.message}")
+            Log.error("[CardArt] No index: ${e.message}")
             null
         }
     }
 
-    /** The picture's file name for the title, in the game's region if there is one */
-    private fun launchboxFile(context: Context, key: String, code: String?): String? {
-        val entry = index(context)?.optJSONObject(key) ?: return null
-        val wanted = when (code?.lastOrNull()) {
-            'E' -> listOf("North America", "United States", "Canada", "World")
-            'P', 'D', 'F', 'S', 'I' -> listOf("Europe", "United Kingdom", "Australia", "World")
-            'J' -> listOf("Japan", "World")
-            'K' -> listOf("Korea", "World")
-            else -> listOf("World", "North America", "Europe", "Japan")
+    /** Every place that may have the game's picture, best first */
+    private fun places(context: Context, game: Game): List<Place> {
+        val code = gameCode(game)
+        val index = index(context)
+        val listed = ArrayList<String>()
+        fun take(from: JSONArray?) {
+            for (i in 0 until (from?.length() ?: 0)) listed += from!!.getString(i)
         }
-        for (region in wanted) entry.optString(region).takeIf { it.isNotEmpty() }?.let { return it }
-        val any = entry.keys()
-        return if (any.hasNext()) entry.optString(any.next()) else null
+        val codes = index?.optJSONObject("codes")
+        if (code != null) {
+            take(codes?.optJSONArray(code))
+            // the same game from another region
+            if (listed.isEmpty()) {
+                for (letter in "EPJKXYZ") take(codes?.optJSONArray(code.take(3) + letter))
+            }
+        }
+        if (listed.isEmpty()) {
+            take(index?.optJSONObject("titles")?.optJSONArray(titleKey(game.title)))
+        }
+
+        val found = listed.distinct().mapNotNull(::place)
+        val cards = found.filter { it.kind != Kind.BOX }.toMutableList()
+        val boxes = found.filter { it.kind == Kind.BOX }.toMutableList()
+        if (code != null) {
+            // GameTDB goes by code alone: this game's card, and those of its sisters
+            val kin = listOf(code) + "EPJ".map { code.take(3) + it }
+            for (c in kin.distinct()) {
+                val region = regions(c).first()
+                cards += Place(Kind.CARD, "$GAMETDB/cart/$region/$c.png")
+            }
+            for (region in regions(code).take(3)) {
+                boxes += Place(Kind.BOX, "$GAMETDB/coverHQ/$region/$code.jpg")
+            }
+        }
+        return cards + boxes
     }
 
-    /** As the index: lower case, no accents or punctuation, '&' as 'and', no leading 'the' */
+    /** From the index's shorthand; the letters are explained in tools/cardart/build_index.py */
+    private fun place(entry: String): Place? {
+        val file = Uri.encode(entry.drop(1))
+        return when (entry.firstOrNull()) {
+            'L' -> Place(Kind.CARD, "https://images.launchbox-app.com/$file")
+
+            'A' -> Place(
+                Kind.LABEL,
+                "https://archive.org/download/emuvr-ugc/" +
+                    "Nintendo%203DS%20Labels.rar/Nintendo%203DS%2F$file"
+            )
+
+            'B' -> Place(
+                Kind.BOX,
+                "https://raw.githubusercontent.com/libretro-thumbnails/" +
+                    "Nintendo_-_Nintendo_3DS/master/Named_Boxarts/$file.png"
+            )
+
+            'F' -> Place(Kind.BOX, "https://images.launchbox-app.com/$file")
+
+            else -> null
+        }
+    }
+
+    private const val GAMETDB = "https://art.gametdb.com/3ds"
+
+    /** What titles are compared by; as key() and norm() in tools/cardart/build_index.py */
     private fun titleKey(title: String): String {
-        var s = java.text.Normalizer.normalize(
-            title.lineSequence().firstOrNull() ?: "",
-            java.text.Normalizer.Form.NFKD
-        )
+        val line = title.lineSequence().firstOrNull() ?: ""
+        val folded = Normalizer.normalize(line, Normalizer.Form.NFKC)
+        // other scripts keep their letters: without them nearly nothing is left of the title
+        if (folded.any { it.isLetter() && it.code > 0x2FF }) {
+            return folded.lowercase().filter { it.isLetterOrDigit() }
+        }
+        var s = Normalizer.normalize(line, Normalizer.Form.NFKD)
         s = s.replace(Regex("\\p{M}+"), "").lowercase().replace("&", " and ")
         s = s.replace(Regex("[^a-z0-9]+"), " ").trim()
         if (s.startsWith("the ")) s = s.substring(4)
-        return s.replace(" ", "")
+        s = s.replace(" ", "")
+        // too short to tell games apart
+        return if (s.length > 2) s else ""
     }
 
     /** A label drawn from the game's icon and title, shown until (or instead of) the real one */
@@ -149,7 +226,7 @@ object CardArt {
     /** Told, off the main thread, when [prefetch] has brought a game's picture */
     @Volatile var onFetched: ((Game) -> Unit)? = null
 
-    /** Fetches the card pictures of the whole library in the background, once per game. */
+    /** Fetches the pictures of the whole library in the background, once per game. */
     fun prefetch(context: Context, games: List<Game>) {
         if (prefetching) return
         prefetching = true
@@ -157,10 +234,9 @@ object CardArt {
             try {
                 for (game in games) {
                     if (game.isSystemTitle || isCached(context, game)) continue
-                    if (System.currentTimeMillis() < pausedUntil) break
                     if (load(context, game) != null) onFetched?.invoke(game)
-                    // gently, so GameTDB doesn't turn the phone away
-                    Thread.sleep(1500)
+                    // gently, so that nobody turns the phone away
+                    Thread.sleep(1000)
                 }
             } finally {
                 prefetching = false
@@ -200,78 +276,138 @@ object CardArt {
         else -> listOf("EN", "US", "JA", "DE", "FR")
     }
 
-    private const val WEEK = 7L * 24 * 60 * 60 * 1000
+    // --- asking --------------------------------------------------------------------------------
 
-    /** After GameTDB refuses (too many requests), no more asking until this time */
-    @Volatile private var pausedUntil = 0L
+    private sealed interface Answer {
+        class Picture(val bytes: ByteArray) : Answer
 
-    /** Why the last [load] found no picture, for showing while this is being worked on */
-    @Volatile var lastProblem = ""
-        private set
+        /** The place answered that it has no such picture */
+        data object Nothing : Answer
 
-    @Volatile private var lastStatus = ""
-
-    private fun download(code: String, kind: String, exts: List<String>): ByteArray? {
-        for (region in regions(code)) {
-            for (ext in exts) {
-                if (System.currentTimeMillis() < pausedUntil) return null
-                val bytes = fetch("$BASE/$kind/$region/$code.$ext")
-                if (bytes != null) return bytes
-            }
-        }
-        return null
+        /** No connection, or turned away: it may have one */
+        data object Unreachable : Answer
     }
 
-    private fun fetch(url: String): ByteArray? = try {
-        val connection = URL(url).openConnection() as HttpURLConnection
-        connection.connectTimeout = 5000
-        connection.readTimeout = 8000
-        connection.instanceFollowRedirects = true
-        // GameTDB turns away requests without a browser-like user agent
-        connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) Frosty3D")
-        connection.setRequestProperty("Accept", "image/png,image/jpeg,image/*")
-        try {
-            val status = connection.responseCode
-            Log.info("[CardArt] $url -> $status")
-            lastStatus = "HTTP $status"
-            if (status == 403 || status == 429 || status == 503) {
-                pausedUntil = System.currentTimeMillis() + 10 * 60 * 1000
+    /** Places that turned the phone away, and until when they are left alone; the others go on */
+    private val paused = ConcurrentHashMap<String, Long>()
+
+    private fun fetch(url: String): Answer {
+        val host = Uri.parse(url).host ?: return Answer.Nothing
+        if (System.currentTimeMillis() < (paused[host] ?: 0L)) return Answer.Unreachable
+        return try {
+            val connection = URL(url).openConnection() as HttpURLConnection
+            connection.connectTimeout = 6000
+            connection.readTimeout = 15000
+            connection.instanceFollowRedirects = true
+            // GameTDB turns away requests without a browser-like user agent
+            connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) Frosty3D")
+            connection.setRequestProperty("Accept", "image/png,image/jpeg,image/*")
+            try {
+                val status = connection.responseCode
+                Log.info("[CardArt] $url -> $status")
+                when (status) {
+                    200 -> Answer.Picture(connection.inputStream.use { it.readBytes() })
+
+                    404, 410 -> Answer.Nothing
+
+                    else -> {
+                        paused[host] = System.currentTimeMillis() + 10 * 60 * 1000
+                        Answer.Unreachable
+                    }
+                }
+            } finally {
+                connection.disconnect()
             }
-            if (status == 200) {
-                connection.inputStream.use { it.readBytes() }
-            } else {
-                null
-            }
-        } finally {
-            connection.disconnect()
+        } catch (e: Exception) {
+            Log.error("[CardArt] $url failed: ${e.message}")
+            // not again and again for every game while the place is down
+            paused[host] = System.currentTimeMillis() + 60 * 1000
+            Answer.Unreachable
         }
+    }
+
+    private fun keep(label: Bitmap, file: File) = try {
+        // written aside first, so a half-written picture is never taken for a whole one
+        val part = File(file.path + ".part")
+        part.outputStream().use { label.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        part.renameTo(file)
     } catch (e: Exception) {
-        Log.error("[CardArt] $url failed: ${e.message}")
-        lastStatus = e.javaClass.simpleName + ": " + (e.message ?: "")
-        null
+        Log.error("[CardArt] Can't keep ${file.name}: ${e.message}")
+        false
+    }
+
+    // --- cutting -------------------------------------------------------------------------------
+
+    /**
+     * Where the label is in a picture of a whole card, in parts of its size. Not in the middle: the
+     * card's tab sticks out on the right.
+     */
+    private val CARD_LABEL = RectF(.100f, .090f, .846f, .910f)
+
+    private fun cut(picture: Bitmap, part: RectF): Bitmap {
+        val l = (picture.width * part.left).toInt()
+        val t = (picture.height * part.top).toInt()
+        val w = (picture.width * part.width()).toInt().coerceAtLeast(1)
+        val h = (picture.height * part.height()).toInt().coerceAtLeast(1)
+        return Bitmap.createBitmap(picture, l, t, w, h)
     }
 
     /** The middle of a picture, cut to the label recess's shape so it fills it edge to edge */
-    private fun fill(picture: Bitmap): Bitmap {
+    private fun fill(picture: Bitmap, aspect: Float = LABEL_ASPECT): Bitmap {
         val w = picture.width
         val h = picture.height
-        return if (w.toFloat() / h > LABEL_ASPECT) {
-            val cw = (h * LABEL_ASPECT).toInt().coerceIn(1, w)
+        return if (w.toFloat() / h > aspect) {
+            val cw = (h * aspect).toInt().coerceIn(1, w)
             Bitmap.createBitmap(picture, (w - cw) / 2, 0, cw, h)
         } else {
-            val ch = (w / LABEL_ASPECT).toInt().coerceIn(1, h)
+            val ch = (w / aspect).toInt().coerceIn(1, h)
             Bitmap.createBitmap(picture, 0, (h - ch) / 2, w, ch)
         }
     }
 
-    /** The label part of a card picture: the picture shows the whole card, label in the middle. */
-    private fun label(card: Bitmap): Bitmap {
-        val w = card.width
-        val h = card.height
-        val crop =
-            Rect((w * .085f).toInt(), (h * .07f).toInt(), (w * .915f).toInt(), (h * .93f).toInt())
-        return Bitmap.createBitmap(card, crop.left, crop.top, crop.width(), crop.height())
+    /** No larger than it is ever shown */
+    private fun shrunk(label: Bitmap): Bitmap = if (label.width <= LABEL_WIDTH) {
+        label
+    } else {
+        Bitmap.createScaledBitmap(
+            label,
+            LABEL_WIDTH,
+            label.height * LABEL_WIDTH / label.width,
+            true
+        )
     }
+
+    private const val LABEL_WIDTH = 720
+
+    /** A label like the real ones, a white band over the picture, from the front of the box */
+    private fun fromBox(box: Bitmap): Bitmap {
+        val w = 640
+        val h = (w / LABEL_ASPECT).toInt()
+        val band = (h * BAND).toInt()
+        // boxes of the 3DS have a white strip down the right side
+        val strip = if (box.width > box.height * .95f) STRIP else 0f
+        val whole = cut(box, RectF(.008f, .008f, 1f - strip, .992f))
+        val room = w / (h - band).toFloat()
+        // a little off is stretched, to keep a title along the edge whole; more is cut
+        val off = whole.width / whole.height.toFloat() / room
+        val front = if (off in .88f..1.12f) whole else fill(whole, room)
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        c.drawColor(0xFFF7F7F5.toInt())
+        val smooth = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+        c.drawBitmap(front, null, Rect(0, band, w, h), smooth)
+        c.drawRect(
+            0f,
+            band - 2f,
+            w.toFloat(),
+            band.toFloat(),
+            Paint().apply { color = 0xFFBDBDBA.toInt() }
+        )
+        return out
+    }
+
+    private const val BAND = .15f
+    private const val STRIP = .115f
 
     /** The game's 48x48 icon, which comes as RGB565 pixels packed two to an int */
     private fun iconBitmap(pixels: IntArray): Bitmap? = try {
