@@ -49,9 +49,7 @@ class ShelfLabels(context: Context, private val onChanged: (Game) -> Unit) {
             if (labels.get(game.path) == null) {
                 deliver(game) { CardArt.fallback(game) }
             }
-            deliver(game) {
-                if (CardArt.isCached(context, game)) CardArt.load(context, game) else null
-            }
+            deliver(game) { CardArt.stored(context, game) }
         }
     }
 

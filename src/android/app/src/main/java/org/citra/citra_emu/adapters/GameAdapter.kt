@@ -52,6 +52,8 @@ import org.citra.citra_emu.R
 import org.citra.citra_emu.adapters.GameAdapter.GameViewHolder
 import org.citra.citra_emu.databinding.CardGameBinding
 import org.citra.citra_emu.databinding.DialogShortcutBinding
+import org.citra.citra_emu.display.insert.CardArt
+import org.citra.citra_emu.display.shelf.ArtPicker
 import org.citra.citra_emu.features.cheats.ui.CheatsFragmentDirections
 import org.citra.citra_emu.features.settings.ui.SettingsActivity
 import org.citra.citra_emu.features.settings.utils.SettingsFile
@@ -637,6 +639,18 @@ class GameAdapter(
             val action = CheatsFragmentDirections.actionGlobalCheatsFragment(game.titleId)
             view.findNavController().navigate(action)
             bottomSheetDialog.dismiss()
+        }
+
+        val artButton = bottomSheetView.findViewById<MaterialButton>(R.id.cartridge_art)
+        // only where there is something to choose from
+        artButton.visibility = View.GONE
+        CoroutineScope(Dispatchers.IO).launch {
+            if (CardArt.hasChoices(activity.applicationContext, game)) {
+                artButton.post { artButton.visibility = View.VISIBLE }
+            }
+        }
+        artButton.setOnClickListener {
+            ArtPicker.show(activity, game) { bottomSheetDialog.dismiss() }
         }
 
         bottomSheetView.findViewById<MaterialButton>(R.id.application_settings).setOnClickListener {

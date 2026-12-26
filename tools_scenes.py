@@ -65,9 +65,14 @@ def main():
             size(624, 986); time.sleep(4); p = sh(f'pidof {P}').strip(); say('COVER', i, p); shot('cover')
             if not p: return
             size(1224, 924); time.sleep(3)
-    if PART in ('art', 'backup'):
-        time.sleep(75); relook('Cream'); time.sleep(5); shot('cream'); sh(f'am force-stop {P}'); sh(f'monkey -p {P} 1'); time.sleep(12); shot('again')
-        say('\n'.join(l[-260:] for l in sh('logcat -d').splitlines() if 'CardArt' in l))
+    if True:
+        time.sleep(45); G = 'Super Mario 3D Land'
+        if PART == 'cream': relook('Cream')
+        shot('menu', 3); tap(G, long=True); shot('sheet', 2); tap('Cartridge art'); shot('looking', .3); time.sleep(25); shot('choices')
+        tap('Box art'); time.sleep(3); shot('picked')
+        sh(f'am force-stop {P}'); sh(f'monkey -p {P} 1'); time.sleep(12); shot('restarted')
+        tap(G, long=True); tap('Cartridge art'); time.sleep(25); shot('choices-again'); tap('Automatic'); time.sleep(3); shot('automatic')
+        tap('Not A Real Game Anywhere', long=True); shot('no-choices', 2)
         return
     if PART == 'glass':
         screens('glass'); tap('Turbo Comet Racers', long=True); shot('glass-game'); tap('Cheats', 2); shot('glass-cheats', 2); back(); back()

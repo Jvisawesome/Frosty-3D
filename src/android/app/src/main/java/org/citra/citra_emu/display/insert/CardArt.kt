@@ -21,6 +21,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.text.Normalizer
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.abs
 import org.citra.citra_emu.model.Game
 import org.citra.citra_emu.model.GameInfo
 import org.citra.citra_emu.utils.Log
@@ -40,10 +41,13 @@ object CardArt {
     private const val LABEL_ASPECT = 26.9f / 29.5f
 
     /** What a picture shows, which decides how it is cut */
-    private enum class Kind { CARD, LABEL, BOX }
+    enum class Kind { CARD, LABEL, BOX, DRAWN }
 
     /** One place to ask for a game's picture */
     private class Place(val kind: Kind, val url: String)
+
+    /** One of a game's pictures to choose from. The address names it; the drawn one has none. */
+    class Choice(val kind: Kind, val url: String, val label: Bitmap)
 
     /** The label from the phone or downloaded, or null. Runs off the main thread. */
     fun load(context: Context, game: Game): Bitmap? {
@@ -51,16 +55,17 @@ object CardArt {
         val dir = cacheDir(context)
         val ready = File(dir, "$name.label")
         val box = File(dir, "$name.box")
-        if (ready.exists()) BitmapFactory.decodeFile(ready.path)?.let { return it }
-        val boxed = if (box.exists()) BitmapFactory.decodeFile(box.path) else null
+        picture(File(dir, "$name.chosen"))?.let { return it }
+        picture(ready)?.let { return it }
+        val boxed = picture(box)
         if (rested(box) || rested(File(dir, "$name.none"))) return boxed
 
         var unsure = false
         for (place in places(context, game)) {
             // a box front is there already, and nothing better was found
             if (place.kind == Kind.BOX && boxed != null) break
-            val bytes = when (val answer = fetch(place.url)) {
-                is Answer.Picture -> answer.bytes
+            val label = when (val answer = fetch(place.url)) {
+                is Answer.Picture -> cutLabel(answer.bytes, place.kind) ?: continue
 
                 Answer.Nothing -> continue
 
@@ -69,22 +74,14 @@ object CardArt {
                     continue
                 }
             }
-            val picture = try {
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-            } catch (_: OutOfMemoryError) {
-                null
-            } ?: continue
-            val label = shrunk(
-                when (place.kind) {
-                    Kind.CARD -> fill(cut(picture, CARD_LABEL))
-                    Kind.LABEL -> fill(picture)
-                    Kind.BOX -> fromBox(picture)
-                }
-            )
-            // if a place with card pictures couldn't be reached, the box is not the last word
-            val file = if (place.kind == Kind.BOX) box else ready
-            if (place.kind != Kind.BOX || !unsure) keep(label, file)
-            if (place.kind != Kind.BOX) box.delete()
+            if (place.kind == Kind.BOX) {
+                keep(label, box)
+                // a place with card pictures couldn't be reached: the box is not the last word
+                if (unsure) box.setLastModified(1000)
+            } else {
+                keep(label, ready)
+                box.delete()
+            }
             Log.info("[CardArt] ${game.title}: ${place.kind} from ${place.url}")
             return label
         }
@@ -100,12 +97,106 @@ object CardArt {
         return boxed
     }
 
+    /** What is on the phone already; never asks anyone */
+    fun stored(context: Context, game: Game): Bitmap? {
+        val name = fileName(game) ?: return null
+        val dir = cacheDir(context)
+        return listOf("chosen", "label", "box").firstNotNullOfOrNull {
+            picture(File(dir, "$name.$it"))
+        }
+    }
+
+    private fun picture(file: File): Bitmap? =
+        if (file.exists()) BitmapFactory.decodeFile(file.path) else null
+
+    private fun cutLabel(bytes: ByteArray, kind: Kind): Bitmap? {
+        val picture = try {
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        } catch (_: OutOfMemoryError) {
+            null
+        } ?: return null
+        return shrunk(
+            when (kind) {
+                Kind.CARD -> fill(cut(picture, CARD_LABEL))
+                Kind.LABEL, Kind.DRAWN -> fill(picture)
+                Kind.BOX -> fromBox(picture)
+            }
+        )
+    }
+
+    // --- choosing ------------------------------------------------------------------------------
+
+    /** Whether more than one picture is listed for the game */
+    fun hasChoices(context: Context, game: Game) = listed(context, game).size > 1
+
+    /**
+     * Brings the game's pictures one after the other, leaving out those that look the same, and the
+     * drawn label last. Runs off the main thread.
+     * @param found is told of each; it returns false to stop
+     */
+    fun choices(context: Context, game: Game, found: (Choice) -> Boolean) {
+        val seen = ArrayList<IntArray>()
+        for (place in places(context, game)) {
+            val answer = fetch(place.url) as? Answer.Picture ?: continue
+            val label = cutLabel(answer.bytes, place.kind) ?: continue
+            val print = print(label)
+            if (seen.any { alike(it, print) }) continue
+            seen += print
+            if (!found(Choice(place.kind, place.url, label))) return
+        }
+        found(Choice(Kind.DRAWN, "", drawn(game)))
+    }
+
+    /** The address of the picture that was picked for the game, or null if none was */
+    fun chosen(context: Context, game: Game): String? {
+        val name = fileName(game) ?: return null
+        val file = File(cacheDir(context), "$name.pick")
+        return if (file.exists()) file.readText() else null
+    }
+
+    /** Shows this picture from now on; null goes back to the best one. Off the main thread. */
+    fun choose(context: Context, game: Game, choice: Choice?) {
+        val name = fileName(game) ?: return
+        val dir = cacheDir(context)
+        val picture = File(dir, "$name.chosen")
+        val pick = File(dir, "$name.pick")
+        if (choice == null) {
+            picture.delete()
+            pick.delete()
+            load(context, game)
+        } else if (keep(choice.label, picture)) {
+            pick.writeText(choice.url)
+        }
+        onFetched?.invoke(game)
+    }
+
+    /** A picture in twelve by twelve dots, to tell if two are the same */
+    private fun print(label: Bitmap): IntArray {
+        // by halves, so that every part of the picture counts
+        var small = label
+        while (small.width > 48) {
+            small = Bitmap.createScaledBitmap(small, small.width / 2, small.height / 2, true)
+        }
+        small = Bitmap.createScaledBitmap(small, 12, 12, true)
+        return IntArray(144).also { small.getPixels(it, 0, 12, 0, 0, 12, 12) }
+    }
+
+    private fun alike(a: IntArray, b: IntArray): Boolean {
+        var off = 0
+        for (i in a.indices) {
+            off += abs(Color.red(a[i]) - Color.red(b[i]))
+            off += abs(Color.green(a[i]) - Color.green(b[i]))
+            off += abs(Color.blue(a[i]) - Color.blue(b[i]))
+        }
+        return off < a.size * 3 * 7
+    }
+
     /** True if there is nothing to ask for now: the picture is there, or was looked for lately */
     fun isCached(context: Context, game: Game): Boolean {
         val name = fileName(game) ?: return true
         val dir = cacheDir(context)
-        return File(dir, "$name.label").exists() || rested(File(dir, "$name.box")) ||
-            rested(File(dir, "$name.none"))
+        return File(dir, "$name.chosen").exists() || File(dir, "$name.label").exists() ||
+            rested(File(dir, "$name.box")) || rested(File(dir, "$name.none"))
     }
 
     /** Something may have turned up after a while; until then it isn't asked for again */
@@ -138,8 +229,8 @@ object CardArt {
         }
     }
 
-    /** Every place that may have the game's picture, best first */
-    private fun places(context: Context, game: Game): List<Place> {
+    /** What the index has for the game, in its shorthand */
+    private fun listed(context: Context, game: Game): List<String> {
         val code = gameCode(game)
         val index = index(context)
         val listed = ArrayList<String>()
@@ -157,8 +248,13 @@ object CardArt {
         if (listed.isEmpty()) {
             take(index?.optJSONObject("titles")?.optJSONArray(titleKey(game.title)))
         }
+        return listed.distinct()
+    }
 
-        val found = listed.distinct().mapNotNull(::place)
+    /** Every place that may have the game's picture, best first */
+    private fun places(context: Context, game: Game): List<Place> {
+        val code = gameCode(game)
+        val found = listed(context, game).mapNotNull(::place)
         val cards = found.filter { it.kind != Kind.BOX }.toMutableList()
         val boxes = found.filter { it.kind == Kind.BOX }.toMutableList()
         if (code != null) {
@@ -249,17 +345,20 @@ object CardArt {
 
     private fun cacheDir(context: Context) = File(context.filesDir, "card_art").apply { mkdirs() }
 
+    /** Read from the game's file, so only once */
+    private val gameCodes = ConcurrentHashMap<String, String>()
+
     /** The four-letter game code from the product code, such as AREP */
-    private fun gameCode(game: Game): String? = try {
-        val info = GameInfo(game.path)
-        val product = info.getProductCode().trim()
-        val code = product.substringAfterLast('-')
-        Log.info("[CardArt] ${game.title}: product code '$product'")
-        code.takeIf { it.length == 4 && it.all { c -> c.isLetterOrDigit() } }
-    } catch (e: Exception) {
-        Log.error("[CardArt] No product code: ${e.message}")
-        null
-    }
+    private fun gameCode(game: Game): String? = gameCodes.getOrPut(game.path) {
+        try {
+            val product = GameInfo(game.path).getProductCode().trim()
+            Log.info("[CardArt] ${game.title}: product code '$product'")
+            product.substringAfterLast('-')
+        } catch (e: Exception) {
+            Log.error("[CardArt] No product code: ${e.message}")
+            ""
+        }
+    }.takeIf { it.length == 4 && it.all { c -> c.isLetterOrDigit() } }
 
     /** GameTDB keeps pictures by region; the code's last letter says which region the game is. */
     private fun regions(code: String) = when (code.last()) {

@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: { part: [art, backup] }
+      matrix: { part: [glass, cream] }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
@@ -73,7 +73,7 @@ jobs:
           target: google_apis
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash tools_block.sh ${{ matrix.part }} && python3 tools_live.py ${{ matrix.part }}
+          script: python3 tools_live.py ${{ matrix.part }}
       - if: always()
         run: |
           git config user.name "github-actions[bot]"

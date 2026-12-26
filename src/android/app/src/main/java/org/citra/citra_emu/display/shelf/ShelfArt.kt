@@ -36,13 +36,13 @@ class ShelfArt(private val activity: Activity) {
     val softInk = if (cream) Cream.SOFT_INK else SOFT_INK
 
     val card = picture("card")?.let { if (cream) warm(it) else it }
-    val orbBack = glass("orb_back")
-    val orbFront = glass("orb_front")
-    val tile = glass("tile")
-    val panel = glass("panel")
-    val knob = glass("knob")
-    private val orbs = glass("orbs")
-    private val pills = glass("pills")
+    val orbBack by lazy { glass("orb_back") }
+    val orbFront by lazy { glass("orb_front") }
+    val tile by lazy { glass("tile") }
+    val panel by lazy { glass("panel") }
+    val knob by lazy { glass("knob") }
+    private val orbs by lazy { glass("orbs") }
+    private val pills by lazy { glass("pills") }
 
     /** Which of the five glass colours goes with the skin in use */
     private val accentRow = accentFor(activity)
