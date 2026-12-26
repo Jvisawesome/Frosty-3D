@@ -16,7 +16,10 @@ import android.view.MotionEvent
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.WindowManager
+import android.widget.FrameLayout
 import org.citra.citra_emu.NativeLibrary
+import org.citra.citra_emu.display.tv.TvSkin
+import org.citra.citra_emu.display.tv.TvSkinView
 import org.citra.citra_emu.features.settings.model.BooleanSetting
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.features.settings.model.IntSetting
@@ -88,6 +91,11 @@ class SecondaryDisplay(val context: Context) : DisplayManager.DisplayListener {
         }
     }
 
+    /** Call when the skin for the TV, the skin on the phone or the game may have changed. */
+    fun refreshSkin() {
+        pres?.refreshSkin()
+    }
+
     fun destroySurface() {
         NativeLibrary.secondarySurfaceDestroyed()
     }
@@ -139,13 +147,14 @@ class SecondaryDisplay(val context: Context) : DisplayManager.DisplayListener {
 
         // intentional cache a local copy to avoid frequent calls to getSecondaryDisplays()
         val secondaryDisplays = getSecondaryDisplays()
-        val displayToUse = if (secondaryDisplays.isEmpty() ||
-            // Theoretically, the NONE option is no longer selectable, but
-            // I am leaving this in for backwards compatibility
-            CitraSettings.activeSettings.get(IntSetting.SECONDARY_DISPLAY_LAYOUT) ==
-            SecondaryDisplayLayout.NONE.int ||
-            !CitraSettings.activeSettings.get(BooleanSetting.ENABLE_SECONDARY_DISPLAY)
-        ) {
+        // Theoretically, the NONE option is no longer selectable, but
+        // I am leaving this in for backwards compatibility
+        val isEnabled = CitraSettings.activeSettings.get(IntSetting.SECONDARY_DISPLAY_LAYOUT) !=
+            SecondaryDisplayLayout.NONE.int &&
+            CitraSettings.activeSettings.get(BooleanSetting.ENABLE_SECONDARY_DISPLAY)
+        // A TV skin has its own switch
+        val isWanted = isEnabled || TvSkin.style(context) != TvSkin.Style.OFF
+        val displayToUse = if (secondaryDisplays.isEmpty() || !isWanted) {
             currentDisplayId = -1
             vd.display
         } else if (preferredDisplayId >= 0 &&
@@ -232,6 +241,7 @@ class SecondaryDisplayPresentation(
     val parent: SecondaryDisplay
 ) : Presentation(context, display) {
     private lateinit var surfaceView: SurfaceView
+    private lateinit var skinView: TvSkinView
     private var touchscreenPointerId = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -258,6 +268,8 @@ class SecondaryDisplayPresentation(
                 height: Int
             ) {
                 Log.debug("SecondaryDisplay Surface changed: ${width}x$height")
+                // Before the game draws into it, so that it starts in the right places
+                skinView.onSurfaceSize(width, height)
                 parent.updateSurface()
             }
 
@@ -308,7 +320,18 @@ class SecondaryDisplayPresentation(
             true
         }
 
-        setContentView(surfaceView) // Set SurfaceView as content
+        // The skin lies on top of the game and has holes where its screens are
+        skinView = TvSkinView(context, parent.context, display != parent.vd.display)
+        setContentView(
+            FrameLayout(context).apply {
+                addView(surfaceView)
+                addView(skinView)
+            }
+        )
+    }
+
+    fun refreshSkin() {
+        if (::skinView.isInitialized) skinView.refresh()
     }
 
     // Publicly accessible method to get the SurfaceHolder

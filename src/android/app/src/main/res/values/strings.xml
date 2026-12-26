@@ -554,6 +554,15 @@
     <string name="skin_lid_title">Lid on the cover screen</string>
     <string name="skin_lid_description">Shows the closed console on the back while unfolded. Test feature, uses more battery.</string>
     <string name="skin_lid_unsupported">This phone doesn\'t let apps use the cover screen while unfolded.</string>
+    <string name="tv_skin_title">TV skin</string>
+    <string name="tv_skin_description">Mirror your phone to a TV and the game appears there in a skin of its own, without buttons. The controls stay on the phone.</string>
+    <string name="tv_skin_console">Console</string>
+    <string name="tv_skin_glass">Glass city</string>
+    <string name="tv_skin_cream">Cream</string>
+    <string name="tv_skin_off">No skin</string>
+    <string name="tv_skin_layout">Screens</string>
+    <string name="tv_skin_wide">Side by side</string>
+    <string name="tv_skin_stacked">Stacked</string>
     <string name="skin_buttons_fixed">The skin already places its own buttons. Only extra ones can be moved.</string>
     <string name="skin_speed_normal">Normal</string>
     <string name="skin_speed_unlimited">No limit</string>
@@ -598,7 +607,7 @@
     <string name="emulation_switch_secondary_layout">Secondary Display Layout</string>
     <string name="emulation_secondary_display_management">Secondary Display</string>
     <string name="emulation_select_secondary_display">Choose Display</string>
-    <string name="emulation_switch_secondary_layout_description">The layout used by a connected secondary screen, wired or wireless (Chromecast, Miracast)</string>
+    <string name="emulation_switch_secondary_layout_description">The layout used by a connected secondary screen, wired or wireless (Chromecast, Miracast), while no TV skin is used</string>
     <string name="emulation_screen_layout_largescreen">Large Screen</string>
     <string name="emulation_screen_layout_portrait">Portrait</string>
     <string name="emulation_screen_layout_single">Single Screen</string>

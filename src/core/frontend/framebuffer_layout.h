@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <optional>
 #include "common/math_util.h"
 #include "common/settings.h"
 
@@ -154,6 +155,19 @@ FramebufferLayout SeparateWindowsLayout(u32 width, u32 height, bool is_secondary
  * @param height Window framebuffer height in pixels
  */
 FramebufferLayout AndroidSecondaryLayout(u32 width, u32 height);
+
+/// The places of the game's screens inside the picture shown on a TV, in pixels of its window
+struct SecondaryScreenBoxes {
+    Common::Rectangle<u32> large;
+    Common::Rectangle<u32> small;
+};
+
+/**
+ * Puts the screens of the secondary window into the given boxes instead of the layout chosen in
+ * the settings. The top screen gets the large one, unless the screens are swapped.
+ * @param boxes The boxes, or nothing to go back to the settings
+ */
+void SetSecondaryScreenBoxes(std::optional<SecondaryScreenBoxes> boxes);
 
 /**
  * Factory method for constructing a custom FramebufferLayout

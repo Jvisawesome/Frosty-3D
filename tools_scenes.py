@@ -12,7 +12,7 @@ def smdh(title, pub, rgb):
 def homebrew(path, title, pub, rgb):
     s = smdh(title, pub, rgb); hdr = 44; body = hdr + 24
     h = b'3DSX' + struct.pack('<HHIIIIII', hdr, 8, 0, 0, 0x1000, 0, 0, 0) + struct.pack('<III', body + 0x1000, len(s), 0)
-    open(path, 'wb').write(h + bytes(24) + bytes(0x1000) + s)
+    open(path, 'wb').write(h + bytes(24) + struct.pack('<I', 0xEAFFFFFE) * 0x400 + s)
 GAMES = [(t, (90 + 20 * i, 120, 200 - 15 * i)) for i, t in enumerate(['Super Mario 3D Land', 'Cubic Ninja', 'Garfield Kart', 'Tomodachi Life', 'Shin Megami Tensei IV', 'Fire Emblem Fates - Birthright', 'Pokémon Omega Ruby', 'Not A Real Game Anywhere'])]
 def pick_folder(name):
     """In the system's folder picker"""
@@ -49,6 +49,30 @@ def screens(tag, all=True):
 def relook(name):
     if not tap('Look and music', 2): tap('Settings', 2); tap('Look and music')
     tap(name); time.sleep(5)
+def choose(style, layout):
+    tap('Settings'); time.sleep(1); tap('TV skin'); tap(style); tap(layout); shot('dialog-' + style.replace(' ', '') + '-' + layout.replace(' ', '')); tap('Done'); back(); time.sleep(2)
+def boot(tag):
+    sh('am force-stop ' + P); sh('settings put global overlay_display_devices none'); sh(f'monkey -p {P} 1'); time.sleep(9)
+    tap('Super Mario 3D Land'); time.sleep(1); tap('Play'); time.sleep(20); shot(tag + '-phone')
+    sh('settings put global overlay_display_devices 1920x1080/240'); time.sleep(8); shot(tag + '-tv')
+def tv():
+    sh('am force-stop ' + P)
+    cfg = sh('ls /sdcard/Frosty/config/config.ini; cat /sdcard/Frosty/config/config.ini | grep -v "^#" | grep .'); say(cfg[:600])
+    sh('mkdir -p /sdcard/Frosty/config')
+    open('/tmp/c.ini', 'w').write('[Renderer]\nbg_red = 1\nbg_blue = 0\nbg_green = 0\n[Layout]\nbg_red = 1\n'); adb('push', '/tmp/c.ini', '/sdcard/Frosty/config/config.ini')
+    sh(f'monkey -p {P} 1'); time.sleep(9)
+    if PART == 'glass':
+        boot('console')
+        sh('wm size 1848x1386'); time.sleep(5); shot('large'); back(); time.sleep(2); shot('drawer'); scroll(); shot('drawer2')
+        if tap('menu_secondary_screen_layout|.*Secondary.*'):
+            shot('popup'); tap('TV skin'); shot('live-dialog'); tap('Glass city'); shot('live-glass', 3); tap('Stacked'); shot('live-stacked', 3); tap('No skin'); shot('live-off', 3); tap('Cream'); shot('live-cream', 3)
+        sh('settings put global overlay_display_devices none'); shot('gone', 4)
+        sh('settings put global overlay_display_devices 1280x960/240'); shot('other-shape', 8)
+    else:
+        choose('Glass city', 'Side by side'); boot('glass')
+        sh('am force-stop ' + P); sh(f'monkey -p {P} 1'); time.sleep(9); choose('Cream', 'Side by side'); boot('cream')
+        sh('am force-stop ' + P); sh(f'monkey -p {P} 1'); time.sleep(9); choose('Cream', 'Stacked'); boot('cream2')
+        sh('am force-stop ' + P); sh(f'monkey -p {P} 1'); time.sleep(9); choose('Console', 'Stacked'); boot('console2')
 def main():
     size(1224, 924); sh('wm density 210'); sh('settings put global window_animation_scale 0'); time.sleep(2)
     setup()
@@ -65,6 +89,7 @@ def main():
             size(624, 986); time.sleep(4); p = sh(f'pidof {P}').strip(); say('COVER', i, p); shot('cover')
             if not p: return
             size(1224, 924); time.sleep(3)
+    if PART in ('glass', 'cream'): return tv()
     if True:
         time.sleep(45); G = 'Super Mario 3D Land'
         if PART == 'cream': relook('Cream')

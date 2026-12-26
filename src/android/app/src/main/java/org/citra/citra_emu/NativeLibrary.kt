@@ -184,6 +184,12 @@ object NativeLibrary {
     external fun secondarySurfaceDestroyed()
 
     /**
+     * Where the screens go in the second window: left, top, right and bottom of the large box, then
+     * of the small one. Null for the layout from the settings.
+     */
+    external fun setSecondaryScreenBoxes(boxes: IntArray?)
+
+    /**
      * Unpauses emulation from a paused state.
      */
     external fun unPauseEmulation()

@@ -73,13 +73,15 @@ import org.citra.citra_emu.display.editor.LayoutBackground
 import org.citra.citra_emu.display.editor.LayoutEditorView
 import org.citra.citra_emu.display.editor.LayoutGeometry
 import org.citra.citra_emu.display.editor.ScreenBox
-import org.citra.citra_emu.display.skin.CoverLid
 import org.citra.citra_emu.display.insert.InsertAnimation
+import org.citra.citra_emu.display.skin.CoverLid
 import org.citra.citra_emu.display.skin.FoldBlur
 import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.display.skin.Skin
 import org.citra.citra_emu.display.skin.SkinPickerDialog
 import org.citra.citra_emu.display.skin.SkinStore
+import org.citra.citra_emu.display.tv.TvSkin
+import org.citra.citra_emu.display.tv.TvSkinDialog
 import org.citra.citra_emu.features.input.Hotkey
 import org.citra.citra_emu.features.settings.model.BooleanSetting
 import org.citra.citra_emu.features.settings.model.CitraSettings
@@ -1242,9 +1244,19 @@ class EmulationFragment :
             )
         }
 
+        val skinned = TvSkin.style(requireContext()) != TvSkin.Style.OFF
+        if (skinned) popupMenu.menu.findItem(layoutOptionMenuItem).isChecked = false
+
         popupMenu.setOnMenuItemClickListener {
+            if (it.groupId == R.id.menu_secondary_layout_group) takeOffTvSkin()
             when (it.itemId) {
+                R.id.menu_tv_skin -> {
+                    showTvSkins()
+                    true
+                }
+
                 R.id.menu_enable_secondary_layout -> {
+                    takeOffTvSkin()
                     if (!it.isChecked) {
                         screenAdjustmentUtil.enableSecondaryDisplay(selectedLayout)
                     } else {
@@ -1322,6 +1334,18 @@ class EmulationFragment :
         popupMenu.show()
     }
 
+    private fun showTvSkins() = TvSkinDialog.show(requireActivity()) {
+        // Another skin only repaints; off or on can mean another display
+        emulationActivity.secondaryDisplayManager.updateDisplay()
+        emulationActivity.secondaryDisplayManager.refreshSkin()
+    }
+
+    /** Whoever picks a plain layout for the second screen doesn't want the skin over it */
+    private fun takeOffTvSkin() {
+        TvSkin.setStyle(requireContext(), TvSkin.Style.OFF)
+        emulationActivity.secondaryDisplayManager.refreshSkin()
+    }
+
     /** Blurs the game as the phone folds shut, following the hinge, on the inner screen. */
     private fun startFoldBlur() {
         val activity = activity ?: return
@@ -1348,6 +1372,8 @@ class EmulationFragment :
             null
         }
         skinId?.let { FoldLid.rememberSkin(activity, it) }
+        // The TV wears the same colour as the phone
+        activity.secondaryDisplayManager.refreshSkin()
         // Not while the phone is folded: the cover screen is the game's own screen then
         val id = skinId.takeIf { CoverLid.isWanted(activity) && !FoldLid.isClosed }
         activity.coverLid.show(id)
@@ -1463,7 +1489,8 @@ class EmulationFragment :
                 FoldLid.isWanted(activity),
                 { wanted -> FoldLid.setWanted(activity, wanted) },
                 InsertAnimation.isWanted(activity),
-                { wanted -> InsertAnimation.setWanted(activity, wanted) }
+                { wanted -> InsertAnimation.setWanted(activity, wanted) },
+                { showTvSkins() }
             ) { id ->
                 val skin = Skin.open(requireContext(), id, width, height) ?: return@SkinPickerDialog
                 CustomLayoutStore.apply(skin.topScreen, skin.bottomScreen)
