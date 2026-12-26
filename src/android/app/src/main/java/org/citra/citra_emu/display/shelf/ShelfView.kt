@@ -7,6 +7,7 @@ package org.citra.citra_emu.display.shelf
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.text.TextUtils
@@ -15,7 +16,10 @@ import android.util.TypedValue
 import android.view.GestureDetector
 import android.view.Gravity
 import android.view.MotionEvent
+import android.view.TextureView
+import android.view.VelocityTracker
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextClock
@@ -30,9 +34,13 @@ import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import org.citra.citra_emu.R
+import org.citra.citra_emu.display.insert.CardHandoff
+import org.citra.citra_emu.display.insert.InsertAnimation
+import org.citra.citra_emu.display.skin.FoldLid
 import org.citra.citra_emu.model.Game
 
 /**
@@ -70,6 +78,23 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
     private val before = BubbleView(activity, art, halo = false)
     private val after = BubbleView(activity, art, halo = false)
     private val bubble = BubbleView(activity, art, halo = true)
+
+    // The live bubble lies over the still one, which goes once there is a live frame
+    private var liveReady = false
+    private val engine = GlassEngine(activity) {
+        liveReady = true
+        bubble.retire()
+    }
+    private val live = TextureView(activity).apply {
+        isOpaque = false
+        surfaceTextureListener = engine.bubbleListener
+    }
+    private var liveLabel: Bitmap? = null
+    private var liveGame: Boolean? = null
+    private var city = ""
+
+    /** Covers everything while the card flies out to the insert animation */
+    private var flight: TextureView? = null
     private val panel = LinearLayout(activity)
     private val mood = label(art.titleFont, ShelfArt.SOFT_INK)
     private val title = label(art.titleFont, ShelfArt.INK)
@@ -189,10 +214,21 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             }
         )
         @SuppressLint("ClickableViewAccessibility")
-        stage.setOnTouchListener { _, event -> gestures.onTouchEvent(event) }
+        stage.setOnTouchListener { _, event ->
+            // turning the card is not a swipe, but a quick flick over it is
+            if (spin(event)) {
+                val cancel = MotionEvent.obtain(event)
+                cancel.action = MotionEvent.ACTION_CANCEL
+                gestures.onTouchEvent(cancel)
+                cancel.recycle()
+                true
+            } else {
+                gestures.onTouchEvent(event)
+            }
+        }
 
         for (view in listOf(
-            backdrop, stage, before, after, bubble, grid, panel, playOrb, playPill, dots,
+            backdrop, stage, before, after, bubble, live, grid, panel, playOrb, playPill, dots,
             sorts, clock, surprise, search, music, settings
         )) {
             addView(view)
@@ -232,8 +268,11 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         showChosen(false)
     }
 
-    /** Which skin and which times may have changed while a game ran */
-    fun refresh() = setGames(games)
+    /** Back in the menu: which skin and which times may have changed while a game ran */
+    fun refresh() {
+        endFlight()
+        setGames(games)
+    }
 
     private fun sortBy(sort: Int) {
         if (prefs.sort == sort) return
@@ -295,9 +334,154 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
     }
 
     private fun start(game: Game, view: View) {
+        if (flight != null) return
         ShelfMusic.soundPlay(activity)
         ShelfMusic.fadeForGame()
-        actions.onPlay(game, view)
+        val r = places[live]
+        val fly = liveReady && r != null && InsertAnimation.isWanted(activity) && !FoldLid.isClosed
+        if (!fly || r == null) {
+            actions.onPlay(game, view)
+            return
+        }
+
+        val over = TextureView(activity).apply {
+            isOpaque = false
+            isClickable = true
+        }
+        flight = over
+        var gone = false
+        fun go(arrived: Boolean) {
+            if (gone || flight !== over) return
+            gone = true
+            // the insert animation goes on from this very picture
+            if (arrived) {
+                try {
+                    over.bitmap?.let { CardHandoff.give(it) }
+                } catch (_: OutOfMemoryError) {
+                }
+            }
+            actions.onPlay(game, stage)
+            @Suppress("DEPRECATION")
+            activity.overridePendingTransition(0, 0)
+        }
+        engine.fly(
+            over,
+            GlassScene.Flight(r.exactCenterX(), r.exactCenterY(), r.width().toFloat()),
+            onStarted = { live.alpha = 0f },
+            onArrived = { go(it) }
+        )
+        addView(over)
+        // whatever happens, the game starts; and the menu is there again if it didn't
+        postDelayed({ go(false) }, 2500)
+        postDelayed({
+            if (flight === over && isShown &&
+                activity.hasWindowFocus()
+            ) {
+                endFlight()
+            }
+        }, 7000)
+    }
+
+    private fun endFlight() {
+        val over = flight ?: return
+        flight = null
+        removeView(over)
+        live.alpha = 1f
+    }
+
+    // --- the card in the bubble, turned with a finger ------------------------------------------
+    private var fingerX = 0f
+    private var fingerY = 0f
+    private var downX = 0f
+    private var downY = 0f
+    private var onCard = false
+    private var spinning = false
+    private var speed: VelocityTracker? = null
+    private val slop = ViewConfiguration.get(activity).scaledTouchSlop
+
+    /** @return true while the finger turns the card */
+    private fun spin(event: MotionEvent): Boolean {
+        val r = places[live] ?: return false
+        // a finger's way across the card is about half a turn
+        val turn = 1f / (r.width() * .20f)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                val dx = event.x + stage.left - r.exactCenterX()
+                val dy = event.y + stage.top - r.exactCenterY()
+                onCard = liveReady && chosen >= 0 && hypot(dx, dy) < r.width() * .36f
+                spinning = false
+                downX = event.x
+                downY = event.y
+                fingerX = event.x
+                fingerY = event.y
+                speed?.recycle()
+                speed = VelocityTracker.obtain().apply { addMovement(event) }
+            }
+
+            MotionEvent.ACTION_MOVE -> {
+                if (!onCard) return false
+                speed?.addMovement(event)
+                if (!spinning) {
+                    if (hypot(event.x - downX, event.y - downY) < slop) return false
+                    spinning = true
+                    fingerX = event.x
+                    fingerY = event.y
+                    engine.hold()
+                }
+                engine.drag((event.x - fingerX) * turn, (event.y - fingerY) * turn)
+                fingerX = event.x
+                fingerY = event.y
+                return true
+            }
+
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (!spinning) return false
+                spinning = false
+                val tracker = speed
+                tracker?.addMovement(event)
+                tracker?.computeCurrentVelocity(1000)
+                val vx = tracker?.xVelocity ?: 0f
+                val vy = tracker?.yVelocity ?: 0f
+                val quick = event.eventTime - event.downTime < 230 && abs(vx) > 900 * dp &&
+                    abs(vx) > abs(vy)
+                if (quick && event.actionMasked == MotionEvent.ACTION_UP && games.size > 1) {
+                    engine.release(0f, 0f)
+                    step(if (vx < 0) 1 else -1)
+                } else {
+                    engine.release(vx * turn, vy * turn)
+                }
+                return true
+            }
+        }
+        return false
+    }
+
+    /** Shows the live bubble the game, uploading only what is new */
+    private fun tellEngine(game: Game?, picture: Bitmap?) {
+        val present = game != null
+        if (liveGame == present && liveLabel === picture) return
+        liveGame = present
+        liveLabel = picture
+        engine.setGame(present, picture)
+    }
+
+    /** What the bubble bends: the scenery around it, as it is behind this very spot */
+    private fun tellCity() {
+        val r = places[live] ?: return
+        if (r.width() <= 0 || backdrop.width == 0) return
+        val now = "$r $mode ${backdrop.width}x${backdrop.height} $hinge"
+        if (now == city) return
+        city = now
+        val margin = r.width() * .45f
+        val across = r.width() + 2 * margin
+        val scale = min(1f, 1100f / across)
+        val side = (across * scale).toInt()
+        val picture = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(picture)
+        canvas.scale(scale, scale)
+        canvas.translate(margin - r.left, margin - r.top)
+        backdrop.draw(canvas)
+        engine.setCity(picture, -margin, -margin, across, across)
     }
 
     private fun showChosen(animated: Boolean) {
@@ -307,7 +491,10 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
         playOrb.text = play
         playPill.text = play
         dots.show(games.size, chosen)
-        bubble.show(game != null, game?.let { labels.get(it) }, animated)
+        val picture = game?.let { labels.get(it) }
+        bubble.show(game != null, picture, animated)
+        tellEngine(game, picture)
+        if (animated) engine.pop()
         val left = neighbour(-1)
         val right = neighbour(1)
         before.show(left != null, left?.let { labels.get(it) }, false)
@@ -372,7 +559,10 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
 
     private fun onLabel(game: Game) {
         val picture: Bitmap? = labels.get(game)
-        if (games.getOrNull(chosen)?.path == game.path) bubble.setLabel(picture)
+        if (games.getOrNull(chosen)?.path == game.path) {
+            bubble.setLabel(picture)
+            tellEngine(game, picture)
+        }
         if (neighbour(-1)?.path == game.path) before.setLabel(picture)
         if (neighbour(1)?.path == game.path) after.setLabel(picture)
         adapter.relabel(game)
@@ -381,6 +571,12 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         labels.close()
+        engine.close()
+    }
+
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (visibility == VISIBLE) engine.resume() else engine.pause()
     }
 
     // --- where everything goes ----------------------------------------------------------------
@@ -427,6 +623,9 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
             Mode.HALVES -> arrangeHalves(w.toFloat(), h.toFloat())
             Mode.COVER -> arrangeCover(w.toFloat(), h.toFloat())
         }
+        places[bubble]?.let { places[live] = Rect(it) }
+        live.visibility = VISIBLE
+        flight?.let { put(it, 0f, 0f, w.toFloat(), h.toFloat()) }
         for (i in 0 until childCount) {
             val view = getChildAt(i)
             val r = places[view]
@@ -443,6 +642,8 @@ class ShelfView(private val activity: Activity, private val actions: Actions) :
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         for ((view, p) in places) view.layout(p.left, p.top, p.right, p.bottom)
+        engine.rotation = display?.rotation ?: 0
+        tellCity()
     }
 
     private fun panelText(center: Boolean, side: Float, edge: Float, small: Float) {

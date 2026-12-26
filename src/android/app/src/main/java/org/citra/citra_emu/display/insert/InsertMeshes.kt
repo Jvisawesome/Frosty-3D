@@ -288,6 +288,37 @@ object InsertMeshes {
     /** The contact window on the back of the card, at the contact end */
     fun cardContacts() = quad(-13.4f, 13.4f, 10.6f, 14.55f, -1.925f - .02f, -1f)
 
+    /** A ring lying in the x-z plane */
+    fun ring(radius: Float, thickness: Float): Mesh {
+        val b = Builder()
+        val around = 160
+        val across = 14
+        val full = (2 * Math.PI).toFloat()
+        fun corner(i: Int, j: Int) {
+            val u = full * i / around
+            val v = full * j / across
+            val out = cos(v)
+            val n = floatArrayOf(cos(u) * out, sin(v), sin(u) * out)
+            val p = floatArrayOf(
+                cos(u) * (radius + thickness * out),
+                sin(v) * thickness,
+                sin(u) * (radius + thickness * out)
+            )
+            b.vertex(p, n)
+        }
+        for (i in 0 until around) {
+            for (j in 0 until across) {
+                corner(i, j)
+                corner(i + 1, j)
+                corner(i + 1, j + 1)
+                corner(i, j)
+                corner(i + 1, j + 1)
+                corner(i, j + 1)
+            }
+        }
+        return b.build()
+    }
+
     /** A unit square in the x-y plane facing +z, for a light */
     fun disc(cx: Float, cy: Float, z: Float, r: Float): Mesh {
         val b = Builder()

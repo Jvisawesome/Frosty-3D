@@ -122,6 +122,7 @@ class BubbleView(context: Context, private val art: ShelfArt, private val halo: 
     private var bob = 0f
     private var popping: ValueAnimator? = null
     private val sphere = Path()
+    private var retired = false
     private val floating = ValueAnimator.ofFloat(0f, 1f).apply {
         duration = 5200
         repeatCount = ValueAnimator.INFINITE
@@ -155,9 +156,16 @@ class BubbleView(context: Context, private val art: ShelfArt, private val halo: 
         invalidate()
     }
 
+    /** The live bubble has taken over */
+    fun retire() {
+        retired = true
+        floating.cancel()
+        alpha = 0f
+    }
+
     override fun onVisibilityAggregated(isVisible: Boolean) {
         super.onVisibilityAggregated(isVisible)
-        if (isVisible && halo) floating.start() else floating.cancel()
+        if (isVisible && halo && !retired) floating.start() else floating.cancel()
     }
 
     override fun onDraw(canvas: Canvas) {
