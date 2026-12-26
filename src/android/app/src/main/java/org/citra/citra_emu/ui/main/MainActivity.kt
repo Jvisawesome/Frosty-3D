@@ -48,6 +48,7 @@ import org.citra.citra_emu.R
 import org.citra.citra_emu.contracts.OpenFileResultContract
 import org.citra.citra_emu.databinding.ActivityMainBinding
 import org.citra.citra_emu.dialogs.NetPlayDialog
+import org.citra.citra_emu.display.shelf.ShelfMusic
 import org.citra.citra_emu.features.input.GamepadHelper
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.features.settings.ui.SettingsActivity
@@ -218,6 +219,16 @@ class MainActivity :
 
         ThemeUtil.setCorrectTheme(this)
         super.onResume()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        ShelfMusic.resume(this)
+    }
+
+    override fun onStop() {
+        ShelfMusic.pause()
+        super.onStop()
     }
 
     override fun onDestroy() {

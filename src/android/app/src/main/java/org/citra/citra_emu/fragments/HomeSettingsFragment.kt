@@ -32,6 +32,8 @@ import org.citra.citra_emu.R
 import org.citra.citra_emu.adapters.HomeSettingAdapter
 import org.citra.citra_emu.databinding.DialogSoftwareKeyboardBinding
 import org.citra.citra_emu.databinding.FragmentHomeSettingsBinding
+import org.citra.citra_emu.display.shelf.ShelfMusic
+import org.citra.citra_emu.display.shelf.ShelfPrefs
 import org.citra.citra_emu.features.settings.SettingKeys
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.features.settings.ui.SettingsActivity
@@ -187,6 +189,21 @@ class HomeSettingsFragment : Fragment() {
                 R.string.theme_and_color_description,
                 R.drawable.ic_palette,
                 { SettingsActivity.launch(requireContext(), CitraSettings.SECTION_THEME, "") }
+            ),
+            HomeSetting(
+                R.string.shelf_switch,
+                R.string.shelf_switch_description,
+                R.drawable.ic_palette,
+                {
+                    val prefs = ShelfPrefs(requireContext())
+                    prefs.enabled = !prefs.enabled
+                    if (!prefs.enabled) ShelfMusic.leave()
+                    Toast.makeText(
+                        requireContext(),
+                        if (prefs.enabled) R.string.shelf_is_on else R.string.shelf_is_off,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             ),
             HomeSetting(
                 R.string.about,
