@@ -1,0 +1,109 @@
+tap Get started 1019 428
+tap Next 1155 802
+tap Select User Folder|Select User Directory|Select Azahar User Folder|User Folder 1019 381
+tap Frosty 352 498
+tap Use this folder 612 813
+tap Allow 885 505
+tap OK 842 499
+tap Games|Applications 1019 474
+NOT FOUND Show roots | on screen: ['sdk_gphone64_x86_64', 'Frosty', 'Files in Frosty', 'List view', 'Frosty', 'New folder', 'Sort by...', 'More options', 'config', 'gpu_drivers', 'log', 'USE THIS FOLDER']
+tap sdk_gphone.*|Android SDK.* 110 126
+tap Games 590 498
+tap Use this folder 612 813
+tap Allow 889 505
+NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
+tap Next 1155 802
+tap Continue 1019 428
+tap Look and music 1085 77
+tap Cream 612 297
+12-26 22:10:37.075  4107  5546 I CitraNative: [  41.945643] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:37.076  4107  5546 I CitraNative: [  41.947167] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:37.077  4107  5546 I CitraNative: [  41.948076] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+ Frontend <Error> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_error:23: [CardArt] https://images.launchbox-app.com/r2_bae052f9-db92-479a-ac1c-98835747fafd.png failed: Failed to connect to images.launchbox-app.com/[2606:4700:3034::6815:2e84]:443
+:50.517  4107  5546 I CitraNative: [  55.387808] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FCubic%20Ninja%20(USA).PNG -> 200
+46 I CitraNative: [  55.648135] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: LABEL from https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FCubic%20Ninja%20(USA).PNG
+12-26 22:10:50.789  4107  5546 I CitraNative: [  55.660315] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:50.790  4107  5546 I CitraNative: [  55.661576] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:51.779  4107  5546 I CitraNative: [  56.650388] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:10:51.781  4107  5546 I CitraNative: [  56.652231] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:10:51.783  4107  5546 I CitraNative: [  56.654230] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:10:51.784  4107  5546 I CitraNative: [  56.654909] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: nothing better, will ask again
+12-26 22:10:52.532  4107  5546 I CitraNative: [  57.403136] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:52.533  4107  5546 I CitraNative: [  57.404610] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:10:52.583  4107  5546 I CitraNative: [  57.454112] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:10:52.636  4107  5546 I CitraNative: [  57.506966] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:10:52.678  4107  5546 I CitraNative: [  57.549416] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:52.704  4107  5546 I CitraNative: [  57.574748] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:10:52.743  4107  5546 I CitraNative: [  57.614350] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:10:52.762  4107  5546 I CitraNative: [  57.633230] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:10:52.802  4107  5546 I CitraNative: [  57.673412] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:10:52.829  4107  5546 I CitraNative: [  57.698950] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:52.875  4107  5546 I CitraNative: [  57.745889] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:52.909  4107  5546 I CitraNative: [  57.779785] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+3.321  4107  5546 I CitraNative: [  58.171352] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FGarfield%20Kart%20(USA).PNG -> 200
+ CitraNative: [  63.838385] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: LABEL from https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FGarfield%20Kart%20(USA).PNG
+12-26 22:10:58.980  4107  5546 I CitraNative: [  63.850518] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:10:58.983  4107  5546 I CitraNative: [  63.853625] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:11:00.126  4107  5546 I CitraNative: [  64.987017] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:11:00.126  4107  5546 I CitraNative: [  64.988144] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:11:00.126  4107  5546 I CitraNative: [  64.989383] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:11:00.126  4107  5546 I CitraNative: [  64.990234] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: nothing better
+12-26 22:11:01.154  4107  5546 I CitraNative: [  66.025506] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:11:01.156  4107  5546 I CitraNative: [  66.026693] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:11:01.156  4107  5546 I CitraNative: [  66.027454] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+4107  5546 I CitraNative: [  68.629175] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FPokemon%20Omega%20Ruby%20(USA).PNG -> 200
+: [  69.224779] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: LABEL from https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FPokemon%20Omega%20Ruby%20(USA).PNG
+12-26 22:11:04.362  4107  5546 I CitraNative: [  69.233489] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:11:04.363  4107  5546 I CitraNative: [  69.234237] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:11:05.413  4107  5546 I CitraNative: [  70.283818] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:11:05.476  4107  5546 I CitraNative: [  70.347225] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:11:05.598  4107  5546 I CitraNative: [  70.444002] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:11:05.639  4107  5546 I CitraNative: [  70.509680] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: nothing better, will ask again
+12-26 22:11:06.690  4107  5546 I CitraNative: [  71.560769] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:11:06.881  4107  5546 I CitraNative: [  71.749856] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:11:06.917  4107  5546 I CitraNative: [  71.773762] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+7  5546 I CitraNative: [  72.618807] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FSuper%20Mario%203D%20Land%20(USA).PNG -> 200
+ 73.845142] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: LABEL from https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2FSuper%20Mario%203D%20Land%20(USA).PNG
+12-26 22:11:09.041  4107  5546 I CitraNative: [  73.912260] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:11:09.049  4107  5546 I CitraNative: [  73.920461] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:11:10.055  4107  5546 I CitraNative: [  74.917117] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:11:10.165  4107  5546 I CitraNative: [  75.029083] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:11:10.248  4107  5546 I CitraNative: [  75.116507] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:11:10.276  4107  5546 I CitraNative: [  75.147174] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: nothing better, will ask again
+12-26 22:12:31.818  4107  5546 I CitraNative: [ 156.689161] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:31.834  4107  5546 I CitraNative: [ 156.704722] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:31.996  4107  5546 I CitraNative: [ 156.867162] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:12:32.049  4107  5546 I CitraNative: [ 156.919855] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:32.094  4107  5546 I CitraNative: [ 156.965171] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:32.096  4107  5546 I CitraNative: [ 156.966784] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:32.176  4107  5546 I CitraNative: [ 157.047162] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:32.178  4107  5546 I CitraNative: [ 157.049118] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:32.226  4107  5546 I CitraNative: [ 157.097144] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:32.229  4107  5546 I CitraNative: [ 157.100474] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:32.311  4107  5546 I CitraNative: [ 157.181923] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:32.349  4107  5546 I CitraNative: [ 157.220399] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:12:32.357  4107  5546 I CitraNative: [ 157.228499] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:12:44.893  6844  6871 I CitraNative: [   0.659146] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:44.982  6844  6871 I CitraNative: [   0.758272] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:45.035  6844  6871 I CitraNative: [   0.817982] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:45.036  6844  6871 I CitraNative: [   0.819131] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:46.391  6844  6871 I CitraNative: [   2.174298] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:46.393  6844  6871 I CitraNative: [   2.175566] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-26 22:12:46.574  6844  6871 I CitraNative: [   2.353425] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-26 22:12:46.710  6844  6871 I CitraNative: [   2.492709] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-26 22:12:46.812  6844  6871 I CitraNative: [   2.595441] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:46.817  6844  6871 I CitraNative: [   2.599701] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:47.038  6844  6871 I CitraNative: [   2.821360] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:47.040  6844  6871 I CitraNative: [   2.822780] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:47.068  6844  6871 I CitraNative: [   2.851101] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:47.069  6844  6871 I CitraNative: [   2.852434] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:47.134  6844  6871 I CitraNative: [   2.917299] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:47.166  6844  6871 I CitraNative: [   2.949114] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-26 22:12:47.168  6844  6871 I CitraNative: [   2.950573] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+04] Frontend <Error> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_error:23: [CardArt] https://images.launchbox-app.com/f2fe66e4-25ca-4325-b541-e80a652db3f5.jpg failed: Failed to connect to images.launchbox-app.com/[2606:4700:3034::6815:2e84]:443
+12-26 22:12:57.425  6844  6871 I CitraNative: [  13.205621] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: nothing better, will ask again
+12-26 22:12:58.465  6844  6871 I CitraNative: [  14.247253] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-26 22:12:58.513  6844  6871 I CitraNative: [  14.296083] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-26 22:12:58.515  6844  6871 I CitraNative: [  14.297363] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-26 22:12:58.563  6844  6871 I CitraNative: [  14.346453] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-26 22:12:58.565  6844  6871 I CitraNative: [  14.347573] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
