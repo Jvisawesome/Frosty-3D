@@ -24,9 +24,20 @@ jobs:
           export JAVA_HOME=$JAVA_HOME_17_X64
           export GIT_TAG_NAME="1.0-preview"
           cd src/android && chmod +x ./gradlew
-          ./gradlew :app:testVanillaDebugUnitTest --tests '*ShelfPreviewTest*' -x lint 2>&1 | tail -150
+          ./gradlew :app:assembleVanillaDebug :app:assembleVanillaDebugAndroidTest -x lint 2>&1 | tail -40
+          find app/build/outputs -name '*.apk'
       - run: |
-          mkdir -p shots && cp src/android/app/build/shots/*.png shots/
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools_live.sh
+      - if: always()
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add shots && git commit -q -m "Preview pictures [skip ci]" && git push -q origin HEAD:shelf-preview
+          git add -f live && git commit -q -m "Live pictures [skip ci]" && git push -q origin HEAD:shelf-preview
