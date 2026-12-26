@@ -65,3 +65,7 @@ def main():
         relook('Cream'); shot('cream-tall'); tap('Settings'); shot('cream-tall-home'); tap('Games|Applications'); time.sleep(2)
         size(624, 986); shot('cream-cover', 3); tap('Look and music'); shot('cream-cover-look'); back(); tap('Settings'); shot('cream-cover-home'); tap('Settings'); shot('cream-cover-settings'); back(); tap('Games|Applications'); time.sleep(2)
         relook('Glass city'); shot('glass-cover'); tap('Settings'); shot('glass-cover-home')
+    if PART == 'sizes':
+        tap('Games|Applications'); time.sleep(2)
+        for i in range(12): relook('Cream' if i % 2 == 0 else 'Glass city'); say('STRESS', i, sh(f'pidof {P}').strip())
+        shot('stress-end')
