@@ -1,0 +1,52 @@
+tap Get started 1019 428
+tap Next 1155 802
+tap Select User Folder|Select User Directory|Select Azahar User Folder|User Folder 1019 381
+tap Frosty 352 498
+tap Use this folder 612 813
+tap Allow 885 505
+tap OK 842 499
+tap Games|Applications 1019 474
+NOT FOUND Show roots | on screen: ['sdk_gphone64_x86_64', 'Frosty', 'Files in Frosty', 'List view', 'Frosty', 'New folder', 'Sort by...', 'More options', 'config', 'gpu_drivers', 'log', 'USE THIS FOLDER']
+tap sdk_gphone.*|Android SDK.* 110 126
+tap Games 590 498
+tap Use this folder 612 813
+tap Allow 889 505
+NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
+tap Next 1155 802
+tap Continue 1019 428
+tap Look and music 1085 77
+tap Cream 612 297
+STRESS 0 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '138427', 'TOTAL', 'RSS:', '213480', 'TOTAL', 'SWAP', 'PSS:', '34436', 'AppContexts:', '6', 'Activities:', '2']
+tap Look and music 694 82
+tap Glass city 246 305
+STRESS 1 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '199045', 'TOTAL', 'RSS:', '274960', 'TOTAL', 'SWAP', 'PSS:', '34158', 'AppContexts:', '7', 'Activities:', '3']
+tap Look and music 1085 77
+tap Cream 612 297
+STRESS 2 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '188637', 'TOTAL', 'RSS:', '264724', 'TOTAL', 'SWAP', 'PSS:', '34134', 'AppContexts:', '6', 'Activities:', '2']
+tap Look and music 694 82
+tap Glass city 246 305
+STRESS 3 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '198573', 'TOTAL', 'RSS:', '274660', 'TOTAL', 'SWAP', 'PSS:', '34134', 'AppContexts:', '7', 'Activities:', '3']
+tap Look and music 1085 77
+tap Cream 612 297
+STRESS 4 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '206921', 'TOTAL', 'RSS:', '283120', 'TOTAL', 'SWAP', 'PSS:', '34130', 'AppContexts:', '7', 'Activities:', '3']
+tap Look and music 694 82
+tap Glass city 246 305
+STRESS 5 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '200889', 'TOTAL', 'RSS:', '277076', 'TOTAL', 'SWAP', 'PSS:', '34126', 'AppContexts:', '7', 'Activities:', '3']
+tap Look and music 1085 77
+tap Cream 612 297
+STRESS 6 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '191723', 'TOTAL', 'RSS:', '267964', 'TOTAL', 'SWAP', 'PSS:', '34126', 'AppContexts:', '6', 'Activities:', '2']
+tap Look and music 694 82
+tap Glass city 246 305
+STRESS 7 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '201527', 'TOTAL', 'RSS:', '277760', 'TOTAL', 'SWAP', 'PSS:', '34126', 'AppContexts:', '7', 'Activities:', '3']
+tap Look and music 1085 77
+tap Cream 612 297
+STRESS 8 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '196621', 'TOTAL', 'RSS:', '272892', 'TOTAL', 'SWAP', 'PSS:', '34118', 'AppContexts:', '6', 'Activities:', '2']
+tap Look and music 694 82
+tap Glass city 246 305
+STRESS 9 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '201889', 'TOTAL', 'RSS:', '278164', 'TOTAL', 'SWAP', 'PSS:', '34118', 'AppContexts:', '7', 'Activities:', '3']
+tap Look and music 1085 77
+tap Cream 612 297
+STRESS 10 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '215799', 'TOTAL', 'RSS:', '292120', 'TOTAL', 'SWAP', 'PSS:', '34118', 'AppContexts:', '7', 'Activities:', '3']
+tap Look and music 694 82
+tap Glass city 246 305
+STRESS 11 3933 ['Graphics:', '0', '0', 'TOTAL', 'PSS:', '204744', 'TOTAL', 'RSS:', '281064', 'TOTAL', 'SWAP', 'PSS:', '34114', 'AppContexts:', '6', 'Activities:', '2']
