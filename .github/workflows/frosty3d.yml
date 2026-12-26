@@ -5,83 +5,13 @@ on:
 permissions:
   contents: write
 jobs:
-  build:
+  look:
     runs-on: ubuntu-latest
-    env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_COMPILERCHECK: content
-      CCACHE_SLOPPINESS: time_macros
-      CCACHE_MAXSIZE: 2G
-      CCACHE_BASEDIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v6
-        with: { submodules: recursive }
-      - id: apk
-        uses: actions/cache@v5
-        with:
-          path: apk
-          key: apk-${{ hashFiles('src/android/app/src/main/**') }}
-      - if: steps.apk.outputs.cache-hit != 'true'
-        uses: actions/cache/restore@v5
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ${{ env.CCACHE_DIR }}
-          key: whole-${{ github.sha }}
-          restore-keys: whole-
-      - if: steps.apk.outputs.cache-hit != 'true'
-        run: |
-          sudo apt-get update -y; sudo apt-get install ccache -y
-          echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
-      - if: steps.apk.outputs.cache-hit != 'true'
-        run: |
-          export JAVA_HOME=$JAVA_HOME_17_X64 NDK_CCACHE=$(which ccache)
-          export GIT_TAG_NAME="1.0-preview"
-          cd src/android && chmod +x ./gradlew
-          ./gradlew :app:compileVanillaReleaseKotlin 2>&1 | grep -E "^e: |rror|BUILD|\.xml" | head -60; [ ${PIPESTATUS[0]} = 0 ] || exit 1
-          case "$(git log -1 --format=%s)" in Check*) exit 1;; esac
-          ./gradlew assembleVanillaRelease 2>&1 | grep -vE "^\[|^> Task" | tail -60
-          find app/build/outputs -name '*.apk'; ccache -s || true
-          mkdir -p ../../apk && cp app/build/outputs/apk/vanilla/release/*.apk ../../apk/app.apk
-      - if: always() && steps.apk.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ${{ env.CCACHE_DIR }}
-          key: whole-${{ github.sha }}
-      - uses: actions/upload-artifact@v7
-        with: { name: apk, path: apk/app.apk }
-  tour:
-    needs: build
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix: { part: [stress1, stress2, stress3] }
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
-        with: { name: apk, path: apk }
       - run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 tools_live.py ${{ matrix.part }}
-      - if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mv live/${{ matrix.part }} /tmp/pictures
-          for i in 1 2 3 4 5 6; do
-            git fetch -q origin shelf-preview && git reset -q --hard FETCH_HEAD
-            rm -rf live/${{ matrix.part }}; mkdir -p live; cp -r /tmp/pictures live/${{ matrix.part }}
-            git add -f live && git commit -q -m "Live pictures [skip ci]"
-            git push -q origin HEAD:shelf-preview && break; sleep $((RANDOM % 9))
-          done
+          curl -sSL --fail -A "Mozilla/5.0 Frosty3D" -o /tmp/m.zip https://gamesdb.launchbox-app.com/Metadata.zip; ls -la /tmp/m.zip
+          curl -sSL -A "Mozilla/5.0 Frosty3D" -o /tmp/t.zip -w "gametdb %{http_code} %{size_download}\n" "https://www.gametdb.com/3dstdb.zip"
+          python3 tools_probe.py
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f probe && git commit -q -m "Probe [skip ci]" && git push -q origin HEAD:shelf-preview
