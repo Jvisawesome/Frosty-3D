@@ -57,4 +57,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p live && git add -f live && git commit -q -m "Live pictures [skip ci]" && git push -q origin HEAD:shelf-preview
+          mkdir -p live && git add -f live && git commit -q -m "Live pictures [skip ci]" && { git pull -q --rebase origin shelf-preview; git push -q origin HEAD:shelf-preview; }
