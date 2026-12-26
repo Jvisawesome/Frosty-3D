@@ -1,91 +1,32 @@
 name: Frosty 3D
-
 on:
   push:
-    branches: [ frosty ]
-    paths-ignore: [ "**.md" ]
-  workflow_dispatch:
-
+    branches: [ shelf-preview ]
 permissions:
   contents: write
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  apk:
+  shots:
     runs-on: ubuntu-latest
-    env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_COMPILERCHECK: content
-      CCACHE_SLOPPINESS: time_macros
-      CCACHE_MAXSIZE: 2G
-      CCACHE_BASEDIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-      - name: Restore cache
-        id: cache
-        uses: actions/cache/restore@v5
+        with: { submodules: recursive }
+      - uses: actions/cache@v5
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-            ${{ env.CCACHE_DIR }}
-          key: frosty3d-${{ github.sha }}-${{ github.run_attempt }}
-          restore-keys: frosty3d-
-      - name: Install tools
-        run: |
-          sudo apt-get update -y
-          sudo apt-get install ccache -y
-          echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
-      - name: Card picture index from the LaunchBox Games Database
-        continue-on-error: true
-        run: |
-          curl -sSL --fail -A "Mozilla/5.0 Frosty3D" -o "$RUNNER_TEMP/Metadata.zip" https://gamesdb.launchbox-app.com/Metadata.zip
-          python3 tools/cardart/build_index.py "$RUNNER_TEMP/Metadata.zip" src/android/app/src/main/assets/insert/launchbox_3ds_carts.json
-          # keep it in the repo too, so builds on the Mac have it
+            ~/.m2
+          key: shots-${{ github.sha }}
+          restore-keys: |
+            shots-
+            frosty3d-
+      - run: |
+          export JAVA_HOME=$JAVA_HOME_17_X64
+          export GIT_TAG_NAME="1.0-preview"
+          cd src/android && chmod +x ./gradlew
+          ./gradlew :app:testVanillaDebugUnitTest --tests '*ShelfPreviewTest*' -x lint 2>&1 | tail -150
+      - run: |
+          mkdir -p shots && cp src/android/app/build/shots/*.png shots/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/android/app/src/main/assets/insert/launchbox_3ds_carts.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Card art index: update from the LaunchBox Games Database [skip ci]"
-            git pull --rebase origin frosty && git push origin HEAD:frosty || true
-          fi
-      - name: Build
-        run: |
-          export JAVA_HOME=$JAVA_HOME_17_X64 NDK_CCACHE=$(which ccache)
-          export GIT_TAG_NAME="1.0-$(git rev-parse --short HEAD)"
-          if [ -n "${ANDROID_KEYSTORE_B64}" ]; then
-            export ANDROID_KEYSTORE_FILE="${RUNNER_TEMP}/ks.jks"
-            base64 --decode <<< "${ANDROID_KEYSTORE_B64}" > "${ANDROID_KEYSTORE_FILE}"
-          fi
-          # Phones only need the ARM version
-          sed -i 's/listOf("arm64-v8a", "x86_64")/listOf("arm64-v8a")/' src/android/app/build.gradle.kts
-          cd src/android
-          chmod +x ./gradlew
-          ./gradlew :app:compileVanillaReleaseKotlin
-          ./gradlew assembleVanillaRelease
-          mkdir -p "${GITHUB_WORKSPACE}/out"
-          cp app/build/outputs/apk/vanilla/release/*.apk "${GITHUB_WORKSPACE}/out/Frosty3D.apk"
-          ccache -s || true
-        env:
-          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
-      - name: Save cache
-        if: always()
-        uses: actions/cache/save@v5
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ${{ env.CCACHE_DIR }}
-          key: frosty3d-${{ github.sha }}-${{ github.run_attempt }}
-      - name: Upload the APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: Frosty3D
-          path: out/Frosty3D.apk
+          git add shots && git commit -q -m "Preview pictures [skip ci]" && git push -q origin HEAD:shelf-preview
