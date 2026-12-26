@@ -32,9 +32,9 @@ def setup():
     sh(f'monkey -p {P} 1'); time.sleep(12)
     shot('setup-welcome'); tap('Get started'); shot('setup-permissions'); tap('Next')
     shot('setup-folders')
-    tap('Select User Folder|Select User Directory|Select Azahar User Folder|User Folder'); pick_folder('Frosty')
+    tap('Select User Folder|Select User Directory|Select Azahar User Folder|User Folder'); pick_folder('Frosty'); tap('OK'); time.sleep(3)
     shot('setup-after-folder')
-    tap('Applications|Games'); pick_folder('Games'); tap('Next', 2); shot('setup-done'); tap('Done|Continue'); time.sleep(6)
+    tap('Games|Applications'); pick_folder('Games'); tap('OK', 1); tap('Next', 2); shot('setup-done'); tap('Done|Continue'); time.sleep(6)
 def screens(tag, all=True):
     shot(tag + '-menu', 3)
     tap('Look and music'); shot(tag + '-look'); back()
@@ -51,7 +51,9 @@ def relook(name):
     tap(name); time.sleep(5)
 def main():
     size(1224, 924); sh('wm density 210'); time.sleep(2)
-    setup(); screens('glass')
+    setup()
+    if find('Get started|Next|Select User Folder|OK', 1): say('SETUP DID NOT END'); return
+    screens('glass')
     tap('Turbo Comet Racers', long=True); shot('glass-game'); tap('Cheats', 2); shot('glass-cheats', 2); back(); back()
     relook('Cream'); screens('cream')
     tap('Turbo Comet Racers', long=True); shot('cream-game'); back()
