@@ -1,12 +1,13 @@
-import subprocess,re,html,os,random
-def sh(c): r=subprocess.run(c,shell=True,capture_output=True); return r.stdout.decode(errors='replace')
-A='https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar'
-sh(f"curl -sSL -m 200 -A 'Frosty3D' -o probe/view.html '{A}/'"); t=open('probe/view.html',errors='replace').read(); print('view',len(t)); L=re.findall(r'href="([^"]+)"',t); print(len(L),L[:12])
-print(sh(f"curl -sSL -m 600 -A 'Frosty3D' -o /tmp/l.rar -w '%{{http_code}} %{{size_download}}' '{A}'"))
-sh('mkdir -p /tmp/l; cd /tmp/l; unar -q -o . /tmp/l.rar'); fs=[os.path.join(d,f) for d,_,g in os.walk('/tmp/l') for f in g]; print(len(fs))
-open('probe/labels.txt','w').write('\n'.join(f'{f[7:]}\t{os.path.getsize(f)}' for f in sorted(fs)))
-import shutil
-for i,f in enumerate(sorted(fs)[::max(1,len(fs)//12)]): shutil.copy(f,f'probe/s{i:02d}-'+os.path.basename(f))
-png=[x for x in L if x.lower().endswith(('.png','.jpg'))]
-if png:
-    u=png[0]; u=('https:'+u) if u.startswith('//') else u; print(u,sh(f"curl -sSL -m 100 -A 'Frosty3D' -o probe/one.bin -w '%{{http_code}} %{{size_download}} %{{time_total}} %{{url_effective}}' '{html.unescape(u)}'"))
+import subprocess,json,time
+def st(u,o='/dev/null'):
+    return subprocess.run(['curl','-sSL','-m','30','-A','Mozilla/5.0 (Linux; Android) Frosty3D','-o',o,'-w','%{http_code} %{size_download} %{time_total}',u],capture_output=True,text=True).stdout
+for i,f in enumerate(json.load(open('in/samp.json'))): print(i,f,st('https://images.launchbox-app.com/'+f,f'probe/c{i:02d}.img'))
+R=dict(E='US',P='EN',J='JA',K='KO',D='DE',F='FR',S='ES',I='IT',W='ZH',C='ZHCN'); out={}
+for c in json.load(open('in/sib.json')):
+    r=st(f'https://art.gametdb.com/3ds/cart/{R.get(c[3],"EN")}/{c}.png'); out[c]=r.split()[0]; time.sleep(.6)
+    if out[c] in('403','429','503'): print('refused at',c,r); break
+json.dump(out,open('probe/gt.json','w')); import collections; print(collections.Counter(out.values()))
+A='https://archive.org/download/emuvr-ugc/Nintendo%203DS%20Labels.rar/Nintendo%203DS%2F'
+print('archive',st(A+'50%20Classic%20Games%203D%20%28USA%29.PNG','probe/one.png'))
+print('libretro raw',st('https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_3DS/master/Named_Boxarts/12-Sai.%20Honto%20no%20Kimochi%20%28Japan%29.png','probe/lr.png'))
+print('libretro',st('https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%203DS/Named_Boxarts/12-Sai.%20Honto%20no%20Kimochi%20%28Japan%29.png'))
