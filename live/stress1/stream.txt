@@ -1,509 +1,394 @@
-or 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 2362 com.android.localtransport for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 1453 com.android.carrierconfig for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 1840 com.android.printspooler for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 3172 com.android.traceur for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 3300 com.google.android.onetimeinitializer for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 3075 com.google.android.webview:webview_service for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 2448 com.android.carrierdefaultapp for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 3577 com.android.camera2 for 19
-12-26 21:11:14.108   521   593 D ActivityManager: sync unfroze 3595 com.android.dynsystem for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 3624 com.android.dynsystem:dynsystem for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 2934 com.android.imsserviceentitlement for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 1270 com.google.android.cellbroadcastreceiver for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 1990 com.android.providers.calendar for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 4410 com.google.android.healthconnect.controller for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 4403 com.android.emergency for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 1877 com.google.android.partnersetup for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 5292 com.google.android.webview for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 1051 com.android.settings for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 2276 com.google.android.apps.wallpaper for 19
-12-26 21:11:14.109   521   593 D ActivityManager: sync unfroze 4442 com.google.android.marvin.talkback for 19
-12-26 21:11:14.113   521   593 D ActivityManager: sync unfroze 2686 com.android.chrome for 19
-12-26 21:11:14.113   521   593 D ActivityManager: sync unfroze 1547 com.google.android.apps.wellbeing for 19
-12-26 21:11:14.113   521   593 D ActivityManager: sync unfroze 2555 com.google.android.tts for 19
-12-26 21:11:14.114   521   593 D ActivityManager: sync unfroze 1644 com.google.android.apps.youtube.music for 19
-12-26 21:11:14.115   521   593 D ActivityManager: sync unfroze 4207 com.google.android.googlequicksearchbox for 19
-12-26 21:11:14.115   521   593 D ActivityManager: sync unfroze 3939 com.google.android.projection.gearhead:shared for 19
-12-26 21:11:14.116   521   593 D ActivityManager: sync unfroze 1695 com.google.android.youtube for 19
-12-26 21:11:14.116   521   593 D ActivityManager: sync unfroze 4046 com.google.android.gm for 19
-12-26 21:11:14.116   521   593 D ActivityManager: sync unfroze 3138 com.google.android.dialer for 19
-12-26 21:11:14.117   521   593 D ActivityManager: sync unfroze 4939 com.google.android.apps.docs for 19
-12-26 21:11:14.117   521   593 D ActivityManager: sync unfroze 3781 com.google.android.configupdater for 19
-12-26 21:11:14.117   521   593 D ActivityManager: sync unfroze 2163 android.process.media for 19
-12-26 21:11:14.117   521   593 D ActivityManager: sync unfroze 2101 com.google.android.as.oss for 19
-12-26 21:11:14.118   521   593 D ActivityManager: sync unfroze 5159 com.google.android.settings.intelligence for 19
-12-26 21:11:14.118   521   593 D ActivityManager: sync unfroze 1808 com.google.process.gapps for 19
-12-26 21:11:14.122   521   593 D ActivityManager: sync unfroze 2206 com.google.android.contacts for 19
-12-26 21:11:14.122   521   593 D ActivityManager: sync unfroze 1859 com.google.process.gservices for 19
-12-26 21:11:14.122   521   593 D ActivityManager: sync unfroze 5721 com.google.android.gms.ui for 19
-12-26 21:11:14.123   521   593 D ActivityManager: sync unfroze 2197 com.google.android.documentsui for 19
-12-26 21:11:14.123   521   593 D ActivityManager: sync unfroze 848 com.google.android.permissioncontroller for 19
-12-26 21:11:14.123   521   593 D ActivityManager: sync unfroze 1609 android.process.acore for 19
-12-26 21:11:14.123   521   593 D ActivityManager: sync unfroze 4406 com.google.android.apps.messaging for 19
-12-26 21:11:14.124   521   593 D ActivityManager: sync unfroze 3704 com.google.android.rkpdapp for 19
-12-26 21:11:14.124   521   593 D ActivityManager: sync unfroze 3270 com.google.android.gms.unstable for 19
-12-26 21:11:14.227  3933  7489 I wesome.frosty3d: Explicit concurrent copying GC freed 145016(3943KB) AllocSpace objects, 5(1488KB) LOS objects, 49% free, 10MB/20MB, paused 22us,14us total 59.533ms
-12-26 21:11:14.256   521   593 D ActivityManager: freezer override set to false
-12-26 21:11:14.263  4406  4521 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
-12-26 21:11:14.420  7508  7508 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-26 21:11:14.427  7508  7508 I AndroidRuntime: Using default boot image
-12-26 21:11:14.428  7508  7508 I AndroidRuntime: Leaving lock profiling enabled
-12-26 21:11:14.431  7508  7508 I app_process: Core platform API reporting enabled, enforcing=false
-12-26 21:11:14.431  7508  7508 I app_process: Using CollectorTypeCC GC.
-12-26 21:11:14.513  7508  7508 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-26 21:11:14.528  7508  7508 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-26 21:11:14.528  7508  7508 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-26 21:11:14.538  7508  7508 W app_process: Unexpected CPU variant for x86: x86_64.
-12-26 21:11:14.538  7508  7508 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-26 21:11:14.540  7508  7508 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-26 21:11:14.541  7508  7508 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-26 21:11:14.572  7508  7508 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-26 21:11:14.572  7508  7508 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-26 21:11:14.572  7508  7508 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-26 21:11:14.573  7508  7508 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-26 21:11:14.559  7508  7508 W main    : type=1400 audit(0.0:197): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-26 21:11:14.584  7508  7508 D UiAutomationConnection: Created on user UserHandle{0}
-12-26 21:11:14.584  7508  7508 I UiAutomation: Initialized for user 0 on display 0
-12-26 21:11:14.584  7508  7508 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-26 21:11:14.571  7508  7508 W main    : type=1400 audit(0.0:198): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-26 21:11:14.571  7508  7508 W main    : type=1400 audit(0.0:199): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-26 21:11:14.596   521   593 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-26 21:11:14.596   521   593 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-26 21:11:14.599   521   593 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-26 21:11:14.600  7508  7522 V UiAutomation: Init UiAutomation@e4eb8d9[id=46, displayId=0, flags=0]
-12-26 21:11:14.600  1613  2429 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-26 21:11:14.601  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:14.601  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-26 21:11:14.602  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-26 21:11:14.602   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-26 21:11:14.603   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-26 21:11:14.604   521   593 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-26 21:11:14.606  1679  2382 I A       : NGA disabled due to not being eligible.
-12-26 21:11:14.637   521  2309 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
-12-26 21:11:14.637  1613  4240 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-26 21:11:14.638  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:14.638  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:14.638  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:14.638  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:14.638  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:14.638  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:14.638  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:14.638  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:14.639  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-26 21:11:14.639  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-26 21:11:14.639   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-26 21:11:14.668  3933  7491 D EGL_emulation: app_time_stats: avg=23.42ms min=9.65ms max=46.40ms count=42
-12-26 21:11:14.726  3933  3988 D EGL_emulation: app_time_stats: avg=40.61ms min=20.78ms max=76.58ms count=25
-12-26 21:11:14.792   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(10)
-12-26 21:11:14.851  3933  4033 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-26 21:11:14.933   480   832 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-26 21:11:15.015  3933  7497 D BufferPoolAccessor2.0: bufferpool2 0x73005cd9c9d8 : 5(163840 size) total buffers - 4(131072 size) used buffers - 437/442 (recycle/alloc) - 5/874 (fetch/transfer)
-12-26 21:11:15.016   480  7498 D BufferPoolAccessor2.0: bufferpool2 0x749f1c525e78 : 3(98304 size) total buffers - 1(32768 size) used buffers - 433/436 (recycle/alloc) - 5/434 (fetch/transfer)
-12-26 21:11:15.680  3933  7491 D EGL_emulation: app_time_stats: avg=20.92ms min=10.63ms max=51.13ms count=48
-12-26 21:11:15.704  7508  7508 W AccessibilityNodeInfoDumper: Fetch time: 47ms
-12-26 21:11:15.705   521  2309 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-26 21:11:15.705   521  2309 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-26 21:11:15.706   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-26 21:11:15.706  7508  7508 D AndroidRuntime: Shutting down VM
-12-26 21:11:15.707  1679  2392 I A       : NGA disabled due to not being eligible.
-12-26 21:11:15.711  1613  2429 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-26 21:11:15.711  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:15.711  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:15.711  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:15.711  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:15.711  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:15.711  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:15.711  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:15.711  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:15.712  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-26 21:11:15.713  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-26 21:11:15.744  3933  3988 D EGL_emulation: app_time_stats: avg=47.30ms min=15.81ms max=76.79ms count=21
-12-26 21:11:15.745   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-26 21:11:15.879   521   543 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
-12-26 21:11:16.333   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(3)
-12-26 21:11:16.680  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=693.99805, y[0]=82.00098, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=324161, downTime=324161, deviceId=-1, source=0x1002, displayId=0, eventId=-490238690 }
-12-26 21:11:16.688  3933  7491 D EGL_emulation: app_time_stats: avg=19.94ms min=9.22ms max=41.55ms count=47
-12-26 21:11:16.710  3933  3933 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
-12-26 21:11:16.711  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=693.99805, y[0]=82.00098, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=324161, downTime=324161, deviceId=-1, source=0x1002, displayId=0, eventId=-556281865 }
-12-26 21:11:16.729   398   398 D audioserver: FGS Logger Transaction failed
-12-26 21:11:16.731   398   398 D audioserver: -129
-12-26 21:11:16.764   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(42)
-12-26 21:11:16.823   521  2309 D CoreBackPreview: Window{9d9fa57 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2fb2c29, mPriority=0, mIsAnimationCallback=false}
-12-26 21:11:16.828  3933  3933 D AutofillManager: notifyViewEnteredForFillDialog:1073741891
-12-26 21:11:16.829  3933  3933 D AutofillManager: notifyViewEnteredForFillDialog:1073741892
-12-26 21:11:16.829  3933  3933 D AutofillManager: notifyViewEnteredForFillDialog:1073741893
-12-26 21:11:16.829  3933  3933 D AutofillManager: notifyViewEnteredForFillDialog:1073741894
-12-26 21:11:16.932   836   921 D EGL_emulation: app_time_stats: avg=4160.46ms min=57.51ms max=8263.42ms count=2
-12-26 21:11:16.945   398   502 D audioserver: FGS Logger Transaction failed
-12-26 21:11:16.945   398   502 D audioserver: -129
-12-26 21:11:16.970  3933  3988 D EGL_emulation: app_time_stats: avg=52.24ms min=16.13ms max=226.88ms count=23
-12-26 21:11:17.066   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(23)
-12-26 21:11:17.218   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(14)
-12-26 21:11:17.411   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(39)
-12-26 21:11:17.444   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(1)
-12-26 21:11:17.718  3933  7491 D EGL_emulation: app_time_stats: avg=21.25ms min=8.89ms max=83.89ms count=48
-12-26 21:11:18.010  3933  3988 D EGL_emulation: app_time_stats: avg=61.13ms min=28.55ms max=206.36ms count=17
-12-26 21:11:18.123  7532  7532 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-26 21:11:18.130  7532  7532 I AndroidRuntime: Using default boot image
-12-26 21:11:18.130  7532  7532 I AndroidRuntime: Leaving lock profiling enabled
-12-26 21:11:18.142  7532  7532 I app_process: Core platform API reporting enabled, enforcing=false
-12-26 21:11:18.142  7532  7532 I app_process: Using CollectorTypeCC GC.
-12-26 21:11:18.251  7532  7532 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-26 21:11:18.275  7532  7532 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-26 21:11:18.275  7532  7532 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-26 21:11:18.283  7532  7532 W app_process: Unexpected CPU variant for x86: x86_64.
-12-26 21:11:18.283  7532  7532 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-26 21:11:18.285  7532  7532 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-26 21:11:18.286  7532  7532 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-26 21:11:18.314  7532  7532 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-26 21:11:18.314  7532  7532 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-26 21:11:18.314  7532  7532 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-26 21:11:18.316  7532  7532 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-26 21:11:18.311  7532  7532 W main    : type=1400 audit(0.0:200): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-26 21:11:18.331  7532  7532 D UiAutomationConnection: Created on user UserHandle{0}
-12-26 21:11:18.332  7532  7532 I UiAutomation: Initialized for user 0 on display 0
-12-26 21:11:18.332  7532  7532 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-26 21:11:18.334   521  2309 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-26 21:11:18.334   521  2309 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-26 21:11:18.311  7532  7532 W main    : type=1400 audit(0.0:201): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-26 21:11:18.340   521  2309 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-26 21:11:18.311  7532  7532 W main    : type=1400 audit(0.0:202): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-26 21:11:18.350   521  2309 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-26 21:11:18.354  7532  7546 V UiAutomation: Init UiAutomation@6a3f572[id=47, displayId=0, flags=0]
-12-26 21:11:18.364   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-26 21:11:18.380  1679  2382 I A       : NGA disabled due to not being eligible.
-12-26 21:11:18.381  1613  2429 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-26 21:11:18.382  1613  2429 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-26 21:11:18.382  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:18.382  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:18.382  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:18.385   521  2270 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
-12-26 21:11:18.382  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:18.392  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:18.393  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:18.393  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:18.393  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:18.393  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:18.393  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-26 21:11:18.393  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-26 21:11:18.395   521  1792 D OomAdjuster: Not killing cached processes
-12-26 21:11:18.403  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-26 21:11:18.403  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-26 21:11:18.408   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-26 21:11:18.408   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-26 21:11:18.448   521   929 W ProcessStats: Tracking association SourceState{4a28255 com.google.android.gms.persistent/10131 BFgs #11104} whose proc state 4 is better than process ProcessState{1f5fc5d com.google.process.gservices/10131 pkg=com.google.android.gsf} proc state 6 (11 skipped)
-12-26 21:11:18.507  3933  3988 D EGL_emulation: app_time_stats: avg=405.21ms min=83.61ms max=1245.90ms count=4
-12-26 21:11:18.721  3933  7491 D EGL_emulation: app_time_stats: avg=24.95ms min=9.83ms max=83.11ms count=40
-12-26 21:11:19.083  3933  3988 D EGL_emulation: app_time_stats: avg=65.97ms min=19.68ms max=193.28ms count=16
-12-26 21:11:19.325   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(1)
-12-26 21:11:19.393   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(8)
-12-26 21:11:19.412  7532  7532 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18f6f8; boundsInParent: Rect(0, 0 - 1098, 63); boundsInScreen: Rect(63, 736 - 1161, 714); boundsInWindow: Rect(63, 736 - 1161, 714); packageName: io.github.jvisawesome.frosty3d; className: android.widget.Switch; text: Theme song when the app opens; error: null; maxTextLength: -1; stateDescription: ON; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: true; checked: true; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-26 21:11:19.412  7532  7532 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18fab9; boundsInParent: Rect(0, 0 - 1098, 63); boundsInScreen: Rect(63, 799 - 1161, 714); boundsInWindow: Rect(63, 799 - 1161, 714); packageName: io.github.jvisawesome.frosty3d; className: android.widget.Switch; text: Menu sounds; error: null; maxTextLength: -1; stateDescription: ON; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: true; checked: true; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-26 21:11:19.413  7532  7532 W AccessibilityNodeInfoDumper: Fetch time: 4ms
-12-26 21:11:19.418   521   822 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-26 21:11:19.418   521   822 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-26 21:11:19.419  7532  7532 D AndroidRuntime: Shutting down VM
-12-26 21:11:19.419  1613  4240 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-26 21:11:19.420   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-26 21:11:19.420  1679  2392 I A       : NGA disabled due to not being eligible.
-12-26 21:11:19.425  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:19.425  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:19.425  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:19.426  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:19.430  1613  1975 I AiAiEcho: Predicting[0]: 
-12-26 21:11:19.430  1613  1975 I AiAiEcho: EchoTargets: 
-12-26 21:11:19.430  1613  1975 I AiAiEcho: Filtered by AiAi flag check: 
-12-26 21:11:19.431  1613  1975 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-26 21:11:19.431  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-26 21:11:19.432  1613  1975 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-26 21:11:19.441   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-26 21:11:19.730  3933  7491 D EGL_emulation: app_time_stats: avg=23.36ms min=9.49ms max=62.12ms count=43
-12-26 21:11:20.094  3933  3988 D EGL_emulation: app_time_stats: avg=53.13ms min=21.15ms max=90.90ms count=19
-12-26 21:11:20.164  3933  7497 D BufferPoolAccessor2.0: bufferpool2 0x73005cd9c9d8 : 5(163840 size) total buffers - 4(131072 size) used buffers - 833/838 (recycle/alloc) - 5/1666 (fetch/transfer)
-12-26 21:11:20.165   480  7498 D BufferPoolAccessor2.0: bufferpool2 0x749f1c525e78 : 4(131072 size) total buffers - 1(32768 size) used buffers - 828/832 (recycle/alloc) - 6/830 (fetch/transfer)
-12-26 21:11:20.385  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=245.99902, y[0]=305.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=327866, downTime=327866, deviceId=-1, source=0x1002, displayId=0, eventId=-665010567 }
-12-26 21:11:20.386  1095  1095 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=245.99902, y[0]=305.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=327866, downTime=327866, deviceId=-1, source=0x1002, displayId=0, eventId=-379032547 }
-12-26 21:11:20.463  3933  3988 D EGL_emulation: app_time_stats: avg=488.84ms min=147.43ms max=1453.39ms count=4
-12-26 21:11:20.476   398   398 D audioserver: FGS Logger Transaction failed
-12-26 21:11:20.476   398   398 D audioserver: -129
-12-26 21:11:20.477  3933  3933 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@bcb8baf
-12-26 21:11:20.478   521   822 D CoreBackPreview: Window{9d9fa57 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback null
-12-26 21:11:20.541   521   822 W InputManager-JNI: Input channel object '9d9fa57 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity (client)' was disposed without first being removed with the input manager!
-12-26 21:11:20.544  3933  3933 I ActivityThread: Schedule relaunch activity: org.citra.citra_emu.ui.main.MainActivity
-12-26 21:11:20.545  3933  3933 I ActivityThread: Schedule relaunch activity: org.citra.citra_emu.ui.main.MainActivity
-12-26 21:11:20.547   398   398 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
-12-26 21:11:20.549   398   398 D AF::TrackHandle: OpPlayAudio: track:79 usage:14 not muted
-12-26 21:11:20.552   398   398 D audioserver: FGS Logger Transaction failed
-12-26 21:11:20.552   398   398 D audioserver: -129
-12-26 21:11:20.553   521   544 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
-12-26 21:11:20.573   398   412 D audioserver: FGS Logger Transaction failed
-12-26 21:11:20.573   398   412 D audioserver: -129
-12-26 21:11:20.624  1634  1793 I MediaProvider: Open with lower FS for /storage/emulated/0/Frosty/config/config.ini. Uid: 10084
-12-26 21:11:20.708   398   502 D audioserver: FGS Logger Transaction failed
-12-26 21:11:20.708   398   502 D audioserver: -129
-12-26 21:11:20.711   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-26 21:11:20.728  3933  3933 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-26 21:11:20.728  3933  3933 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-26 21:11:20.744  3933  5800 I CitraNative: [ 219.002688] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Bubble Parade: product code ''
-12-26 21:11:20.754  3933  5800 I CitraNative: [ 219.013173] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
-12-26 21:11:20.764  3933  5800 I CitraNative: [ 219.023250] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Meadow Days: product code ''
-12-26 21:11:20.781  3933  5800 I CitraNative: [ 219.040118] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Moonlight Tactics: product code ''
-12-26 21:11:20.806  3933  5800 I CitraNative: [ 219.065124] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Skyline Drifters: product code ''
-12-26 21:11:20.831  3933  5800 I CitraNative: [ 219.090698] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Star Garden: product code ''
-12-26 21:11:20.842   521  2270 I WindowManager: finishDrawing of relaunch: Window{a07058 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity} 265ms
-12-26 21:11:20.845   521  2270 I ImeTracker: io.github.jvisawesome.frosty3d:eaaa0849: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
-12-26 21:11:20.845   521  2270 I ImeTracker: io.github.jvisawesome.frosty3d:eaaa0849: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-26 21:11:20.846  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
-12-26 21:11:20.846  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
-12-26 21:11:20.847  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jvisawesome.frosty3d fieldId=0 fieldName=null extras=null}, false)
-12-26 21:11:20.847  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-26 21:11:20.854   836   921 D EGL_emulation: app_time_stats: avg=1960.33ms min=71.58ms max=3849.07ms count=2
-12-26 21:11:20.854  1533  1533 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-26 21:11:20.915  3933  5800 I CitraNative: [ 219.171185] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Sunset Safari: product code ''
-12-26 21:11:20.934  3933  5800 I CitraNative: [ 219.193471] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
-12-26 21:11:20.935   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(18)
-12-26 21:11:21.025   398   502 D audioserver: FGS Logger Transaction failed
-12-26 21:11:21.025   398   502 D audioserver: -129
-12-26 21:11:21.139  3933  7497 D CCodecBufferChannel: [c2.android.vorbis.decoder#456] MediaCodec discarded an unknown buffer
-12-26 21:11:21.140  3933  7497 D CCodecBufferChannel: [c2.android.vorbis.decoder#456] MediaCodec discarded an unknown buffer
-12-26 21:11:21.141  3933  7497 D CCodecBufferChannel: [c2.android.vorbis.decoder#456] MediaCodec discarded an unknown buffer
-12-26 21:11:21.141  3933  7497 D CCodecBufferChannel: [c2.android.vorbis.decoder#456] MediaCodec discarded an unknown buffer
-12-26 21:11:21.142  3933  7497 D CCodecBufferChannel: [c2.android.vorbis.decoder#456] MediaCodec discarded an unknown buffer
-12-26 21:11:21.142  3933  7497 D CCodecBufferChannel: [c2.android.vorbis.decoder#456] MediaCodec discarded an unknown buffer
-12-26 21:11:21.142  3933  7497 D CCodecBufferChannel: [c2.android.vorbis.decoder#456] MediaCodec discarded an unknown buffer
-12-26 21:11:21.146   480   906 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-26 21:11:21.146   480   906 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-26 21:11:21.147  3933  7497 D MediaCodec: flushMediametrics
-12-26 21:11:21.147  3933  7568 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-26 21:11:21.148  3933  7497 D MediaCodec: flushMediametrics
-12-26 21:11:21.148  3933  7497 W MediaCodec: no metrics handle found
-12-26 21:11:21.252   398   502 D audioserver: FGS Logger Transaction failed
-12-26 21:11:21.252   398   502 D audioserver: -129
-12-26 21:11:21.265   398   502 D audioserver: FGS Logger Transaction failed
-12-26 21:11:21.265   398   502 D audioserver: -129
-12-26 21:11:21.733   398   412 D AudioFlinger: Client defaulted notificationFrames to 18000 for frameCount 36000
-12-26 21:11:21.734   398   412 D AF::TrackHandle: OpPlayAudio: track:80 usage:14 not muted
-12-26 21:11:21.737   398   398 D audioserver: FGS Logger Transaction failed
-12-26 21:11:21.737   398   398 D audioserver: -129
-12-26 21:11:21.745  3933  7569 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
-12-26 21:11:21.746  3933  7571 D CCodec  : allocate(c2.android.vorbis.decoder)
-12-26 21:11:21.748  3933  7571 I CCodec  : setting up 'default' as default (vendor) store
-12-26 21:11:21.749  3933  7571 I CCodec  : Created component [c2.android.vorbis.decoder]
-12-26 21:11:21.749  3933  7571 D CCodecConfig: read media type: audio/vorbis
-12-26 21:11:21.751  3933  7571 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-26 21:11:21.752  3933  7571 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-26 21:11:21.752  3933  7571 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-26 21:11:21.752  3933  7571 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-26 21:11:21.753  3933  7571 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-26 21:11:21.753  3933  7571 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-26 21:11:21.754  3933  7571 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-26 21:11:21.755  3933  7571 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
-12-26 21:11:21.755  3933  7571 D CCodecConfig: c2 config diff is Dict {
-12-26 21:11:21.755  3933  7571 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-26 21:11:21.755  3933  7571 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
-12-26 21:11:21.755  3933  7571 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-26 21:11:21.755  3933  7571 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
-12-26 21:11:21.755  3933  7571 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-26 21:11:21.755  3933  7571 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
-12-26 21:11:21.755  3933  7571 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
-12-26 21:11:21.755  3933  7571 D CCodecConfig: }
-12-26 21:11:21.756  3933  7571 D MediaCodec: flushMediametrics
-12-26 21:11:21.757  3933  7571 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
-12-26 21:11:21.757  3933  7571 D CCodecConfig: no c2 equivalents for csd-1
-12-26 21:11:21.757  3933  7571 D CCodecConfig: no c2 equivalents for track-id
-12-26 21:11:21.757  3933  7571 D CCodecConfig: no c2 equivalents for durationUs
-12-26 21:11:21.757  3933  7571 D CCodecConfig: no c2 equivalents for flags
-12-26 21:11:21.757  3933  7571 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 160000
-12-26 21:11:21.757  3933  7571 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-26 21:11:21.758  3933  7571 W Codec2Client: query -- param skipped: index = 1107298332.
-12-26 21:11:21.758  3933  7571 D CCodec  : encoding statistics level = 0
-12-26 21:11:21.758  3933  7571 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t bitrate = 160000
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t channel-count = 2
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t max-input-size = 32768
-12-26 21:11:21.758  3933  7571 D CCodec  :   string mime = "audio/vorbis"
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t sample-rate = 48000
-12-26 21:11:21.758  3933  7571 D CCodec  : }
-12-26 21:11:21.758  3933  7571 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t channel-count = 2
-12-26 21:11:21.758  3933  7571 D CCodec  :   string mime = "audio/raw"
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t sample-rate = 48000
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t channel-mask = 3
-12-26 21:11:21.758  3933  7571 D CCodec  :   int32_t android._config-pcm-encoding = 2
-12-26 21:11:21.758  3933  7571 D CCodec  : }
-12-26 21:11:21.758  3933  7571 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
-12-26 21:11:21.758  3933  7571 W Codec2Client: query -- param skipped: index = 1342179345.
-12-26 21:11:21.758  3933  7571 W Codec2Client: query -- param skipped: index = 2415921170.
-12-26 21:11:21.759  3933  7571 D CCodecBufferChannel: [c2.android.vorbis.decoder#421] Created input block pool with allocatorID 16 => poolID 33 - OK (0)
-12-26 21:11:21.759   480   867 D BufferPoolAccessor2.0: bufferpool2 0x749f1c52a628 : 0(0 size) total buffers - 0(0 size) used buffers - 694/697 (recycle/alloc) - 10/696 (fetch/transfer)
-12-26 21:11:21.759   480   867 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x749f1c52a628 cached: 0/0M, 0/0% in use; allocs: 697, 100% recycled; transfers: 696, 99% unfetched
-12-26 21:11:21.760  3933  4034 D BufferPoolAccessor2.0: bufferpool2 0x73005cdad868 : 0(0 size) total buffers - 0(0 size) used buffers - 699/704 (recycle/alloc) - 7/1398 (fetch/transfer)
-12-26 21:11:21.760  3933  4034 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x73005cdad868 cached: 0/0M, 0/0% in use; allocs: 704, 99% recycled; transfers: 1398, 99% unfetched
-12-26 21:11:21.760  3933  7571 I CCodecBufferChannel: [c2.android.vorbis.decoder#421] Created output block pool with allocatorID 16 => poolID 42 - OK
-12-26 21:11:21.761  3933  7571 D CCodecBufferChannel: [c2.android.vorbis.decoder#421] Configured output block pool ids 42 => OK
-12-26 21:11:21.761   480  7572 D SimpleC2Component: Using output block pool with poolID 42 => got 42 - 0
-12-26 21:11:22.226  3933  7565 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
-12-26 21:11:22.335  3933  3988 D EGL_emulation: app_time_stats: avg=147.75ms min=3.99ms max=1374.94ms count=15
-12-26 21:11:22.752   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(11)
-12-26 21:11:22.786   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(11)
-12-26 21:11:22.816   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(5)
-12-26 21:11:22.894   521   543 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
-12-26 21:11:22.894   521   543 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
-12-26 21:11:22.894   521   543 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
-12-26 21:11:22.895   521   543 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
-12-26 21:11:23.135   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(30)
-12-26 21:11:23.260  3933  7565 D EGL_emulation: app_time_stats: avg=41.06ms min=31.58ms max=55.07ms count=25
-12-26 21:11:23.301   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(1)
-12-26 21:11:23.348  3933  3988 D EGL_emulation: app_time_stats: avg=56.26ms min=32.91ms max=118.24ms count=18
-12-26 21:11:23.440   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(28)
-12-26 21:11:23.498   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(23)
-12-26 21:11:24.096   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(42)
-12-26 21:11:24.283  3933  7565 D EGL_emulation: app_time_stats: avg=42.55ms min=32.99ms max=55.49ms count=24
-12-26 21:11:24.298   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(89)
-12-26 21:11:24.306   521   613 D ActivityManager: freezing 1138 com.android.bluetooth
-12-26 21:11:24.306   521   613 D ActivityManager: freezing 1303 com.android.cellbroadcastreceiver
-12-26 21:11:24.307   521   613 D ActivityManager: freezing 1930 com.android.keychain
-12-26 21:11:24.307   521   613 D ActivityManager: freezing 1652 com.google.android.googlesdksetup
-12-26 21:11:24.311   521   613 D ActivityManager: freezing 2362 com.android.localtransport
-12-26 21:11:24.312   521   613 D ActivityManager: freezing 1453 com.android.carrierconfig
-12-26 21:11:24.312   521   613 D ActivityManager: freezing 1840 com.android.printspooler
-12-26 21:11:24.312   521   613 D ActivityManager: freezing 3172 com.android.traceur
-12-26 21:11:24.312   521   613 D ActivityManager: freezing 3300 com.google.android.onetimeinitializer
-12-26 21:11:24.313   521   613 D ActivityManager: freezing 3075 com.google.android.webview:webview_service
-12-26 21:11:24.313   521   613 D ActivityManager: freezing 2448 com.android.carrierdefaultapp
-12-26 21:11:24.313   521   613 D ActivityManager: freezing 3577 com.android.camera2
-12-26 21:11:24.313   521   613 D ActivityManager: freezing 3595 com.android.dynsystem
-12-26 21:11:24.314   521   613 D ActivityManager: freezing 3624 com.android.dynsystem:dynsystem
-12-26 21:11:24.314   521   613 D ActivityManager: freezing 2934 com.android.imsserviceentitlement
-12-26 21:11:24.315   521   613 D ActivityManager: freezing 1270 com.google.android.cellbroadcastreceiver
-12-26 21:11:24.316   521   613 D ActivityManager: freezing 1990 com.android.providers.calendar
-12-26 21:11:24.316   521   613 D ActivityManager: freezing 4410 com.google.android.healthconnect.controller
-12-26 21:11:24.316   521   613 D ActivityManager: freezing 4403 com.android.emergency
-12-26 21:11:24.316   521   613 D ActivityManager: freezing 1877 com.google.android.partnersetup
-12-26 21:11:24.317   521   613 D ActivityManager: freezing 5292 com.google.android.webview
-12-26 21:11:24.317   521   613 D ActivityManager: freezing 1051 com.android.settings
-12-26 21:11:24.317   521   613 D ActivityManager: freezing 2276 com.google.android.apps.wallpaper
-12-26 21:11:24.317   521   613 D ActivityManager: freezing 4442 com.google.android.marvin.talkback
-12-26 21:11:24.318   521   613 D ActivityManager: freezing 2686 com.android.chrome
-12-26 21:11:24.318   521   613 D ActivityManager: freezing 1547 com.google.android.apps.wellbeing
-12-26 21:11:24.318   521   613 D ActivityManager: freezing 2555 com.google.android.tts
-12-26 21:11:24.318   521   613 D ActivityManager: freezing 1644 com.google.android.apps.youtube.music
-12-26 21:11:24.319   521   613 D ActivityManager: freezing 4207 com.google.android.googlequicksearchbox
-12-26 21:11:24.321   521   613 D ActivityManager: freezing 3939 com.google.android.projection.gearhead:shared
-12-26 21:11:24.322   521   613 D ActivityManager: freezing 1695 com.google.android.youtube
-12-26 21:11:24.322   521   613 D ActivityManager: freezing 4046 com.google.android.gm
-12-26 21:11:24.323   521   613 D ActivityManager: freezing 3138 com.google.android.dialer
-12-26 21:11:24.323   521   613 D ActivityManager: freezing 4939 com.google.android.apps.docs
-12-26 21:11:24.324   521   613 D ActivityManager: freezing 3781 com.google.android.configupdater
-12-26 21:11:24.324   521   613 D ActivityManager: freezing 2163 android.process.media
-12-26 21:11:24.325   521   613 D ActivityManager: freezing 2101 com.google.android.as.oss
-12-26 21:11:24.325   521   613 D ActivityManager: freezing 5159 com.google.android.settings.intelligence
-12-26 21:11:24.331   521   613 D ActivityManager: freezing 1808 com.google.process.gapps
-12-26 21:11:24.332   521   613 D ActivityManager: freezing 2206 com.google.android.contacts
-12-26 21:11:24.332   521   613 D ActivityManager: freezing 5721 com.google.android.gms.ui
-12-26 21:11:24.332   521   613 D ActivityManager: freezing 2197 com.google.android.documentsui
-12-26 21:11:24.333   521   613 D ActivityManager: freezing 848 com.google.android.permissioncontroller
-12-26 21:11:24.333   521   613 D ActivityManager: freezing 1609 android.process.acore
-12-26 21:11:24.333   521   613 D ActivityManager: freezing 4406 com.google.android.apps.messaging
-12-26 21:11:24.334   521   613 D ActivityManager: freezing 3704 com.google.android.rkpdapp
-12-26 21:11:24.334   521   613 D ActivityManager: freezing 3270 com.google.android.gms.unstable
-12-26 21:11:24.370  3933  3988 D EGL_emulation: app_time_stats: avg=67.82ms min=39.20ms max=122.55ms count=15
-12-26 21:11:24.434   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(8)
-12-26 21:11:25.139   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(14)
-12-26 21:11:25.250   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(5)
-12-26 21:11:25.305  3933  7565 D EGL_emulation: app_time_stats: avg=40.80ms min=31.59ms max=51.00ms count=25
-12-26 21:11:25.388  3933  3988 D EGL_emulation: app_time_stats: avg=78.24ms min=41.76ms max=148.28ms count=13
-12-26 21:11:25.397   521  2270 D OomAdjuster: Not killing cached processes
-12-26 21:11:25.930   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(10)
-12-26 21:11:26.103   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(13)
-12-26 21:11:26.328  3933  7565 D EGL_emulation: app_time_stats: avg=40.64ms min=34.04ms max=51.01ms count=25
-12-26 21:11:26.338   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(107)
-12-26 21:11:26.415  3933  3988 D EGL_emulation: app_time_stats: avg=68.36ms min=38.02ms max=167.31ms count=15
-12-26 21:11:26.769   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(20)
-12-26 21:11:26.780   521  2270 D ActivityManager: freezer override set to true
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 1138 com.android.bluetooth for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 1303 com.android.cellbroadcastreceiver for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 1930 com.android.keychain for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 1652 com.google.android.googlesdksetup for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 2362 com.android.localtransport for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 1453 com.android.carrierconfig for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 1840 com.android.printspooler for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 3172 com.android.traceur for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 3300 com.google.android.onetimeinitializer for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 3075 com.google.android.webview:webview_service for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 2448 com.android.carrierdefaultapp for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 3577 com.android.camera2 for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 3595 com.android.dynsystem for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 3624 com.android.dynsystem:dynsystem for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 2934 com.android.imsserviceentitlement for 19
-12-26 21:11:26.780   521  2270 D ActivityManager: sync unfroze 1270 com.google.android.cellbroadcastreceiver for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 1990 com.android.providers.calendar for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 4410 com.google.android.healthconnect.controller for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 4403 com.android.emergency for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 1877 com.google.android.partnersetup for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 5292 com.google.android.webview for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 1051 com.android.settings for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 2276 com.google.android.apps.wallpaper for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 4442 com.google.android.marvin.talkback for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 2686 com.android.chrome for 19
-12-26 21:11:26.786   521  2270 D ActivityManager: sync unfroze 1547 com.google.android.apps.wellbeing for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 2555 com.google.android.tts for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 1644 com.google.android.apps.youtube.music for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 4207 com.google.android.googlequicksearchbox for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 3939 com.google.android.projection.gearhead:shared for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 1695 com.google.android.youtube for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 4046 com.google.android.gm for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 3138 com.google.android.dialer for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 4939 com.google.android.apps.docs for 19
-12-26 21:11:26.787   521  2270 D ActivityManager: sync unfroze 3781 com.google.android.configupdater for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 2163 android.process.media for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 2101 com.google.android.as.oss for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 5159 com.google.android.settings.intelligence for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 1808 com.google.process.gapps for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 2206 com.google.android.contacts for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 5721 com.google.android.gms.ui for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 2197 com.google.android.documentsui for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 848 com.google.android.permissioncontroller for 19
-12-26 21:11:26.788   521  2270 D ActivityManager: sync unfroze 1609 android.process.acore for 19
-12-26 21:11:26.792   521  2270 D ActivityManager: sync unfroze 4406 com.google.android.apps.messaging for 19
-12-26 21:11:26.792   521  2270 D ActivityManager: sync unfroze 3704 com.google.android.rkpdapp for 19
-12-26 21:11:26.793   521  2270 D ActivityManager: sync unfroze 3270 com.google.android.gms.unstable for 19
-12-26 21:11:26.867  3933  7135 I wesome.frosty3d: Explicit concurrent copying GC freed 157155(5256KB) AllocSpace objects, 4(1468KB) LOS objects, 49% free, 9145KB/17MB, paused 28us,10us total 18.389ms
-12-26 21:11:26.869  3933  7571 D BufferPoolAccessor2.0: bufferpool2 0x73005cd4f948 : 5(163840 size) total buffers - 4(131072 size) used buffers - 281/286 (recycle/alloc) - 5/563 (fetch/transfer)
-12-26 21:11:26.893   521  2270 D ActivityManager: freezer override set to false
-12-26 21:11:26.911  3933  4033 D BufferPoolAccessor2.0: bufferpool2 0x73005cd9c9d8 : 0(0 size) total buffers - 0(0 size) used buffers - 904/909 (recycle/alloc) - 5/1808 (fetch/transfer)
-12-26 21:11:26.912  3933  4033 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
-12-26 21:11:26.913   480  7572 D BufferPoolAccessor2.0: bufferpool2 0x749f1c52fbb8 : 3(98304 size) total buffers - 2(65536 size) used buffers - 280/283 (recycle/alloc) - 4/281 (fetch/transfer)
-12-26 21:11:26.915  4406  4498 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
-12-26 21:11:26.974   480   832 D BufferPoolAccessor2.0: bufferpool2 0x749f1c525e78 : 0(0 size) total buffers - 0(0 size) used buffers - 898/902 (recycle/alloc) - 6/901 (fetch/transfer)
-12-26 21:11:26.974   480   832 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
-12-26 21:11:27.344  3933  7565 D EGL_emulation: app_time_stats: avg=42.22ms min=31.90ms max=53.99ms count=24
-12-26 21:11:27.431  3933  3988 D EGL_emulation: app_time_stats: avg=60.76ms min=42.40ms max=108.42ms count=16
-12-26 21:11:28.015   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(18)
-12-26 21:11:28.245  7586  7586 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-26 21:11:28.249  7586  7586 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-26 21:11:28.321   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-26 21:11:28.322  7586  7587 I Gralloc4: mapper 4.x is not supported
-12-26 21:11:28.516     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
-12-26 21:11:28.370   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(99)
-12-26 21:11:28.370  3933  7565 D EGL_emulation: app_time_stats: avg=40.78ms min=31.04ms max=56.66ms count=25
-12-26 21:11:28.405   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(16)
-12-26 21:11:28.468   398   502 D AudioFlinger: mixer(0x740d346f4930) throttle end: throttle time(3)
-12-26 21:11:28.495  3933  3988 D EGL_emulation: app_time_stats: avg=60.21ms min=4.98ms max=157.82ms count=16
-12-26 21:11:29.408  3933  7565 D EGL_emulation: app_time_stats: avg=43.18ms min=36.31ms max=49.14ms count=24
-12-26 21:11:29.517  3933  3988 D EGL_emulation: app_time_stats: avg=53.94ms min=31.35ms max=130.14ms count=18
+23:26.665  1544  1544 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-26 21:23:26.665  1544  1544 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 21:23:26.666  1544  1544 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=tablet_device_size=large_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=landscape_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-26 21:23:26.667  1115  1115 D b/254119092: TaskbarManager#mComponentCallbacks.onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw475dp w475dp h667dp 210dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 624, 986) mAppBounds=Rect(0, 0 - 624, 907) mMaxBounds=Rect(0, 0 - 624, 986) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.354 fontWeightAdjustment=0}
+12-26 21:23:26.667  1115  1115 D b/254119092: mActivity and mContext agree taskbarIsPresent=true
+12-26 21:23:26.669  1115  1115 D b/254119092: ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_LAYOUT, CONFIG_SMALLEST_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+12-26 21:23:26.669  1115  1115 D b/254119092: mActivity and mContext agree taskbarIsPresent=true
+12-26 21:23:26.671  1544  1544 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0]
+12-26 21:23:26.671  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:704
+12-26 21:23:26.671  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.671  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.671  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.671  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.671  1544  1544 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_materiallight_phone_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0_port
+12-26 21:23:26.673  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.673  1544  1544 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 21:23:26.676  1544  1544 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 21:23:26.676  1544  1544 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 21:23:26.677  1544  1544 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 21:23:26.679  1115  1843 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:23:26.679  1544  1544 E ImeDefCache: ImeDefCache$1.onFailure():178 Failed to load ImeDefs for language en-US
+12-26 21:23:26.679  1544  1544 E ImeDefCache: java.util.concurrent.CancellationException: Task was cancelled.
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mrp.s(PG:3)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mrp.get(PG:4)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mgr.Q(PG:1)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mfu.V(PG:2)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mtg.run(PG:4)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at msq.execute(PG:1)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mrp.q(PG:1)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mrp.k(PG:12)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at mrp.cancel(PG:8)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at hwl.a(PG:2)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at hxj.W(PG:4)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at joo.e(PG:3)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at jpg.b(PG:3)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at iza.e(PG:10)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at iza.fl(PG:1)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at hzp.run(PG:35)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at msq.execute(PG:1)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at jvn.x(PG:1)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at iqe.j(PG:11)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at iqe.g(PG:6)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at izb.g(PG:12)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at dfg.onConfigurationChanged(PG:18)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at android.window.WindowTokenClient.onConfigurationChanged(WindowTokenClient.java:262)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at android.window.WindowTokenClient$$ExternalSyntheticLambda1.accept(Unknown Source:16)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at com.android.internal.util.function.pooled.PooledLambdaImpl.doInvoke(PooledLambdaImpl.java:295)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at com.android.internal.util.function.pooled.PooledLambdaImpl.invoke(PooledLambdaImpl.java:204)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at com.android.internal.util.function.pooled.OmniFunction.run(OmniFunction.java:87)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at android.os.Looper.loop(Looper.java:294)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 21:23:26.679  1544  1544 E ImeDefCache: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 21:23:26.679  1544  1544 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 21:23:26.679  1544  1544 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 21:23:26.680  1544  1544 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 21:23:26.680  1544  1544 E ImeDefCache: ImeDefCache$1.onFailure():178 Failed to load ImeDefs for language en-US
+12-26 21:23:26.680  1544  1544 E ImeDefCache: java.util.concurrent.CancellationException: Task was cancelled.
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mrp.s(PG:3)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mrp.get(PG:4)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mgr.Q(PG:1)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mfu.V(PG:2)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mtg.run(PG:4)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at msq.execute(PG:1)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mrp.q(PG:1)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mrp.k(PG:12)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at mrp.cancel(PG:8)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at hwl.a(PG:2)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at hxj.W(PG:4)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at joo.e(PG:3)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at jow.d(PG:3)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at iza.e(PG:7)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at iza.fl(PG:1)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at hzp.run(PG:35)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at msq.execute(PG:1)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at jvn.x(PG:1)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at iqe.j(PG:11)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at iqe.g(PG:6)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at izb.g(PG:12)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at dfg.onConfigurationChanged(PG:18)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at android.window.WindowTokenClient.onConfigurationChanged(WindowTokenClient.java:262)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at android.window.WindowTokenClient$$ExternalSyntheticLambda1.accept(Unknown Source:16)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at com.android.internal.util.function.pooled.PooledLambdaImpl.doInvoke(PooledLambdaImpl.java:295)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at com.android.internal.util.function.pooled.PooledLambdaImpl.invoke(PooledLambdaImpl.java:204)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at com.android.internal.util.function.pooled.OmniFunction.run(OmniFunction.java:87)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at android.os.Looper.loop(Looper.java:294)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 21:23:26.680  1544  1544 E ImeDefCache: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 21:23:26.680  1544  1544 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 21:23:26.680  1544  1544 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 21:23:26.681  1544  1544 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 21:23:26.682  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.682  1544  1544 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 21:23:26.689   526   546 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-26 21:23:26.691   839   872 W Looper  : Slow dispatch took 60ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@837fcf0 m=0
+12-26 21:23:26.691   839   872 W Looper  : Slow delivery took 45ms wmshell.main h=android.os.Handler c=com.android.wm.shell.bubbles.BubbleController$BubblesImpl$$ExternalSyntheticLambda5@880269 m=0
+12-26 21:23:26.691   526   628 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-26 21:23:26.694   839   872 V WindowManagerShell: Display changed: 0
+12-26 21:23:26.694  6405  6405 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@157b956
+12-26 21:23:26.696   526   628 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.697  1115  1843 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:23:26.704   526   628 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.707   403   403 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 21:23:26.708   526   628 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.708   526   628 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.708   526   628 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.708   526   628 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.708   526   628 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.708   526   628 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.709   526   628 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 320x640, orientation 0, mode 1, display id 0
+12-26 21:23:26.709   526   628 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.709   526   628 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 21:23:26.712   526   546 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 320 x 640, modeId 1, renderFrameRate 60.000004, defaultModeId 1, supportedModes [{id=1, width=320, height=640, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 160, 160.0 x 160.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-2047665221 displayWidth=320 displayHeight=640 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-26 21:23:26.714   526   599 W InputManager-JNI: Input channel object '86ec005 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 21:23:26.715  1544  1544 W StyleResolver: StyleResolver.resolveValue():233 Invalid variable: color_silk_surface_background
+12-26 21:23:26.717  1544  1544 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jvisawesome.frosty3d fieldId=0 fieldName=null extras=null}, true)
+12-26 21:23:26.717  1544  1544 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 21:23:26.719   839   839 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-26 21:23:26.720   839   903 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-26 21:23:26.722  1544  1544 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 21:23:26.722   526  2375 W WindowManager: Failed looking up window session=Session{887554e 6405:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-26 21:23:26.722   526  2375 I WindowManager: setOnBackInvokedCallback(): No window state for package:io.github.jvisawesome.frosty3d
+12-26 21:23:26.726   526   546 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-26 21:23:26.729  1544  1544 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 21:23:26.738   839   872 W Looper  : Drained
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: No service published for: ethernet
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:294)
+12-26 21:23:26.740  1003  1027 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 21:23:26.741  6405  6427 I CitraNative: [   9.718653] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 21:23:26.748  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.748  1544  1544 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1155 update screenHeightWithoutNaviBar to: 986
+12-26 21:23:26.749  1544  1544 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1161 update max height when insets changes
+12-26 21:23:26.753  1544  1544 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-26 21:23:26.754  6405  6427 I CitraNative: [   9.731538] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 21:23:26.755  1544  1731 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022081613, current: 2022081613
+12-26 21:23:26.759  1544  1544 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():61 onEnabledInputMethodEntriesChanged
+12-26 21:23:26.761  1115  1115 D b/254119092: DisplayController#onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw475dp w475dp h667dp 210dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 624, 986) mAppBounds=Rect(0, 0 - 624, 907) mMaxBounds=Rect(0, 0 - 624, 986) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.354 fontWeightAdjustment=0}
+12-26 21:23:26.765  1115  1115 E DisplayController: Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(624, 986), cutout=Rect(0, 0 - 0, 0), rotation=0}
+12-26 21:23:26.769  1115  1115 E DisplayController: (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(1224, 924), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1224, 924), insets=Rect(0, 32 - 0, 0), availableSize=Point(1224, 892), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 924, 1224), insets=Rect(0, 32 - 0, 0), availableSize=Point(924, 1192), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1224, 924), insets=Rect(0, 32 - 0, 0), availableSize=Point(1224, 892), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 924, 1224), insets=Rect(0, 32 - 0, 0), availableSize=Point(924, 1192), rotationHint=3}]
+12-26 21:23:26.771  1115  1115 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 624, 986), windowInsets=WindowInsets{
+12-26 21:23:26.771  1115  1115 D b/283944974:     statusBars=Insets{left=0, top=32, right=0, bottom=0} max=Insets{left=0, top=32, right=0, bottom=0} vis=true
+12-26 21:23:26.771  1115  1115 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=79} max=Insets{left=0, top=0, right=0, bottom=79} vis=true
+12-26 21:23:26.771  1115  1115 D b/283944974:     captionBar=null max=null vis=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     systemGestures=Insets{left=39, top=32, right=39, bottom=79} max=Insets{left=39, top=32, right=39, bottom=79} vis=true
+12-26 21:23:26.771  1115  1115 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=32, right=0, bottom=79} max=Insets{left=0, top=32, right=0, bottom=79} vis=true
+12-26 21:23:26.771  1115  1115 D b/283944974:     tappableElement=Insets{left=0, top=32, right=0, bottom=79} max=Insets{left=0, top=32, right=0, bottom=79} vis=true
+12-26 21:23:26.771  1115  1115 D b/283944974:     displayCutout=null max=null vis=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     windowDecor=null max=null vis=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     systemOverlays=null max=null vis=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     
+12-26 21:23:26.771  1115  1115 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+12-26 21:23:26.771  1115  1115 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1098, 0 - 1206, 32) rotation=0}
+12-26 21:23:26.771  1115  1115 D b/283944974:     displayShape=DisplayShape{ spec=-2047665221 displayWidth=320 displayHeight=640 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+12-26 21:23:26.771  1115  1115 D b/283944974:     suppressScrimTypes=navigationBars
+12-26 21:23:26.771  1115  1115 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+12-26 21:23:26.771  1115  1115 D b/283944974:     compatIgnoreVisibility=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     systemWindowInsetsConsumed=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     stableInsetsConsumed=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     displayCutoutConsumed=false
+12-26 21:23:26.771  1115  1115 D b/283944974:     }, density=1.3125}]
+12-26 21:23:26.774  6405  6427 I CitraNative: [   9.749921] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tiny Dungeon Tales: product code ''
+12-26 21:23:26.775  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.776  1544  1544 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0]
+12-26 21:23:26.776  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.777  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.777  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.778  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.778  1544  1544 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:23:26.778  1544  1544 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_materiallight_phone_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0_port
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: KeyboardDefManager$LoadKeyboardDefTask$1.onFailure():188 Task to load keyboard def was canceled.
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at mrp.s(PG:3)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at mrp.get(PG:4)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at mgr.Q(PG:1)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at mfu.V(PG:2)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at mtg.run(PG:4)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at android.os.Looper.loop(Looper.java:294)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 21:23:26.780  1544  1544 I KeyboardDefManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 21:23:26.781  1115  1115 W DisplayController: (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(624, 986), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 624, 986), insets=Rect(0, 32 - 0, 32), availableSize=Point(624, 922), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 986, 624), insets=Rect(0, 32 - 0, 32), availableSize=Point(986, 560), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 624, 986), insets=Rect(0, 32 - 0, 32), availableSize=Point(624, 922), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 986, 624), insets=Rect(0, 32 - 0, 32), availableSize=Point(986, 560), rotationHint=3}]
+12-26 21:23:26.790  1115  1843 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:23:26.792  1115  1843 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:23:26.799   839   839 D LockscreenSmartspaceController: Ended smartspace session for lockscreen
+12-26 21:23:26.801   839  1371 E KeyguardClockSwitch: No clock being shown
+12-26 21:23:26.805  1115  1843 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:23:26.806  1544  1731 I SP      : Registering content_cache.2022112214, url: https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022112214, current: 2022112214
+12-26 21:23:26.807  1115  1843 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:23:26.810  1115  1115 D b/260135164: updateIconAlphaForHome - setIconsAlpha(0), isTaskbarPresent: false
+12-26 21:23:26.816  1612  1671 I MediaProvider: Open with lower FS for /storage/emulated/0/Frosty/config/config.ini. Uid: 10084
+12-26 21:23:26.813  1115  1115 D b/254119092: mActivity onDeviceProfileChanged
+12-26 21:23:26.813  1115  1115 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-26 21:23:26.832   526   600 D SearchUiPerUserService: Removing callback for session Id=com.google.android.apps.nexuslauncher:ae641132-1498-43ab-a07c-427f4e499899,0 and callback=android.os.BinderProxy@2c5afb3
+12-26 21:23:26.832   526   599 D SearchUiPerUserService: Removing all callbacks for session Id=com.google.android.apps.nexuslauncher:ae641132-1498-43ab-a07c-427f4e499899,0 and 0 callbacks.
+12-26 21:23:26.834  1115  1152 I GridSizeMigrationUtil: Migration is needed. destDeviceState: DeviceGridState{mGridSizeString='5,5', mNumHotseat=5, mDeviceType=0, mDbFile=launcher.db}, srcDeviceState: DeviceGridState{mGridSizeString='6,5', mNumHotseat=6, mDeviceType=2, mDbFile=launcher_6_by_5.db}
+12-26 21:23:26.836   526  2362 D SearchUiPerUserService: Creating SearchSessionInfo for session Id=com.google.android.apps.nexuslauncher:4d4f5138-3662-4766-927d-ca3bd1d40fde,0
+12-26 21:23:26.839   526   599 D SearchUiPerUserService: Storing callback for session Id=com.google.android.apps.nexuslauncher:4d4f5138-3662-4766-927d-ca3bd1d40fde,0 and callback=android.os.BinderProxy@c995f86
+12-26 21:23:26.839  1634  1634 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[141151] extras=[Bundle[mParcelledData.dataSize=684]] sessionId=[com.google.android.apps.nexuslauncher:4d4f5138-3662-4766-927d-ca3bd1d40fde,0]
+12-26 21:23:26.842  1115  1151 D SearchTargetUtil:  query= size=1
+12-26 21:23:26.842  1115  1151 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName= extras=Bundle{icon_container_enabled=true,zero_state_all_apps_web_suggest_count=3,rank=1.0,key_ipc_start=189030,hide_subtitle=true,zero_state_qsb_web_suggest_count=10,}ParentID: null targetID: SESSION_INFO:0::zero_state_flags
+12-26 21:23:26.843  1115  1152 I GridSizeMigrationUtil: Migration is needed. destDeviceState: DeviceGridState{mGridSizeString='5,5', mNumHotseat=5, mDeviceType=0, mDbFile=launcher.db}, srcDeviceState: DeviceGridState{mGridSizeString='6,5', mNumHotseat=6, mDeviceType=2, mDbFile=launcher_6_by_5.db}
+12-26 21:23:26.844  1115  1115 D b/254119092: QuickstepLauncher#onDeviceProfileChanged
+12-26 21:23:26.844  1115  1115 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-26 21:23:26.851  1544  1557 I putmethod.latin: Background young concurrent copying GC freed 189288(9274KB) AllocSpace objects, 22(1144KB) LOS objects, 19% free, 17MB/22MB, paused 9.038ms,39us total 179.310ms
+12-26 21:23:26.852  1741  1741 I ImeTracker: com.google.android.googlequicksearchbox:search:c659ed00: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 21:23:26.852  1741  1741 I ImeTracker: com.google.android.googlequicksearchbox:search:c659ed00: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-26 21:23:26.854  1544  1559 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-26 21:23:26.854  1544  1559 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[2]
+12-26 21:23:26.858  1115  1151 I ImeTracker: com.google.android.apps.nexuslauncher:ae79724f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 21:23:26.859  1115  1151 I ImeTracker: com.google.android.apps.nexuslauncher:ae79724f: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-26 21:23:26.861  1741  1741 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b869f05
+12-26 21:23:26.862   526  2375 D CoreBackPreview: Window{d737fd0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+12-26 21:23:26.864   526   599 W InputManager-JNI: Input channel object 'd737fd0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-26 21:23:26.878  1115  1115 D b/254119092: DisplayInfoChangeListener#CHANGE_ACTIVE_SCREEN|CHANGE_SUPPORTED_BOUNDS
+12-26 21:23:26.878  1115  1115 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-26 21:23:26.884  1741  1741 I ImeTracker: com.google.android.googlequicksearchbox:search:40a169fd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 21:23:26.884  1741  1741 I ImeTracker: com.google.android.googlequicksearchbox:search:40a169fd: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-26 21:23:26.894  1115  1115 D b/260135164: updateIconAlphaForHome - setIconsAlpha(0), isTaskbarPresent: false
+12-26 21:23:26.896   526  2375 D CoreBackPreview: Window{beb8fe0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@452e7f1, mPriority=0, mIsAnimationCallback=false}
+12-26 21:23:26.899  1115  1152 D GridSizeMigrationUtil: Start migration:
+12-26 21:23:26.899  1115  1152 D GridSizeMigrationUtil:  Source Device:[]
+12-26 21:23:26.899  1115  1152 D GridSizeMigrationUtil:  Target Device:[]
+12-26 21:23:26.899  1115  1152 D GridSizeMigrationUtil:  Removing Items:[]
+12-26 21:23:26.899  1115  1152 D GridSizeMigrationUtil:  Adding Workspace Items:[]
+12-26 21:23:26.899  1115  1152 D GridSizeMigrationUtil:  Adding Hotseat Items:[]
+12-26 21:23:26.904   526  2375 D CoreBackPreview: Window{1abcd49 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f5e5fd6, mPriority=0, mIsAnimationCallback=false}
+12-26 21:23:26.907   839   839 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@a015491
+12-26 21:23:26.908   839   839 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@a015491
+12-26 21:23:26.914  1544  1731 I SP      : Syncing emoticon_content_description (2022081613) with slices: [7a635888cb828dfa2fc744b7b9b50f04], metadata: false
+12-26 21:23:26.914  1741  1741 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@44d32f
+12-26 21:23:26.914   526  2375 D CoreBackPreview: Window{beb8fe0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+12-26 21:23:26.914   839   839 D LockscreenSmartspaceController: Starting smartspace session for lockscreen
+12-26 21:23:26.914   526  2375 W InputManager-JNI: Input channel object 'beb8fe0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-26 21:23:26.918  1544  1622 I KeyboardDefManager: KeyboardDefManager.lambda$loadKeyboardDef$2():382 parsing keyboard def from xml failed or task was canceled.
+12-26 21:23:26.922  1634  1859 I AiAiEcho: Predicting[0]: 
+12-26 21:23:26.922  1634  1859 I AiAiEcho: EchoTargets: 
+12-26 21:23:26.922  1634  1859 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:23:26.922  1634  1859 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:23:26.922  1634  1859 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 21:23:26.925  1634  1859 I AiAiEcho: Predicting[0]: 
+12-26 21:23:26.928  1634  1859 I AiAiEcho: EchoTargets: 
+12-26 21:23:26.928  1634  1859 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:23:26.928  1634  1859 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:23:26.928  1634  1859 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 21:23:26.931  1544  1731 I SP      : Syncing content_cache (2022112214) with slices: [e9a5a2de48a4f8b9a658b411bcfb375d, 8722425f4121ffdea802b1066df73991, fa1da98da1212aad6fb9a8efaff48148], metadata: true
+12-26 21:23:26.935  1115  1152 V GridSizeMigrationUtil: Workspace migration completed in 38
+12-26 21:23:26.935  1115  1152 D LoaderTask: loadWorkspace: loading default favorites
+12-26 21:23:26.939   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:23:26.939   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:23:26.940   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:23:26.941   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:23:26.941   839   839 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-26 21:23:26.943  1634  1859 I AiAiEcho: Predicting[0]: 
+12-26 21:23:26.943  1634  1859 I AiAiEcho: EchoTargets: 
+12-26 21:23:26.943  1634  1859 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:23:26.944  1634  1859 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:23:26.945  1634  1859 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 21:23:27.006  1115  1843 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:23:27.019  1115  1843 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:23:27.020   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:23:27.020   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:23:27.020   839   839 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:23:27.072  1115  1152 D LoaderTask: loadWorkspace
+12-26 21:23:27.072  1115  1152 D LoaderTask: Cancelled
+12-26 21:23:27.080  1544  1557 I putmethod.latin: Background concurrent copying GC freed 367175(10MB) AllocSpace objects, 9(400KB) LOS objects, 49% free, 11MB/22MB, paused 24us,19us total 130.312ms
+12-26 21:23:27.081  1115  1152 D LoaderTask: loadWorkspace: loading default favorites
+12-26 21:23:27.085  1544  1559 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-26 21:23:27.085  1544  1559 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[2]
+12-26 21:23:27.086  1544  1559 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-26 21:23:27.091  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}
+12-26 21:23:27.099  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}
+12-26 21:23:27.103  1544  1731 I SP      : Sync for emoticon_content_description succeeded in 191 ms: no changes
+12-26 21:23:27.103  1544  1731 I SP      : Sync for content_cache succeeded in 191 ms: no changes
+12-26 21:23:27.104  1544  1731 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 21:23:27.105  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.camera2/com.android.camera.CameraLauncher}
+12-26 21:23:27.105  1544  1731 I SP      : GC for 'content_cache' (10) with ttl of 0 ms took 1 ms (0/1/0)
+12-26 21:23:27.108  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}
+12-26 21:23:27.116  1115  1152 D LoaderTask: loadWorkspace
+12-26 21:23:27.116  1115  1152 D LoaderTask: sanitizeData
+12-26 21:23:27.117  1115  1152 D LoaderTask: bindWorkspace
+12-26 21:23:27.120  1634  1859 I AiAiEcho: AppPredictionInputConnectorImpl#createPredictionSession
+12-26 21:23:27.132  1634  1859 I AiAiEcho: AppPredictionInputConnectorImpl#createPredictionSession
+12-26 21:23:27.142   526   600 W ProcessStats: Tracking association SourceState{2b3a992 com.google.android.gms.persistent/10131 BFgs #13031} whose proc state 4 is better than process ProcessState{86cae9b com.google.android.gms/10131 pkg=com.google.android.gms} proc state 9 (1660 skipped)
+12-26 21:23:27.145  1634  1972 I AiAiStatsd: Successfully logged feature enablement for ECHO_ALL_APPS.
+12-26 21:23:27.145  1115  1152 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-26 21:23:27.145  1115  1152 D LoaderTask: step 1 complete
+12-26 21:23:27.148  6405  6427 I CitraNative: [  10.125853] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Bubble Parade: product code ''
+12-26 21:23:27.159  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity}
+12-26 21:23:27.159  1634  1859 I AiAiEcho: AppPredictionInputConnectorImpl#createPredictionSession
+12-26 21:23:27.161   526  2930 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-26 21:23:27.161   526  2930 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-26 21:23:27.161  1634  1972 I AiAiStatsd: Successfully logged feature enablement for HYBRID_HOTSEAT.
+12-26 21:23:27.162  6405  6427 I CitraNative: [  10.139398] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 21:23:27.167  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}
+12-26 21:23:27.169  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}
+12-26 21:23:27.172  1634  1859 I AiAiEcho: Predicting[0]: 
+12-26 21:23:27.172  1634  1859 I AiAiEcho: EchoTargets: 
+12-26 21:23:27.172  1634  1859 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:23:27.172  1634  1859 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:23:27.173  1634  1859 I AiAiEcho: Predicting[0]: 
+12-26 21:23:27.173  1634  1859 I AiAiEcho: EchoTargets: 
+12-26 21:23:27.173  1634  1859 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:23:27.173  1634  1859 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:23:27.173   526  3653 D ActivityManager: sync unfroze 2478 com.google.android.apps.wallpaper for 7
+12-26 21:23:27.180   526  3653 D CoreBackPreview: Window{b58df8 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b9890d3, mPriority=0, mIsAnimationCallback=false}
+12-26 21:23:27.181  6405  6427 I CitraNative: [  10.158512] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Meadow Days: product code ''
+12-26 21:23:27.183  1634  1859 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 21:23:27.184  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}
+12-26 21:23:27.186  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}
+12-26 21:23:27.189  1634  1859 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-26 21:23:27.191  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}
+12-26 21:23:27.195  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.VoiceSearchActivity}
+12-26 21:23:27.196  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}
+12-26 21:23:27.198  1115  1843 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:23:27.201  1115  1843 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:23:27.203  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.stk/com.android.stk.StkMain}
+12-26 21:23:27.206  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.documentsui/com.android.documentsui.LauncherActivity}
+12-26 21:23:27.209  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+12-26 21:23:27.212  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.contacts/com.android.contacts.activities.PeopleActivity}
+12-26 21:23:27.214  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}
+12-26 21:23:27.215  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}
+12-26 21:23:27.217  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}
+12-26 21:23:27.219  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}
+12-26 21:23:27.224  6405  6427 E CitraNative: [  10.201791] Frontend <Error> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_error:23: [Shelf] The live bubble failed at start: switched off
+12-26 21:23:27.226  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.camera2/com.android.camera.CameraLauncher}
+12-26 21:23:27.227  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.settings/com.android.settings.Settings}
+12-26 21:23:27.229  1115  1152 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}
+12-26 21:23:27.231  1115  1152 D LoaderTask: loadAllApps
+12-26 21:23:27.231  1115  1152 D LoaderTask: bindAllApps
+12-26 21:23:27.236  1115  1152 D LoaderTask: update icon cache
+12-26 21:23:27.236  1115  1152 D LoaderTask: save shortcuts in icon cache
+12-26 21:23:27.236  1115  1152 D LoaderTask: step 2 complete
+12-26 21:23:27.238  1115  1152 D LoaderTask: loadDeepShortcuts
+12-26 21:23:27.239  1115  1152 D LoaderTask: bindDeepShortcuts
+12-26 21:23:27.239  1115  1152 D LoaderTask: save deep shortcuts in icon cache
+12-26 21:23:27.240  1115  1152 D LoaderTask: step 3 complete
+12-26 21:23:27.345  1115  1152 D LoaderTask: load widgets
+12-26 21:23:27.348  1115  1152 D LoaderTask: bindWidgets
+12-26 21:23:27.348  1115  1152 D LoaderTask: save widgets in icon cache
+12-26 21:23:27.354  1115  1152 D LoaderTask: finish icon update
+12-26 21:23:27.355  1115  1152 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+12-26 21:23:27.359   526  2930 I WindowManager: finishDrawing of relaunch: Window{b58df8 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity} 697ms
+12-26 21:23:27.364   839   872 V WindowManagerShell: onTransitionReady android.os.BinderProxy@ca0c6d: {id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@ceb7f72} leash=Surface(name=WindowToken{567f685 type=2024 android.os.BinderProxy@9e4fffc})/@0x1f1c24b sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5462fc3} leash=Surface(name=WindowToken{5a2bb6d type=2000 android.os.BinderProxy@834e997})/@0xe24c428 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@541f040} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5c6fb79} leash=Surface(name=Task=9)/@0x85be541 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@eee20be} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@a52051f} leash=Surface(name=DefaultTaskDisplayArea)/@0x409ae6 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@775d06c} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xe983827 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=624x986 ROTATION_0})/@0xd15fad4}]}
+12-26 21:23:27.364   839   872 V WindowManagerShell: Playing animation for (#16)android.os.BinderProxy@ca0c6d@0
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@550f66
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@dccd2a7
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@c8ec354
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@f44f2fd
+12-26 21:23:27.364   839   872 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@f12bbf2
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@f69f243
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@abec0c0
+12-26 21:23:27.364   839   872 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@c1484b5
+12-26 21:23:27.364   839   872 V WindowManagerShell: start default transition animation, info = {id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@ceb7f72} leash=Surface(name=WindowToken{567f685 type=2024 android.os.BinderProxy@9e4fffc})/@0x1f1c24b sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5462fc3} leash=Surface(name=WindowToken{5a2bb6d type=2000 android.os.BinderProxy@834e997})/@0xe24c428 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@541f040} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5c6fb79} leash=Surface(name=Task=9)/@0x85be541 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@eee20be} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@a52051f} leash=Surface(name=DefaultTaskDisplayArea)/@0x409ae6 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@775d06c} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xe983827 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=624x986 ROTATION_0})/@0xd15fad4}]}
+12-26 21:23:27.364   839   872 V WindowManagerShell: Display is changing, resolve the animation hint.
+12-26 21:23:27.368   526   543 V WindowManager: Sent Transition #16 createdAt=12-26 21:23:26.630 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = Rect(0, 0 - 624, 986), endAbsBounds = Rect(0, 0 - 624, 986), startRotation = -1, endRotation = -1, physicalDisplayChanged = false } }
+12-26 21:23:27.368   526   543 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-26 21:23:27.368   526   543 V WindowManager:     info={id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{1f201f1 Display{#0 state=ON size=624x986 ROTATION_0}}} leash=Surface(name=WindowToken{567f685 type=2024 android.os.BinderProxy@9e4fffc})/@0x365af5e sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{1f201f1 Display{#0 state=ON size=624x986 ROTATION_0}}} leash=Surface(name=WindowToken{5a2bb6d type=2000 android.os.BinderProxy@834e997})/@0x4828aac sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{RemoteToken{479bdd5 Task{9ed6cc #9 type=standard A=10192:io.github.jvisawesome.frosty3d}}} m=CHANGE f=NONE p=WCT{RemoteToken{1cbdc57 DefaultTaskDisplayArea@182778697}} leash=Surface(name=Task=9)/@0x4bc7bbf sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{RemoteToken{1cbdc57 DefaultTaskDisplayArea@182778697}} m=CHANGE f=NONE p=WCT{RemoteToken{1f201f1 Display{#0 state=ON size=624x986 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x4ac08e8 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{RemoteToken{1f201f1 Display{#0 state=ON size=624x986 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xf701684 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0}]}
+12-26 21:23:27.369   839   872 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@c1484b5
+12-26 21:23:27.374   839   872 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#16)android.os.BinderProxy@ca0c6d@0
+12-26 21:23:27.379   526   543 V WindowManager: Finish Transition #16: created at 12-26 21:23:26.630 collect-started=0.027ms request-sent=0.055ms started=58.953ms ready=60.187ms sent=732.493ms finished=745.296ms
