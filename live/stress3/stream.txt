@@ -1,0 +1,417 @@
+HeightWithoutNaviBar to: 986
+12-26 21:08:53.219  1530  1530 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1161 update max height when insets changes
+12-26 21:08:53.226   520   549 D ActivityManager: sync unfroze 2630 com.android.chrome for 3
+12-26 21:08:53.229  1530  1530 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-26 21:08:53.231  5577  5682 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.droidguard.DroidGuardGcmTaskService finished executing. cause:7 result: 1 elapsed_millis: 143 uptime_millis: 143 exec_start_elapsed_seconds: 179 [CONTEXT service_id=218 ]
+12-26 21:08:53.233  1530  1677 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022081613, current: 2022081613
+12-26 21:08:53.234   834   867 W Looper  : Drained
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: No service published for: ethernet
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:294)
+12-26 21:08:53.238   997  1018 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 21:08:53.239  1530  1530 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():61 onEnabledInputMethodEntriesChanged
+12-26 21:08:53.241  1530  1677 I SP      : Registering content_cache.2022112214, url: https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022112214, current: 2022112214
+12-26 21:08:53.246   520   549 D ActivityManager: sync unfroze 1645 com.google.android.apps.youtube.music for 3
+12-26 21:08:53.249  1530  1530 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:08:53.250  1530  1530 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0]
+12-26 21:08:53.251  1530  1530 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:08:53.251  1530  1530 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:08:53.251  1530  1530 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:08:53.251  1530  1530 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:08:53.251  1530  1530 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:475
+12-26 21:08:53.252  1530  1530 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_materiallight_phone_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0_port
+12-26 21:08:53.259   520   542 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 320 x 640, modeId 1, renderFrameRate 60.000004, defaultModeId 1, supportedModes [{id=1, width=320, height=640, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 160, 160.0 x 160.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-2047665221 displayWidth=320 displayHeight=640 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-26 21:08:53.260   335  6508 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10156 0}
+12-26 21:08:53.261   335  6510 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-26 21:08:53.262   335  6510 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x72b30b8625b0
+12-26 21:08:53.262   335  6510 I resolv  : doQuery: rcode=0, ancount=8, return value=169
+12-26 21:08:53.262   834   904 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: KeyboardDefManager$LoadKeyboardDefTask$1.onFailure():188 Task to load keyboard def was canceled.
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at mrp.s(PG:3)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at mrp.get(PG:4)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at mgr.Q(PG:1)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at mfu.V(PG:2)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at mtg.run(PG:4)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at android.os.Looper.loop(Looper.java:294)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 21:08:53.265  1530  1530 I KeyboardDefManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 21:08:53.269  1081  1081 D b/254119092: TaskbarManager#mComponentCallbacks.onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw475dp w475dp h667dp 210dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 624, 986) mAppBounds=Rect(0, 0 - 624, 907) mMaxBounds=Rect(0, 0 - 624, 986) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.347 fontWeightAdjustment=0}
+12-26 21:08:53.269  1081  1081 D b/254119092: mActivity and mContext agree taskbarIsPresent=true
+12-26 21:08:53.269  1081  1081 D b/254119092: ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_LAYOUT, CONFIG_SMALLEST_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+12-26 21:08:53.269  1081  1081 D b/254119092: mActivity and mContext agree taskbarIsPresent=true
+12-26 21:08:53.274  1081  1790 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:08:53.278   335  6509 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-26 21:08:53.278   335  6509 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x72b3eb866510
+12-26 21:08:53.278   335  6509 I resolv  : doQuery: rcode=0, ancount=8, return value=265
+12-26 21:08:53.279  5577  5577 I Fido    : [AuthenticatorChimeraService] Unregistered the broadcast receiver [CONTEXT service_id=287 ]
+12-26 21:08:53.280  1081  1790 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:08:53.283   834   834 D LockscreenSmartspaceController: Ended smartspace session for lockscreen
+12-26 21:08:53.292   520  1880 D BiometricService: canAuthenticate: User=0, Caller=0, Authenticators=255
+12-26 21:08:53.295  1081  1081 D b/254119092: DisplayController#onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw475dp w475dp h667dp 210dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 624, 986) mAppBounds=Rect(0, 0 - 624, 907) mMaxBounds=Rect(0, 0 - 624, 986) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.347 fontWeightAdjustment=0}
+12-26 21:08:53.295   520  1880 D BiometricService/PreAuthInfo: Package: com.google.android.gms Sensor ID: 4 Modality: 8 Status: 7
+12-26 21:08:53.299   520  1880 D BiometricService/PreAuthInfo: Package: com.google.android.gms Sensor ID: 0 Modality: 2 Status: 7
+12-26 21:08:53.300   520  1880 D BiometricService/PreAuthInfo: getCanAuthenticateInternal Modality: 8 AuthenticatorStatus: 7
+12-26 21:08:53.301  3980  3980 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b49f4da
+12-26 21:08:53.302   520  1880 D AuthService: canAuthenticate, userId: 0, callingUserId: 0, authenticators: 255, result: 11
+12-26 21:08:53.303  1081  1081 E DisplayController: Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(624, 986), cutout=Rect(0, 0 - 0, 0), rotation=0}
+12-26 21:08:53.305   520  2272 D CoreBackPreview: Window{14edd66 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback null
+12-26 21:08:53.306  1081  1081 E DisplayController: (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(1224, 924), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1224, 924), insets=Rect(0, 32 - 0, 0), availableSize=Point(1224, 892), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 924, 1224), insets=Rect(0, 32 - 0, 0), availableSize=Point(924, 1192), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1224, 924), insets=Rect(0, 32 - 0, 0), availableSize=Point(1224, 892), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 924, 1224), insets=Rect(0, 32 - 0, 0), availableSize=Point(924, 1192), rotationHint=3}]
+12-26 21:08:53.306   520  2403 W InputManager-JNI: Input channel object '14edd66 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 21:08:53.307   834  1356 E KeyguardClockSwitch: No clock being shown
+12-26 21:08:53.315  1081  1081 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 624, 986), windowInsets=WindowInsets{
+12-26 21:08:53.315  1081  1081 D b/283944974:     statusBars=Insets{left=0, top=32, right=0, bottom=0} max=Insets{left=0, top=32, right=0, bottom=0} vis=true
+12-26 21:08:53.315  1081  1081 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=79} max=Insets{left=0, top=0, right=0, bottom=79} vis=true
+12-26 21:08:53.315  1081  1081 D b/283944974:     captionBar=null max=null vis=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     systemGestures=Insets{left=39, top=32, right=39, bottom=79} max=Insets{left=39, top=32, right=39, bottom=79} vis=true
+12-26 21:08:53.315  1081  1081 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=32, right=0, bottom=79} max=Insets{left=0, top=32, right=0, bottom=79} vis=true
+12-26 21:08:53.315  1081  1081 D b/283944974:     tappableElement=Insets{left=0, top=32, right=0, bottom=79} max=Insets{left=0, top=32, right=0, bottom=79} vis=true
+12-26 21:08:53.315  1081  1081 D b/283944974:     displayCutout=null max=null vis=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     windowDecor=null max=null vis=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     systemOverlays=null max=null vis=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     
+12-26 21:08:53.315  1081  1081 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+12-26 21:08:53.315  1081  1081 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1098, 0 - 1206, 32) rotation=0}
+12-26 21:08:53.315  1081  1081 D b/283944974:     displayShape=DisplayShape{ spec=-2047665221 displayWidth=320 displayHeight=640 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+12-26 21:08:53.315  1081  1081 D b/283944974:     suppressScrimTypes=navigationBars
+12-26 21:08:53.315  1081  1081 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+12-26 21:08:53.315  1081  1081 D b/283944974:     compatIgnoreVisibility=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     systemWindowInsetsConsumed=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     stableInsetsConsumed=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     displayCutoutConsumed=false
+12-26 21:08:53.315  1081  1081 D b/283944974:     }, density=1.3125}]
+12-26 21:08:53.316  1081  1081 W DisplayController: (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(624, 986), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 624, 986), insets=Rect(0, 32 - 0, 32), availableSize=Point(624, 922), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 986, 624), insets=Rect(0, 32 - 0, 32), availableSize=Point(986, 560), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 624, 986), insets=Rect(0, 32 - 0, 32), availableSize=Point(624, 922), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 986, 624), insets=Rect(0, 32 - 0, 32), availableSize=Point(986, 560), rotationHint=3}]
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: abqx: zvm: Precondition check failed.
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at yyi.r(PG:5)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at yyi.b(PG:2)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at abqp.d(PG:4)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at agsb.c(PG:63)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at agsb.j(PG:38)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at agsb.d(PG:3)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at smg.run(PG:2)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at snu.run(PG:5)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at abpb.e(PG:5)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at zhp.f(PG:1)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at zhp.e(PG:1)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at zgl.run(PG:19)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at aosb.run(PG:3)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at yxr.run(PG:11)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: Caused by: efc
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	at zgl.run(PG:13)
+12-26 21:08:53.327  1645  2696 W YouTubeMusic: 	... 5 more
+12-26 21:08:53.331  1081  1790 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:08:53.334  3980  6452 D BufferPoolAccessor2.0: bufferpool2 0x7d3df1ebf4a8 : 5(163840 size) total buffers - 4(131072 size) used buffers - 762/767 (recycle/alloc) - 6/1524 (fetch/transfer)
+12-26 21:08:53.334   520   542 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-26 21:08:53.335   478  6453 D BufferPoolAccessor2.0: bufferpool2 0x7d1c92fccc28 : 4(131072 size) total buffers - 1(32768 size) used buffers - 757/761 (recycle/alloc) - 5/759 (fetch/transfer)
+12-26 21:08:53.337  1081  1790 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:08:53.342   520  2403 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.344   520  2403 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.344  1530  1677 I SP      : Syncing emoticon_content_description (2022081613) with slices: [7a635888cb828dfa2fc744b7b9b50f04], metadata: false
+12-26 21:08:53.350  1081  1790 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 21:08:53.356  1081  1790 E FrameEvents: updateAcquireFence: Did not find frame.
+12-26 21:08:53.357   520  2403 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.357   520  2403 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.376  5577  5682 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 200299]
+12-26 21:08:53.380  1081  1081 D b/260135164: updateIconAlphaForHome - setIconsAlpha(0), isTaskbarPresent: false
+12-26 21:08:53.380  1081  1081 D b/254119092: mActivity onDeviceProfileChanged
+12-26 21:08:53.380  1081  1081 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-26 21:08:53.382   335  6517 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-26 21:08:53.387   335  6519 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-26 21:08:53.387   335  6519 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x72b30b860fb0
+12-26 21:08:53.387   335  6519 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-26 21:08:53.388  1684  1744 W A       : Detected orientation mismatch: DisplayMetrics{density=1.3125, width=624, height=907, scaledDensity=1.3125, xdpi=160.0, ydpi=160.0} config: {1.0 310mcc260mnc [en_US] ldltr sw704dp w933dp h619dp 210dpi lrg land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1224, 924) mAppBounds=Rect(0, 0 - 1224, 845) mMaxBounds=Rect(0, 0 - 1224, 924) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.9 fontWeightAdjustment=0}
+12-26 21:08:53.393   335  6518 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-26 21:08:53.393   335  6518 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x72b3eb867850
+12-26 21:08:53.393   335  6518 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-26 21:08:53.394   520  2403 D SearchUiPerUserService: Removing callback for session Id=com.google.android.apps.nexuslauncher:2d667860-8f0e-4032-bd5c-ccbd44c0414f,0 and callback=android.os.BinderProxy@4d13640
+12-26 21:08:53.396   520  2377 D SearchUiPerUserService: Removing all callbacks for session Id=com.google.android.apps.nexuslauncher:2d667860-8f0e-4032-bd5c-ccbd44c0414f,0 and 0 callbacks.
+12-26 21:08:53.396  2808  3466 D TrafficStats: tagSocket(79) with statsTag=0x1803, statsUid=10131
+12-26 21:08:53.397   520  2691 D SearchUiPerUserService: Creating SearchSessionInfo for session Id=com.google.android.apps.nexuslauncher:c3ee92e8-f1b3-427f-968e-8ce188e375e4,0
+12-26 21:08:53.398  1590  1590 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[141151] extras=[Bundle[mParcelledData.dataSize=684]] sessionId=[com.google.android.apps.nexuslauncher:c3ee92e8-f1b3-427f-968e-8ce188e375e4,0]
+12-26 21:08:53.404   520  1880 D SearchUiPerUserService: Storing callback for session Id=com.google.android.apps.nexuslauncher:c3ee92e8-f1b3-427f-968e-8ce188e375e4,0 and callback=android.os.BinderProxy@732d5a
+12-26 21:08:53.404  5628  5734 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-26 21:08:53.406  1081  1116 D SearchTargetUtil:  query= size=1
+12-26 21:08:53.406  1081  1116 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName= extras=Bundle{icon_container_enabled=true,zero_state_all_apps_web_suggest_count=3,rank=1.0,key_ipc_start=180328,hide_subtitle=true,zero_state_qsb_web_suggest_count=10,}ParentID: null targetID: SESSION_INFO:0::zero_state_flags
+12-26 21:08:53.407   520   593 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.407   520   593 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.410   520  2691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.410   520  2691 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.411   520  2371 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.411   520  2371 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.412   520  1880 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.412   520  1880 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.414   520  2701 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.414   520  2701 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.415   520   823 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.415   520   823 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.416   520  2701 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.416   520  2701 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.416   520   823 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.417   520   823 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.417   520  2371 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.418   520  2371 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.418   520  2701 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.419   520  2701 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.420   520  2371 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.420   520  2371 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.422  5628  5711 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-26 21:08:53.423  5628  5711 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-26 21:08:53.434  1598  1680 I MediaProvider: Open with lower FS for /storage/emulated/0/Frosty/config/config.ini. Uid: 10084
+12-26 21:08:53.448  1081  1081 D b/254119092: QuickstepLauncher#onDeviceProfileChanged
+12-26 21:08:53.448  1081  1081 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-26 21:08:53.448  1684  1768 W A       : Detected orientation mismatch: DisplayMetrics{density=1.3125, width=624, height=907, scaledDensity=1.3125, xdpi=160.0, ydpi=160.0} config: {1.0 310mcc260mnc [en_US] ldltr sw704dp w933dp h619dp 210dpi lrg land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1224, 924) mAppBounds=Rect(0, 0 - 1224, 845) mMaxBounds=Rect(0, 0 - 1224, 924) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.9 fontWeightAdjustment=0}
+12-26 21:08:53.450  1684  1684 I ImeTracker: com.google.android.googlequicksearchbox:search:aad613a7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 21:08:53.450  1684  1684 I ImeTracker: com.google.android.googlequicksearchbox:search:aad613a7: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-26 21:08:53.461  1530  1628 I KeyboardDefManager: KeyboardDefManager.lambda$loadKeyboardDef$2():382 parsing keyboard def from xml failed or task was canceled.
+12-26 21:08:53.464  5628  5711 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.inappreach#com.google.android.gms, using defaults.
+12-26 21:08:53.467  1081  1116 I ImeTracker: com.google.android.apps.nexuslauncher:4d98ae39: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 21:08:53.467  1081  1116 I ImeTracker: com.google.android.apps.nexuslauncher:4d98ae39: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-26 21:08:53.472   834   834 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@7f9ae72
+12-26 21:08:53.476  1684  1684 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ee5a8ab
+12-26 21:08:53.476   520   593 D CoreBackPreview: Window{d080503 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+12-26 21:08:53.477   520   593 W InputManager-JNI: Input channel object 'd080503 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-26 21:08:53.498   834   834 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@7f9ae72
+12-26 21:08:53.501  1081  1081 D b/254119092: DisplayInfoChangeListener#CHANGE_ACTIVE_SCREEN|CHANGE_SUPPORTED_BOUNDS
+12-26 21:08:53.501  1081  1081 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-26 21:08:53.505  5577  6515 I FontLog : Updating from directory version 0 to 25 from disk [CONTEXT service_id=132 ]
+12-26 21:08:53.511   834   834 D LockscreenSmartspaceController: Starting smartspace session for lockscreen
+12-26 21:08:53.512  1590  1927 I AiAiEcho: Predicting[0]: 
+12-26 21:08:53.512  1590  1927 I AiAiEcho: EchoTargets: 
+12-26 21:08:53.512  1590  1927 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:08:53.512  1590  1927 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:08:53.516  1590  1927 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 21:08:53.517  1590  1927 I AiAiEcho: Predicting[0]: 
+12-26 21:08:53.517  1590  1927 I AiAiEcho: EchoTargets: 
+12-26 21:08:53.517  1590  1927 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:08:53.517  1590  1927 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:08:53.519  1684  1684 I ImeTracker: com.google.android.googlequicksearchbox:search:dcd8db0a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 21:08:53.519  1684  1684 I ImeTracker: com.google.android.googlequicksearchbox:search:dcd8db0a: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-26 21:08:53.519  1590  1927 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 21:08:53.527  5628  5782 I Icing   : MaintenanceDriver: Registering all GCM Tasks.
+12-26 21:08:53.539   520  1880 D CoreBackPreview: Window{5272544 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@12bf347, mPriority=0, mIsAnimationCallback=false}
+12-26 21:08:53.544  1530  1547 I putmethod.latin: Background young concurrent copying GC freed 164649(5442KB) AllocSpace objects, 4(208KB) LOS objects, 15% free, 16MB/19MB, paused 11.815ms,32us total 126.106ms
+12-26 21:08:53.546   520   598 D CoreBackPreview: Window{fa0b6b u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3c06774, mPriority=0, mIsAnimationCallback=false}
+12-26 21:08:53.549   520  2371 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.549   520  2371 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.549  1684  1684 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@34c9981
+12-26 21:08:53.553   520  2701 W InputManager-JNI: Input channel object '5272544 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-26 21:08:53.561   520  2377 W WindowManager: Failed looking up window session=Session{b99e8d7 1684:u0a10132} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-26 21:08:53.561   520  2377 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.google.android.googlequicksearchbox
+12-26 21:08:53.563  5577  5803 I FontLog : Using directory in FlatBuffer format [CONTEXT service_id=132 ]
+12-26 21:08:53.574   520  2414 I RemoteProvisionSysSvc: getRegistration(android.hardware.security.keymint.IRemotelyProvisionedComponent/default)
+12-26 21:08:53.597  5628  5711 I NewModuleOp: Enable component: com.google.android.gms.languageprofile.GcmReceiverService [CONTEXT service_id=167 ]
+12-26 21:08:53.598   520  2371 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.598   520  2371 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.599  5628  5711 I NewModuleOp: Enable component: com.google.android.gms.languageprofile.GcmTaskService [CONTEXT service_id=167 ]
+12-26 21:08:53.600   520   593 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.600   520   593 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.601  5628  5711 I NewModuleOp: Schedule LanguageProfileGcmTaskChimeraService tasks. [CONTEXT service_id=167 ]
+12-26 21:08:53.601  5628  5711 I LPGcmTaskChimeraService: Scheduling sync task. [CONTEXT service_id=167 ]
+12-26 21:08:53.603  5628  5711 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-26 21:08:53.605  5628  5711 I GmsSyncPolicyEngine: Periodic sync 6 disabled
+12-26 21:08:53.606   520  2414 D ActivityManager: sync unfroze 3668 com.google.android.rkpdapp for 6
+12-26 21:08:53.610  1530  1677 I SP      : Syncing content_cache (2022112214) with slices: [e9a5a2de48a4f8b9a658b411bcfb375d, 8722425f4121ffdea802b1066df73991, fa1da98da1212aad6fb9a8efaff48148], metadata: true
+12-26 21:08:53.613  1081  1119 I GridSizeMigrationUtil: Migration is needed. destDeviceState: DeviceGridState{mGridSizeString='5,5', mNumHotseat=5, mDeviceType=0, mDbFile=launcher.db}, srcDeviceState: DeviceGridState{mGridSizeString='6,5', mNumHotseat=6, mDeviceType=2, mDbFile=launcher_6_by_5.db}
+12-26 21:08:53.615  1081  1119 I GridSizeMigrationUtil: Migration is needed. destDeviceState: DeviceGridState{mGridSizeString='5,5', mNumHotseat=5, mDeviceType=0, mDbFile=launcher.db}, srcDeviceState: DeviceGridState{mGridSizeString='6,5', mNumHotseat=6, mDeviceType=2, mDbFile=launcher_6_by_5.db}
+12-26 21:08:53.623   520   520 I RegistrationProxy: onServiceConnected: com.android.rkpdapp.service.RemoteProvisioningService
+12-26 21:08:53.624   834   834 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:08:53.624   834   834 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:08:53.626   834   834 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:08:53.627   834   834 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:08:53.629   834   834 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-26 21:08:53.632  5628  5734 I GmsDebugLogger: [73] 1801
+12-26 21:08:53.636  5577  6445 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 180 [CONTEXT service_id=218 ]
+12-26 21:08:53.645  1590  1927 I AiAiEcho: Predicting[0]: 
+12-26 21:08:53.646  1590  1927 I AiAiEcho: EchoTargets: 
+12-26 21:08:53.646  1590  1927 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 21:08:53.646  1590  1927 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 21:08:53.849     0     0 I servicemanager: Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-26 21:08:53.654   520  2414 I RegistrationProxy: IGetRegistrationCallback.onSuccess
+12-26 21:08:53.662   834   834 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-26 21:08:53.672  1590  1927 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 21:08:53.674  5628  5734 W ZappDownloader: No successful module downloads for requested features [].
+12-26 21:08:53.675  5628  5734 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-26 21:08:53.690   520  2701 I RemoteProvisionSysSvc: Fetching key 10131 for client 40805463
+12-26 21:08:53.690   520  2701 I RegistrationProxy: getKeyAsync operation started with callback 24685380
+12-26 21:08:53.690  3668  3762 I RkpdRegistrationBinder: Key requested for : android.hardware.security.keymint.IRemotelyProvisionedComponent/default, clientUid: 1017, keyId: 10131, callback: 123337071
+12-26 21:08:53.691  3668  3762 I RkpdRegistrationBinder: Key successfully assigned to client
+12-26 21:08:53.696   520   520 I RemoteProvisionSysSvc: Successfully fetched key for client 40805463
+12-26 21:08:53.702   520  1880 D BiometricService: Sensor ID(4), oemStrength: 15, updatedStrength: 15, modality 8, state: 0, cookie: 0, sensorId 4, hasEnrollments: false cannot participate in Keystore operations
+12-26 21:08:53.702   520  1880 D BiometricService: Sensor ID(0), oemStrength: 15, updatedStrength: 15, modality 2, state: 0, cookie: 0, sensorId 0, hasEnrollments: false cannot participate in Keystore operations
+12-26 21:08:53.720  5628  5734 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43201] seconds from now (1798319333719) [CONTEXT service_id=264 ]
+12-26 21:08:53.728  5628  5734 I ChimeraConfigService: Scheduling checkin every 43201 seconds, with flex of 21600 seconds [CONTEXT service_id=264 ]
+12-26 21:08:53.733  1081  1119 D GridSizeMigrationUtil: Start migration:
+12-26 21:08:53.733  1081  1119 D GridSizeMigrationUtil:  Source Device:[]
+12-26 21:08:53.733  1081  1119 D GridSizeMigrationUtil:  Target Device:[]
+12-26 21:08:53.733  1081  1119 D GridSizeMigrationUtil:  Removing Items:[]
+12-26 21:08:53.733  1081  1119 D GridSizeMigrationUtil:  Adding Workspace Items:[]
+12-26 21:08:53.733  1081  1119 D GridSizeMigrationUtil:  Adding Hotseat Items:[]
+12-26 21:08:53.740  1081  1119 V GridSizeMigrationUtil: Workspace migration completed in 60
+12-26 21:08:53.740  1081  1119 D LoaderTask: loadWorkspace: loading default favorites
+12-26 21:08:53.752   834   834 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:08:53.752   834   834 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:08:53.752   834   834 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 21:08:53.752   834   834 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 21:08:53.802  5628  5734 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-26 21:08:53.806  1081  1119 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}
+12-26 21:08:53.810  1081  1119 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}
+12-26 21:08:53.810  5577  6445 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 180 [CONTEXT service_id=218 ]
+12-26 21:08:53.811  5577  6445 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService finished executing. cause:5 result: 2 elapsed_millis: 380 uptime_millis: 380 exec_start_elapsed_seconds: 180 [CONTEXT service_id=218 ]
+12-26 21:08:53.812  3980  3980 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-26 21:08:53.812  3980  3980 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-26 21:08:53.819  1081  1119 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.camera2/com.android.camera.CameraLauncher}
+12-26 21:08:53.826  2808  6500 W SystemServiceRegistry: No service published for: persistent_data_block
+12-26 21:08:53.827  1081  1119 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}
+12-26 21:08:53.831  5628  5711 I LSRModuleInit: New Geofences: [] [CONTEXT service_id=277 ]
+12-26 21:08:53.831  5628  5734 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-26 21:08:53.834  5628  5711 I LSRModuleInit: Attempting to change container components state to enabled: true [CONTEXT service_id=277 ]
+12-26 21:08:53.845  5577  6445 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 200 uptime_millis: 200 exec_start_elapsed_seconds: 180 [CONTEXT service_id=218 ]
+12-26 21:08:53.846   520  1880 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.846   520  1880 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.848  3980  5512 I CitraNative: [  66.624518] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Bubble Parade: product code ''
+12-26 21:08:53.853  3980  3980 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-26 21:08:53.865  1530  1677 I SP      : Sync for emoticon_content_description succeeded in 601 ms: no changes
+12-26 21:08:53.866  1530  1677 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 21:08:53.866  1530  1677 I SP      : Sync for content_cache succeeded in 451 ms: no changes
+12-26 21:08:53.866  1530  1677 I SP      : GC for 'content_cache' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 21:08:53.877  5577  6515 I LSR     : Handling LSR module init in persistent process [CONTEXT service_id=277 ]
+12-26 21:08:53.878  3980  5512 I CitraNative: [  66.655219] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Turbo Comet Racers: product code ''
+12-26 21:08:53.882  5577  6515 I LSR     : Refreshing periodic location reporting state [CONTEXT service_id=277 ]
+12-26 21:08:53.885  5577  5682 I LSR     : No upload requests, reporting should be disabled [CONTEXT service_id=277 ]
+12-26 21:08:53.898  5577  6521 I LockboxIntentOp: Completed task: true [CONTEXT service_id=26 ]
+12-26 21:08:53.899  5577  6526 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 180 [CONTEXT service_id=218 ]
+12-26 21:08:53.899  5577  6445 I LSR     : Reporting should be enabled: false [CONTEXT service_id=277 ]
+12-26 21:08:53.899  5577  6445 I LSR     : Stopping periodic location reporting [CONTEXT service_id=277 ]
+12-26 21:08:53.905   520  2414 D CoreBackPreview: Window{30b5147 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c5ad4d1, mPriority=0, mIsAnimationCallback=false}
+12-26 21:08:53.911  5628  5711 I Google Maps Android API: Validating conditions for requesting maps_core feature. [CONTEXT service_id=71 ]
+12-26 21:08:53.911  5628  5711 I Google Maps Android API: Is maps_core feature installed? 2 [CONTEXT service_id=71 ]
+12-26 21:08:53.911  5628  5711 I Google Maps Android API: cutoffSize=2147483648, internalFreeBytes=5020971008
+12-26 21:08:53.911  5628  5711 I Google Maps Android API: Eligible to request maps_core feature. [CONTEXT service_id=71 ]
+12-26 21:08:53.912  3980  5512 I CitraNative: [  66.689014] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Meadow Days: product code ''
+12-26 21:08:53.937  5628  5711 I Google Maps Android API: maps_core feature request succeeded. [CONTEXT service_id=71 ]
+12-26 21:08:53.939  5628  6493 I MdiSyncModule: initializing module...
+12-26 21:08:53.942  5628  6493 I MdiSyncModule: module initialization completed
+12-26 21:08:53.943  5577  6445 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-26 21:08:53.948  5577  6526 W MagicTether: [TetherListenerService] Invalid account list. [CONTEXT service_id=276 ]
+12-26 21:08:53.961  5577  5609 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(16, com.google.android.gms.icing.mdd) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-26 21:08:53.962   520  2403 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.962   520  2403 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.975  2808  6500 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-26 21:08:53.977  2808  6500 W libc    : Access denied finding property "service.adb.tls.port"
+12-26 21:08:53.978   520   598 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:53.978   520   598 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:53.965  2808  2808 W IntentService[D: type=1400 audit(0.0:127): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-26 21:08:53.973  2808  2808 W IntentService[D: type=1400 audit(0.0:128): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-26 21:08:53.999  1020  1020 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 21:08:54.000  1020  1020 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-26 21:08:54.002   520   612 I RoleService: Granting default roles...
+12-26 21:08:54.005  1044  1044 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-26 21:08:54.020   520   624 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-26 21:08:54.020   834   834 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-26 21:08:54.021  1044  1044 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 21:08:54.025   520   598 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 21:08:54.026   520   598 D PackageManager: Clear ephemeral installer activity
+12-26 21:08:54.031   520   529 I system_server: Background young concurrent copying GC freed 507700(19MB) AllocSpace objects, 9(176KB) LOS objects, 37% free, 30MB/49MB, paused 4.977ms,44us total 155.177ms
+12-26 21:08:54.039   834   904 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-26 21:08:54.043  5628  5710 W MDM     : [86] aywf.d: Q+ devices does not need device admin.
+12-26 21:08:54.053   520   612 D ActivityManager: sync unfroze 848 com.google.android.permissioncontroller for 6
+12-26 21:08:54.059  1684  1684 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-26 21:08:54.062   834   904 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-26 21:08:54.063   834   904 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-26 21:08:54.065  1684  5889 I NetworkRecognitionRnr: Using pair HTTP connection
+12-26 21:08:54.066  1684  2824 I A       : [Upload] Connected
+12-26 21:08:54.068  5577  5577 I MagicTether: [AutoDisconnectIntentOperation] Canceling task. [CONTEXT service_id=276 ]
+12-26 21:08:54.074  5628  5628 W MdmInitializer: SPOT API unavailable. [CONTEXT service_id=247 ]
+12-26 21:08:54.074  5628  5628 W MdmInitializer: aare: None of the queried APIs are available. Spot.API: ConnectionResult{statusCode=API_UNAVAILABLE, resolution=null, message=null}
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at aasq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at aava.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at aava.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at aava.onConnectionFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at abnk.gU(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at abmo.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at abmf.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at abmi.handleMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at avye.ll(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at avye.dispatchMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at android.os.Looper.loop(Looper.java:294)
+12-26 21:08:54.074  5628  5628 W MdmInitializer: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 21:08:54.076  5577  6515 I MagicTether: [AutoDisconnectIntentOperation] Canceling task. [CONTEXT service_id=276 ]
+12-26 21:08:54.088   520  2403 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-26 21:08:54.088   834   904 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-26 21:08:54.088   834   904 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-26 21:08:54.089  1684  2269 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-26 21:08:54.095   834   904 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-26 21:08:54.095   834   904 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-26 21:08:54.096   834   904 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-26 21:08:54.100  5628  5782 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
+12-26 21:08:54.107  5628  5710 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: maps_core:-1
+12-26 21:08:54.109   834   904 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-26 21:08:54.111   834   904 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-26 21:08:54.115   834   904 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-26 21:08:54.116  5628  6493 I MlBenchmarkInstaller: Intent: com.google.android.chimera.IntentOperation.NEW_MODULE [CONTEXT service_id=340 ]
+12-26 21:08:54.116  5628  6493 I MlBenchmarkInstaller: onInitRuntimeState(), intent action=com.google.android.chimera.IntentOperation.NEW_MODULE [CONTEXT service_id=340 ]
+12-26 21:08:54.116  5628  6493 I MlBenchmarkInstaller: Device sampled out, skipping. [CONTEXT service_id=340 ]
+12-26 21:08:54.131   520   823 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-26 21:08:54.131  5628  5628 I MlBenchmarkInstaller: Feature unrequest success = true [CONTEXT service_id=340 ]
+12-26 21:08:54.136   520   548 I CredManSysServiceImpl: CredentialManagerServiceImpl constructed for: com.google.android.gms/.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-26 21:08:54.137   520   548 I CredManSysServiceImpl: newServiceInfoLocked, mInfo null, com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-26 21:08:54.142   848  6538 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-26 21:08:54.150  5628  6493 W ChimeraUtils: Module com.google.android.gms.mobiledataplan missing resource null(0)
+12-26 21:08:54.150  5628  5710 I ChimeraConfigurator: Detected pending changes for urgent request: [maps_core]. Pending module sets: container:2318189190800,maps_core:2643207015100800+maps_core
+12-26 21:08:54.151  1590  1590 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-26 21:08:54.157  1590  2681 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-26 21:08:54.159  1590  2681 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-26 21:08:54.167  1684  2825 W LocationOracle: getBestLocation(): no location is available
+12-26 21:08:54.174   520   598 I WindowManager: finishDrawing of relaunch: Window{30b5147 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity} 1095ms
+12-26 21:08:54.181   834   867 V WindowManagerShell: onTransitionReady android.os.BinderProxy@4f9a5de: {id=15 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5ce8b9b} leash=Surface(name=WindowToken{9a81f77 type=2024 android.os.BinderProxy@fad4d76})/@0x1e62820 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@c5cdb38} leash=Surface(name=WindowToken{8539038 type=2000 android.os.BinderProxy@59770aa})/@0x7f905d9 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3a49711} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@b41b076} leash=Surface(name=Task=8)/@0x3a5cb9e sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@4677} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@ca072e4} leash=Surface(name=DefaultTaskDisplayArea)/@0xbd6067f sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3aa934d} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x555a64c sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=624x986 ROTATION_0})/@0x8eb2695}]}
+12-26 21:08:54.181   834   867 V WindowManagerShell: Playing animation for (#15)android.os.BinderProxy@4f9a5de@0
+12-26 21:08:54.181   834   867 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@ac4b8d2
+12-26 21:08:54.181   834   867 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@a7edda3
+12-26 21:08:54.181   834   867 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@e9e38a0
+12-26 21:08:54.181   834   867 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@a5f0c59
+12-26 21:08:54.181   834   867 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-26 21:08:54.184  3980  4002 I OpenGLRenderer: Davey! duration=966ms; Flags=1, FrameTimelineVsyncId=13703, IntendedVsync=180138467920, Vsync=180771801228, InputEventId=0, HandleInputStart=180778654960, AnimationStart=180778655922, PerformTraversalsStart=180778766778, DrawStart=180896203057, FrameDeadline=180155134586, FrameInterval=180776862574, FrameStartTime=16666666, SyncQueued=180904126362, SyncStart=180904414841, IssueDrawCommandsStart=180904466838, SwapBuffers=180953838049, FrameCompleted=181105289639, DequeueBufferDuration=3997, QueueBufferDuration=346988, GpuCompleted=181105289639, SwapBuffersCompleted=181097675895, DisplayPresentTime=0, CommandSubmissionCompleted=180953838049, 
+12-26 21:08:54.184   834   867 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@611901e
+12-26 21:08:54.184   834   867 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@497b0ff
+12-26 21:08:54.184   834   867 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@be3ecc
+12-26 21:08:54.184   834   867 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@ef4ed91
+12-26 21:08:54.184   834   867 V WindowManagerShell: start default transition animation, info = {id=15 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@5ce8b9b} leash=Surface(name=WindowToken{9a81f77 type=2024 android.os.BinderProxy@fad4d76})/@0x1e62820 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@c5cdb38} leash=Surface(name=WindowToken{8539038 type=2000 android.os.BinderProxy@59770aa})/@0x7f905d9 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3a49711} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@b41b076} leash=Surface(name=Task=8)/@0x3a5cb9e sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@4677} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@ca072e4} leash=Surface(name=DefaultTaskDisplayArea)/@0xbd6067f sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3aa934d} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x555a64c sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 624, 986) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=624x986 ROTATION_0})/@0x8eb2695}]}
+12-26 21:08:54.184   834   867 V WindowManagerShell: Display is changing, resolve the animation hint.
