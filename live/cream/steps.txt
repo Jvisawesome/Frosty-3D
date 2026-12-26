@@ -21,8 +21,8 @@ tap Settings 771 82
 tap About 416 770
 tap System Files|Set Up System Files|.*System Files.* 975 333
 tap Settings 416 291
-tap Graphics 649 604
-tap Internal Resolution 612 711
+tap Graphics 649 606
+tap Internal Resolution 612 721
 tap Search 52 161
 tap Applications|Games 52 240
 tap Turbo Comet Racers 709 580
