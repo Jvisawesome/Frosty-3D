@@ -18,14 +18,18 @@ import android.view.ViewGroup.MarginLayoutParams
 import android.widget.Toast
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.findNavController
+import com.google.android.material.divider.MaterialDivider
 import com.google.android.material.transition.MaterialSharedAxis
 import org.citra.citra_emu.BuildConfig
 import org.citra.citra_emu.R
 import org.citra.citra_emu.databinding.FragmentAboutBinding
+import org.citra.citra_emu.display.shelf.ShelfPrefs
 import org.citra.citra_emu.viewmodel.HomeViewModel
 
 class AboutFragment : Fragment() {
@@ -53,6 +57,12 @@ class AboutFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         homeViewModel.setNavigationVisibility(visible = false, animated = true)
         homeViewModel.setStatusBarShadeVisibility(visible = false)
+
+        if (ShelfPrefs(requireContext()).enabled) {
+            // the panes keep things apart already
+            binding.contentAbout.children.filterIsInstance<MaterialDivider>()
+                .forEach { it.isVisible = false }
+        }
 
         binding.toolbarAbout.setNavigationOnClickListener {
             binding.root.findNavController().popBackStack()
