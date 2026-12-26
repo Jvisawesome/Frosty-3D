@@ -1,0 +1,687 @@
+// Copyright 2026 Citra Emulator Project / Azahar Emulator Project
+// Licensed under GPLv3 or any later version
+// Refer to the LICENSE.txt file included.
+
+package org.citra.citra_emu.display.shelf
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.graphics.Bitmap
+import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
+import android.text.TextUtils
+import android.text.format.DateUtils
+import android.util.TypedValue
+import android.view.GestureDetector
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextClock
+import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.Insets
+import androidx.core.widget.TextViewCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import java.util.Calendar
+import java.util.concurrent.TimeUnit
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.min
+import org.citra.citra_emu.R
+import org.citra.citra_emu.model.Game
+
+/**
+ * The game menu as a glass city: the chosen game floats in a bubble over the skyline, the library
+ * stands below in glass blocks. Three arrangements: wide, in two halves for a tall or half-folded
+ * screen (the show above, touch below), and a carousel for the cover screen.
+ */
+@SuppressLint("ViewConstructor")
+class ShelfView(private val activity: Activity, private val actions: Actions) :
+    ViewGroup(activity) {
+    interface Actions {
+        fun onPlay(game: Game, view: View)
+        fun onProperties(game: Game, view: View)
+        fun onSearch()
+        fun onSettings()
+        fun onOptions()
+    }
+
+    private enum class Mode { WIDE, HALVES, COVER }
+
+    private val prefs = ShelfPrefs(activity)
+    private val art = ShelfArt(activity)
+    private val labels = ShelfLabels(activity) { game -> onLabel(game) }
+    private val dp = resources.displayMetrics.density
+
+    private var games: List<Game> = emptyList()
+    private var chosen = -1
+    private var loading = false
+    private var mode = Mode.WIDE
+    private var bars = Insets.NONE
+    private var hinge: Rect? = null
+
+    private val backdrop = BackdropView(activity, art)
+    private val stage = View(activity)
+    private val before = BubbleView(activity, art, halo = false)
+    private val after = BubbleView(activity, art, halo = false)
+    private val bubble = BubbleView(activity, art, halo = true)
+    private val panel = LinearLayout(activity)
+    private val mood = label(art.titleFont, ShelfArt.SOFT_INK)
+    private val title = label(art.titleFont, ShelfArt.INK)
+    private val detail = label(art.textFont, ShelfArt.SOFT_INK)
+    private val playOrb = GlassButton(activity, art, GlassButton.Shape.ORB)
+    private val playPill = GlassButton(activity, art, GlassButton.Shape.PILL)
+    private val clock = TextClock(activity)
+    private val sorts = LinearLayout(activity)
+    private val surprise = knob(R.drawable.ic_shelf_dice, R.string.shelf_surprise)
+    private val search = knob(R.drawable.ic_shelf_search, R.string.home_search)
+    private val music = knob(R.drawable.ic_shelf_music, R.string.shelf_options)
+    private val settings = knob(R.drawable.ic_shelf_settings, R.string.grid_menu_core_settings)
+    private val dots = DotsView(activity, art)
+    private val grid = RecyclerView(activity)
+    private val adapter = TileAdapter()
+    private val places = HashMap<View, Rect>()
+
+    init {
+        clipChildren = false
+        ShelfMusic.prepareSounds(activity)
+
+        panel.orientation = LinearLayout.VERTICAL
+        panel.background = PanelDrawable(art, dp)
+        val full = ViewGroup.LayoutParams.MATCH_PARENT
+        val wrap = ViewGroup.LayoutParams.WRAP_CONTENT
+        panel.addView(mood, LinearLayout.LayoutParams(full, wrap))
+        panel.addView(title, LinearLayout.LayoutParams(full, 0, 1f))
+        panel.addView(detail, LinearLayout.LayoutParams(full, wrap))
+        title.maxLines = 2
+        // the name is as big as fits
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+            title,
+            14,
+            27,
+            1,
+            TypedValue.COMPLEX_UNIT_DIP
+        )
+
+        clock.typeface = art.titleFont
+        clock.setTextColor(ShelfArt.INK)
+        clock.gravity = Gravity.CENTER
+        clock.background = BarDrawable(dp)
+        clock.format12Hour = "h:mm a"
+        clock.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f)
+
+        sorts.background = BarDrawable(dp)
+        sorts.setPadding((6 * dp).toInt(), (6 * dp).toInt(), (6 * dp).toInt(), (6 * dp).toInt())
+        val names = listOf(
+            R.string.shelf_sort_recent,
+            R.string.shelf_sort_title,
+            R.string.shelf_sort_played
+        )
+        names.forEachIndexed { i, name ->
+            val tab = label(art.textFont, ShelfArt.INK)
+            tab.setText(name)
+            tab.gravity = Gravity.CENTER
+            tab.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f)
+            tab.setPadding((13 * dp).toInt(), 0, (13 * dp).toInt(), 0)
+            tab.isClickable = true
+            tab.isFocusable = true
+            tab.setOnClickListener { sortBy(i) }
+            sorts.addView(tab, LinearLayout.LayoutParams(wrap, full))
+        }
+        showSort()
+
+        grid.adapter = adapter
+        grid.itemAnimator = null
+        grid.clipToPadding = false
+        grid.overScrollMode = View.OVER_SCROLL_NEVER
+        grid.isVerticalFadingEdgeEnabled = true
+        grid.setFadingEdgeLength((18 * dp).toInt())
+
+        val play = OnClickListener { v ->
+            val game = games.getOrNull(chosen)
+            when {
+                game != null -> start(game, v)
+                !loading -> actions.onSettings()
+            }
+        }
+        playOrb.setOnClickListener(play)
+        playPill.setOnClickListener(play)
+        before.setOnClickListener { step(-1) }
+        after.setOnClickListener { step(1) }
+        surprise.setOnClickListener { surprise() }
+        search.setOnClickListener { actions.onSearch() }
+        music.setOnClickListener { actions.onOptions() }
+        settings.setOnClickListener { actions.onSettings() }
+
+        // swipe the stage for the next game; tap it to play
+        val gestures = GestureDetector(
+            activity,
+            object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDown(e: MotionEvent) = true
+
+                override fun onFling(
+                    from: MotionEvent?,
+                    to: MotionEvent,
+                    velocityX: Float,
+                    velocityY: Float
+                ): Boolean {
+                    if (abs(velocityX) < abs(velocityY) || abs(velocityX) < 300 * dp) return false
+                    step(if (velocityX < 0) 1 else -1)
+                    return true
+                }
+
+                override fun onSingleTapUp(e: MotionEvent): Boolean {
+                    val r = places[bubble] ?: return false
+                    val game = games.getOrNull(chosen) ?: return false
+                    val x = (e.x + stage.left).toInt()
+                    val y = (e.y + stage.top).toInt()
+                    if (r.contains(x, y)) start(game, stage)
+                    return true
+                }
+
+                override fun onLongPress(e: MotionEvent) {
+                    games.getOrNull(chosen)?.let { actions.onProperties(it, stage) }
+                }
+            }
+        )
+        @SuppressLint("ClickableViewAccessibility")
+        stage.setOnTouchListener { _, event -> gestures.onTouchEvent(event) }
+
+        for (view in listOf(
+            backdrop, stage, before, after, bubble, grid, panel, playOrb, playPill, dots,
+            sorts, clock, surprise, search, music, settings
+        )) {
+            addView(view)
+        }
+        showChosen(false)
+    }
+
+    private fun label(face: android.graphics.Typeface, color: Int) = TextView(activity).apply {
+        typeface = face
+        setTextColor(color)
+        includeFontPadding = false
+        ellipsize = TextUtils.TruncateAt.END
+        maxLines = 1
+        gravity = Gravity.CENTER_VERTICAL
+    }
+
+    private fun knob(icon: Int, name: Int) = GlassButton(
+        activity,
+        art,
+        GlassButton.Shape.KNOB,
+        AppCompatResources.getDrawable(activity, icon)
+    ).apply { contentDescription = activity.getString(name) }
+
+    // --- the library -----------------------------------------------------------------------
+    fun setGames(list: List<Game>) {
+        val path = games.getOrNull(chosen)?.path ?: lastChosen
+        games = prefs.sorted(list)
+        // back from a game, that one is the newest again: stay with what was chosen
+        chosen = games.indexOfFirst { it.path == path }
+        if (chosen < 0 && games.isNotEmpty()) chosen = 0
+        adapter.refresh()
+        showChosen(false)
+    }
+
+    fun setLoading(loading: Boolean) {
+        this.loading = loading
+        showChosen(false)
+    }
+
+    /** Which skin and which times may have changed while a game ran */
+    fun refresh() = setGames(games)
+
+    private fun sortBy(sort: Int) {
+        if (prefs.sort == sort) return
+        prefs.sort = sort
+        ShelfMusic.soundSelect(activity)
+        showSort()
+        games = prefs.sorted(games)
+        chosen = if (games.isEmpty()) -1 else 0
+        adapter.refresh()
+        grid.scrollToPosition(0)
+        showChosen(true)
+    }
+
+    private fun showSort() {
+        for (i in 0 until sorts.childCount) {
+            val tab = sorts.getChildAt(i) as TextView
+            val on = i == prefs.sort
+            tab.isSelected = on
+            tab.setTextColor(if (on) 0xFFFFFFFF.toInt() else ShelfArt.INK)
+            tab.background = if (!on) {
+                null
+            } else {
+                GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    intArrayOf(
+                        ColorUtils.blendARGB(art.accent, 0xFF000000.toInt(), .32f),
+                        ColorUtils.blendARGB(art.accent, 0xFF000000.toInt(), .54f)
+                    )
+                ).apply { cornerRadius = 40 * dp }
+            }
+        }
+    }
+
+    private fun step(by: Int) {
+        if (games.size < 2) return
+        choose((chosen + by + games.size) % games.size)
+    }
+
+    private fun surprise() {
+        if (games.size < 2) return
+        choose((chosen + 1 + (0 until games.size - 1).random()) % games.size)
+    }
+
+    private fun choose(index: Int) {
+        if (index == chosen || index !in games.indices) return
+        val old = chosen
+        chosen = index
+        ShelfMusic.soundSelect(activity)
+        adapter.mark(old, index)
+        val layout = grid.layoutManager as? GridLayoutManager
+        if (layout != null && (
+                index < layout.findFirstCompletelyVisibleItemPosition() ||
+                    index > layout.findLastCompletelyVisibleItemPosition()
+                )
+        ) {
+            grid.smoothScrollToPosition(index)
+        }
+        showChosen(true)
+    }
+
+    private fun start(game: Game, view: View) {
+        ShelfMusic.soundPlay(activity)
+        ShelfMusic.fadeForGame()
+        actions.onPlay(game, view)
+    }
+
+    private fun showChosen(animated: Boolean) {
+        val game = games.getOrNull(chosen)
+        lastChosen = game?.path ?: lastChosen
+        val play = context.getString(if (game != null) R.string.shelf_play else R.string.shelf_add)
+        playOrb.text = play
+        playPill.text = play
+        dots.show(games.size, chosen)
+        bubble.show(game != null, game?.let { labels.get(it) }, animated)
+        val left = neighbour(-1)
+        val right = neighbour(1)
+        before.show(left != null, left?.let { labels.get(it) }, false)
+        after.show(right != null, right?.let { labels.get(it) }, false)
+        if (game == null) {
+            mood.setText(if (loading) R.string.shelf_loading else R.string.shelf_welcome)
+            title.setText(if (loading) R.string.shelf_loading_title else R.string.shelf_empty)
+            detail.setText(if (loading) R.string.shelf_loading_hint else R.string.shelf_empty_hint)
+            return
+        }
+        title.text = ShelfPrefs.title(game)
+        val last = prefs.lastPlayed(game)
+        val played = ShelfPrefs.playTime(game)
+        val days = daysSince(last)
+        mood.text = when {
+            last == 0L && played == 0L -> context.getString(R.string.shelf_mood_new)
+            last == 0L -> context.getString(R.string.shelf_mood_ready)
+            days == 0L -> context.getString(R.string.shelf_mood_today)
+            days == 1L -> context.getString(R.string.shelf_mood_yesterday)
+            days < 21 -> context.getString(R.string.shelf_mood_ready)
+            else -> context.getString(R.string.shelf_mood_missed, days)
+        }
+        val parts = ArrayList<String>()
+        if (played >= 60) parts += context.getString(R.string.shelf_played, duration(played))
+        if (last > 0) {
+            parts += when (days) {
+                0L -> context.getString(R.string.shelf_last_today)
+
+                1L -> context.getString(R.string.shelf_last_yesterday)
+
+                else -> context.getString(
+                    R.string.shelf_last,
+                    DateUtils.formatDateTime(context, last, DateUtils.FORMAT_ABBREV_ALL)
+                )
+            }
+        }
+        if (parts.isEmpty() && game.company.isNotEmpty()) parts += game.company
+        detail.text = parts.joinToString(" · ")
+    }
+
+    private fun neighbour(by: Int): Game? =
+        if (games.size < 2) null else games[(chosen + by + games.size) % games.size]
+
+    private fun daysSince(time: Long): Long {
+        fun midnight(at: Long) = Calendar.getInstance().apply {
+            timeInMillis = at
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val span = midnight(System.currentTimeMillis()) - midnight(time)
+        // half a day more, so a night with a clock change still counts as one
+        return TimeUnit.MILLISECONDS.toDays(span + TimeUnit.HOURS.toMillis(12)).coerceAtLeast(0)
+    }
+
+    private fun duration(seconds: Long): String {
+        val h = seconds / 3600
+        val m = seconds % 3600 / 60
+        return if (h > 0) "${h}h ${m}m" else "${m}m"
+    }
+
+    private fun onLabel(game: Game) {
+        val picture: Bitmap? = labels.get(game)
+        if (games.getOrNull(chosen)?.path == game.path) bubble.setLabel(picture)
+        if (neighbour(-1)?.path == game.path) before.setLabel(picture)
+        if (neighbour(1)?.path == game.path) after.setLabel(picture)
+        adapter.relabel(game)
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        labels.close()
+    }
+
+    // --- where everything goes ----------------------------------------------------------------
+    fun setInsets(insets: Insets) {
+        if (bars == insets) return
+        bars = insets
+        requestLayout()
+    }
+
+    /** @param bounds the crease of a half-folded screen that lies across it, or null */
+    fun setHinge(bounds: Rect?) {
+        if (hinge == bounds) return
+        hinge = bounds
+        requestLayout()
+    }
+
+    private fun put(view: View, l: Float, t: Float, w: Float, h: Float) {
+        view.visibility = VISIBLE
+        places[view] = Rect(l.toInt(), t.toInt(), (l + w).toInt(), (t + h).toInt())
+    }
+
+    private fun widthOf(view: View, height: Float): Float {
+        view.measure(
+            MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
+            MeasureSpec.makeMeasureSpec(height.toInt(), MeasureSpec.EXACTLY)
+        )
+        return view.measuredWidth.toFloat()
+    }
+
+    override fun onMeasure(widthSpec: Int, heightSpec: Int) {
+        val w = MeasureSpec.getSize(widthSpec)
+        val h = MeasureSpec.getSize(heightSpec)
+        setMeasuredDimension(w, h)
+        if (w == 0 || h == 0) return
+        places.clear()
+        mode = when {
+            hinge != null -> Mode.HALVES
+            w < 600 * dp && h > w -> Mode.COVER
+            h > w * 1.05f -> Mode.HALVES
+            else -> Mode.WIDE
+        }
+        when (mode) {
+            Mode.WIDE -> arrangeWide(w.toFloat(), h.toFloat())
+            Mode.HALVES -> arrangeHalves(w.toFloat(), h.toFloat())
+            Mode.COVER -> arrangeCover(w.toFloat(), h.toFloat())
+        }
+        for (i in 0 until childCount) {
+            val view = getChildAt(i)
+            val r = places[view]
+            if (r == null) {
+                view.visibility = GONE
+                continue
+            }
+            view.measure(
+                MeasureSpec.makeMeasureSpec(max(0, r.width()), MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(max(0, r.height()), MeasureSpec.EXACTLY)
+            )
+        }
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        for ((view, p) in places) view.layout(p.left, p.top, p.right, p.bottom)
+    }
+
+    private fun panelText(center: Boolean, side: Float, edge: Float, small: Float) {
+        panel.setPadding(side.toInt(), edge.toInt(), side.toInt(), edge.toInt())
+        val gravity = Gravity.CENTER_VERTICAL or if (center) Gravity.CENTER else Gravity.START
+        for (view in listOf(mood, title, detail)) view.gravity = gravity
+        mood.setTextSize(TypedValue.COMPLEX_UNIT_DIP, small)
+        detail.setTextSize(TypedValue.COMPLEX_UNIT_DIP, small)
+    }
+
+    /** @return the row's lower edge */
+    private fun topRow(w: Float, pad: Float, withSorts: Boolean, knobs: List<View>): Float {
+        val top = bars.top + 8 * dp
+        val row = 54 * dp
+        val bar = 44 * dp
+        val y = top + (row - bar) / 2
+        var right = w - bars.right - pad
+        for (view in knobs.reversed()) {
+            put(view, right - row, top, row, row)
+            right -= row + 4 * dp
+        }
+        val time = widthOf(clock, bar) + 34 * dp
+        if (withSorts) {
+            put(sorts, bars.left + pad, y, widthOf(sorts, bar), bar)
+            // the clock goes if there is no room for it
+            if (right - time - 6 * dp > places[sorts]!!.right) {
+                put(clock, right - time - 4 * dp, y, time, bar)
+            }
+        } else {
+            put(clock, bars.left + pad, y, time, bar)
+        }
+        return top + row
+    }
+
+    private fun arrangeWide(w: Float, h: Float) {
+        backdrop.arrange("world_main", h.toInt(), 0)
+        put(backdrop, 0f, 0f, w, h)
+        val pad = 20 * dp
+        val left = bars.left + pad
+        val right = w - bars.right - pad
+        val top = topRow(w, pad, true, listOf(surprise, search, music, settings))
+        val columns = max(3, ((right - left) / (142 * dp)).toInt())
+        val tile = (right - left) / columns
+        // two rows of blocks if the show above keeps enough room, else one and a bit
+        val bottom = h - bars.bottom
+        val room = bottom - top
+        val rows = if (room - tile * 2 > 190 * dp) 2f else 1.25f
+        val gridTop = max(top + min(room * .42f, 190 * dp), bottom - tile * rows - 10 * dp)
+        val show = gridTop - top
+        put(stage, 0f, top, w, show)
+
+        val ball = min(show * .98f, w * .27f)
+        val cy = top + show / 2
+        put(bubble, left - 6 * dp, cy - ball / 2, ball, ball)
+        val orb = min(show * .66f, w * .17f)
+        put(playOrb, right - orb, cy - orb / 2, orb, orb)
+        val panelLeft = left + ball + 2 * dp
+        val panelHeight = min(show * .74f, 186 * dp)
+        put(
+            panel,
+            panelLeft,
+            cy - panelHeight / 2,
+            right - orb - 6 * dp - panelLeft,
+            panelHeight
+        )
+        panelText(false, 34 * dp, 26 * dp, 15f)
+        grid(left, gridTop, right - left, h - gridTop, columns, bars.bottom + 10 * dp)
+    }
+
+    private fun arrangeHalves(w: Float, h: Float) {
+        val fold = hinge
+        val split: Float
+        val gap: Float
+        if (fold != null) {
+            gap = max(fold.height().toFloat(), 14 * dp)
+            split = fold.exactCenterY() - gap / 2
+        } else {
+            gap = 14 * dp
+            split = h * .5f - gap / 2
+        }
+        backdrop.arrange("world_main", split.toInt(), gap.toInt())
+        put(backdrop, 0f, 0f, w, h)
+        val pad = 20 * dp
+        val left = bars.left + pad
+        val right = w - bars.right - pad
+        val top = topRow(w, pad, false, listOf(search, music, settings))
+
+        // above: the show
+        val panelHeight = min(116 * dp, (split - top) * .32f)
+        val panelTop = split - panelHeight - 8 * dp
+        val show = panelTop - top
+        put(stage, 0f, top, w, show)
+        val ball = min(show * 1.10f, w * .46f)
+        val cy = top + show * .49f
+        put(bubble, w / 2 - ball / 2, cy - ball / 2, ball, ball)
+        val small = min(ball * .56f, w * .23f)
+        val x = (w / 2 - ball / 2) / 2 + left * .1f
+        put(before, x - small / 2, cy - small * .42f, small, small)
+        put(after, w - x - small / 2, cy - small * .42f, small, small)
+        val panelWidth = min(w - 2 * pad, 560 * dp)
+        put(panel, (w - panelWidth) / 2, panelTop, panelWidth, panelHeight)
+        panelText(true, 28 * dp, 17 * dp, 14f)
+
+        // below: touch
+        val deck = split + gap
+        val play = 78 * dp
+        val rowTop = h - bars.bottom - play - 10 * dp
+        val bar = 48 * dp
+        put(sorts, left, rowTop + (play - bar) / 2, widthOf(sorts, bar), bar)
+        val die = 64 * dp
+        put(surprise, right - die, rowTop + (play - die) / 2, die, die)
+        val pillLeft = places[sorts]!!.right + 8 * dp
+        put(playPill, pillLeft, rowTop, right - die - 8 * dp - pillLeft, play)
+        val columns = max(3, ((right - left) / (150 * dp)).toInt())
+        val gridTop = deck + 8 * dp
+        grid(left, gridTop, right - left, rowTop - gridTop - 4 * dp, columns, 4 * dp)
+    }
+
+    private fun arrangeCover(w: Float, h: Float) {
+        backdrop.arrange("world_cover", h.toInt(), 0)
+        put(backdrop, 0f, 0f, w, h)
+        val pad = 16 * dp
+        val top = topRow(w, pad, false, listOf(surprise, search, music, settings))
+        val play = 84 * dp
+        val playTop = h - bars.bottom - play - 12 * dp
+        val dotsTop = playTop - 26 * dp
+        val panelHeight = min(150 * dp, (dotsTop - top) * .34f)
+        val panelTop = dotsTop - panelHeight - 4 * dp
+        val show = panelTop - top
+        put(stage, 0f, top, w, show)
+        val ball = min(show * 1.04f, w * .82f)
+        val cy = top + show * .49f
+        val small = min(ball * .5f, w * .4f)
+        put(before, -small * .62f, cy - small * .4f, small, small)
+        put(after, w - small * .38f, cy - small * .4f, small, small)
+        put(bubble, w / 2 - ball / 2, cy - ball / 2, ball, ball)
+        put(panel, pad, panelTop, w - 2 * pad, panelHeight)
+        panelText(true, 26 * dp, 22 * dp, 15f)
+        put(dots, 0f, dotsTop, w, 24 * dp)
+        val wide = min(w - 2 * pad, 400 * dp)
+        put(playPill, (w - wide) / 2, playTop, wide, play)
+    }
+
+    private fun grid(l: Float, t: Float, w: Float, h: Float, columns: Int, below: Float) {
+        put(grid, l, t, w, h)
+        val layout = grid.layoutManager as? GridLayoutManager
+        if (layout == null) {
+            grid.layoutManager = GridLayoutManager(activity, columns)
+        } else if (layout.spanCount != columns) {
+            layout.spanCount = columns
+        }
+        grid.setPadding(0, (4 * dp).toInt(), 0, below.toInt())
+        // glass blocks to the end of the last row, and enough rows to fill what is seen
+        adapter.arrange(columns, ceil((h - below) / (w / columns) - .3f).toInt().coerceAtLeast(1))
+    }
+
+    // --- the blocks ----------------------------------------------------------------------------
+    private class Holder(val tile: TileView) : RecyclerView.ViewHolder(tile)
+
+    private inner class TileAdapter : RecyclerView.Adapter<Holder>() {
+        private var columns = 1
+        private var rows = 1
+
+        fun arrange(columns: Int, rows: Int) {
+            if (this.columns == columns && this.rows == rows) return
+            this.columns = columns
+            this.rows = rows
+            // called while measuring, when the list may not be told of changes
+            grid.post { refresh() }
+        }
+
+        @SuppressLint("NotifyDataSetChanged")
+        fun refresh() = notifyDataSetChanged()
+
+        override fun getItemCount(): Int {
+            val filled = (games.size + columns - 1) / columns
+            return max(filled, rows) * columns
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+            Holder(TileView(activity, art))
+
+        override fun onBindViewHolder(holder: Holder, position: Int) {
+            val game = games.getOrNull(position)
+            val tile = holder.tile
+            tile.tag = game?.path
+            tile.bind(
+                game?.let { ShelfPrefs.title(it) },
+                game?.let { labels.get(it) },
+                game != null && position == chosen
+            )
+            if (game == null) {
+                tile.setOnClickListener(null)
+                tile.setOnLongClickListener(null)
+                tile.isClickable = false
+                tile.isLongClickable = false
+                tile.onFocusChangeListener = null
+                return
+            }
+            tile.setOnClickListener {
+                val at = holder.bindingAdapterPosition
+                if (at == chosen) start(game, it) else choose(at)
+            }
+            tile.setOnLongClickListener {
+                choose(holder.bindingAdapterPosition)
+                actions.onProperties(game, it)
+                true
+            }
+            // with a controller, moving is choosing and A is playing
+            tile.setOnFocusChangeListener { v, focused ->
+                if (focused && !v.isInTouchMode) choose(holder.bindingAdapterPosition)
+            }
+        }
+
+        fun mark(old: Int, new: Int) {
+            for (at in intArrayOf(old, new)) {
+                val holder = grid.findViewHolderForAdapterPosition(at) as? Holder ?: continue
+                holder.tile.choose(at == new, true)
+            }
+            // the ones out of sight are bound anew when they come back
+            if (grid.findViewHolderForAdapterPosition(old) == null &&
+                old >= 0
+            ) {
+                notifyItemChanged(old)
+            }
+            if (grid.findViewHolderForAdapterPosition(new) == null) notifyItemChanged(new)
+        }
+
+        fun relabel(game: Game) {
+            for (i in 0 until grid.childCount) {
+                val tile = grid.getChildAt(i) as? TileView ?: continue
+                if (tile.tag == game.path) tile.setLabel(labels.get(game))
+            }
+        }
+    }
+
+    companion object {
+        /** The chosen game outlives folding, turning and visits to other screens */
+        private var lastChosen: String? = null
+    }
+}

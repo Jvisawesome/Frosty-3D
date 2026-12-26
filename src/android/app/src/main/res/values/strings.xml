@@ -1196,4 +1196,39 @@
     <string name="update_check_channel_stable">Stable</string>
     <string name="update_check_channel_prerelease">Prerelease</string>
 
+    <!-- The glass city menu -->
+    <string name="shelf_play">Play</string>
+    <string name="shelf_add">Add games</string>
+    <string name="shelf_surprise">Surprise me</string>
+    <string name="shelf_sort_recent">Recent</string>
+    <string name="shelf_sort_title">A–Z</string>
+    <string name="shelf_sort_played">Most played</string>
+    <string name="shelf_mood_new">A new adventure!</string>
+    <string name="shelf_mood_today">Jump back in!</string>
+    <string name="shelf_mood_yesterday">Pick up where you left off</string>
+    <string name="shelf_mood_ready">Ready for more?</string>
+    <string name="shelf_mood_missed">It\'s been %1$d days!</string>
+    <string name="shelf_played">%1$s played</string>
+    <string name="shelf_last">Last: %1$s</string>
+    <string name="shelf_last_today">Last: today</string>
+    <string name="shelf_last_yesterday">Last: yesterday</string>
+    <string name="shelf_welcome">Welcome!</string>
+    <string name="shelf_empty">Your shelf is empty</string>
+    <string name="shelf_empty_hint">Choose your games folder to fill it</string>
+    <string name="shelf_loading">One moment…</string>
+    <string name="shelf_loading_title">Looking for your games</string>
+    <string name="shelf_loading_hint">Checking your games folder</string>
+    <string name="shelf_options">Menu and music</string>
+    <string name="shelf_music">Menu music</string>
+    <string name="shelf_volume">Volume</string>
+    <string name="shelf_opening">Theme song when the app opens</string>
+    <string name="shelf_sounds">Menu sounds</string>
+    <string name="shelf_done">Done</string>
+    <string name="shelf_classic">Classic list</string>
+    <string name="shelf_reload">Reload games</string>
+    <string name="shelf_switch">Glass city menu</string>
+    <string name="shelf_switch_description">Switch between the glass city menu and the classic game list</string>
+    <string name="shelf_is_on">Glass city menu is on</string>
+    <string name="shelf_is_off">Classic game list is on</string>
+
 </resources>

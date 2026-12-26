@@ -146,6 +146,9 @@ object CardArt {
 
     @Volatile private var prefetching = false
 
+    /** Told, off the main thread, when [prefetch] has brought a game's picture */
+    @Volatile var onFetched: ((Game) -> Unit)? = null
+
     /** Fetches the card pictures of the whole library in the background, once per game. */
     fun prefetch(context: Context, games: List<Game>) {
         if (prefetching) return
@@ -155,7 +158,7 @@ object CardArt {
                 for (game in games) {
                     if (game.isSystemTitle || isCached(context, game)) continue
                     if (System.currentTimeMillis() < pausedUntil) break
-                    load(context, game)
+                    if (load(context, game) != null) onFetched?.invoke(game)
                     // gently, so GameTDB doesn't turn the phone away
                     Thread.sleep(1500)
                 }

@@ -11,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
+import android.widget.FrameLayout
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -23,8 +24,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.window.layout.FoldingFeature
+import androidx.window.layout.WindowInfoTracker
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.navigation.NavigationBarView
 import com.google.android.material.transition.MaterialFadeThrough
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -35,6 +39,10 @@ import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.R
 import org.citra.citra_emu.adapters.GameAdapter
 import org.citra.citra_emu.databinding.FragmentGamesBinding
+import org.citra.citra_emu.display.shelf.ShelfMusic
+import org.citra.citra_emu.display.shelf.ShelfOptions
+import org.citra.citra_emu.display.shelf.ShelfPrefs
+import org.citra.citra_emu.display.shelf.ShelfView
 import org.citra.citra_emu.features.settings.model.BooleanSetting
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.features.settings.model.IntSetting
@@ -52,6 +60,9 @@ class GamesFragment : Fragment() {
     private val gamesViewModel: GamesViewModel by activityViewModels()
     private val homeViewModel: HomeViewModel by activityViewModels()
     private lateinit var gameAdapter: GameAdapter
+
+    /** The glass city menu, over the plain list. Null when the plain list is in use. */
+    private var shelf: ShelfView? = null
 
     private val openImageLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
@@ -135,15 +146,15 @@ class GamesFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentGamesBinding.inflate(inflater)
-        return binding.root
+        val full = ViewGroup.LayoutParams.MATCH_PARENT
+        return FrameLayout(requireContext()).apply {
+            addView(binding.root, FrameLayout.LayoutParams(full, full))
+        }
     }
 
     // This is using the correct scope, lint is just acting up
     @SuppressLint("UnsafeRepeatOnLifecycleDetector")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        homeViewModel.setNavigationVisibility(visible = true, animated = true)
-        homeViewModel.setStatusBarShadeVisibility(visible = true)
-
         val inflater = LayoutInflater.from(requireContext())
 
         gameAdapter = GameAdapter(
@@ -199,6 +210,7 @@ class GamesFragment : Fragment() {
                 repeatOnLifecycle(Lifecycle.State.RESUMED) {
                     gamesViewModel.isReloading.collect { isReloading ->
                         binding.swipeRefresh.isRefreshing = isReloading
+                        shelf?.setLoading(isReloading)
                         if (gamesViewModel.games.value.isEmpty() && !isReloading) {
                             binding.noticeText.visibility = View.VISIBLE
                         } else {
@@ -235,6 +247,83 @@ class GamesFragment : Fragment() {
         }
 
         setInsets()
+        showShelf(ShelfPrefs(requireContext()).enabled)
+    }
+
+    /** Puts the glass city menu over the plain list, or takes it away */
+    private fun showShelf(show: Boolean) {
+        homeViewModel.setNavigationVisibility(visible = !show, animated = true)
+        homeViewModel.setStatusBarShadeVisibility(visible = !show)
+        binding.root.visibility = if (show) View.GONE else View.VISIBLE
+        val frame = requireView() as FrameLayout
+        shelf?.let { frame.removeView(it) }
+        shelf = null
+        if (!show) {
+            ShelfMusic.leave()
+            return
+        }
+
+        val view = ShelfView(
+            requireActivity(),
+            object : ShelfView.Actions {
+                override fun onPlay(game: Game, view: View) = gameAdapter.openGame(game, view)
+
+                override fun onProperties(game: Game, view: View) =
+                    gameAdapter.openProperties(game, view)
+
+                override fun onSearch() = openTab(R.id.searchFragment)
+
+                override fun onSettings() = openTab(R.id.homeSettingsFragment)
+
+                override fun onOptions() = ShelfOptions.show(
+                    requireActivity(),
+                    onReload = { gamesViewModel.reloadGames(false) },
+                    onClassic = {
+                        ShelfPrefs(requireContext()).enabled = false
+                        showShelf(false)
+                    }
+                )
+            }
+        )
+        shelf = view
+        val full = ViewGroup.LayoutParams.MATCH_PARENT
+        frame.addView(view, FrameLayout.LayoutParams(full, full))
+        ViewCompat.setOnApplyWindowInsetsListener(view) { _, windowInsets ->
+            view.setInsets(
+                windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout()
+                )
+            )
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(view)
+        view.setLoading(gamesViewModel.isReloading.value)
+        setAdapter(gamesViewModel.games.value)
+        // this screen is also there for a moment behind the first-time setup
+        val setup = PreferenceManager.getDefaultSharedPreferences(CitraApplication.appContext)
+            .getBoolean(CitraSettings.PREF_FIRST_APP_LAUNCH, true)
+        if (!setup) ShelfMusic.enter(requireContext())
+
+        // half folded like a laptop: the show goes above the crease, the blocks below it
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                WindowInfoTracker.getOrCreate(requireContext())
+                    .windowLayoutInfo(requireActivity())
+                    .collect { info ->
+                        val fold = info.displayFeatures.filterIsInstance<FoldingFeature>()
+                            .firstOrNull {
+                                it.state == FoldingFeature.State.HALF_OPENED &&
+                                    it.orientation == FoldingFeature.Orientation.HORIZONTAL
+                            }
+                        view.setHinge(fold?.bounds)
+                    }
+            }
+        }
+    }
+
+    private fun openTab(id: Int) {
+        requireActivity().findViewById<NavigationBarView>(R.id.navigation_view).selectedItemId = id
     }
 
     private fun getMajorVersion(version: String): Int? = version.split('.')[0].toIntOrNull()
@@ -251,6 +340,8 @@ class GamesFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        // the last game played has a new date and more hours
+        shelf?.refresh()
 
         // Perform update check
         @Suppress("SimplifyBooleanWithConstants", "RedundantSuppression")
@@ -291,17 +382,19 @@ class GamesFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        shelf = null
         _binding = null
     }
 
     private fun setAdapter(games: List<Game>) {
         val preferences = PreferenceManager.getDefaultSharedPreferences(CitraApplication.appContext)
-        if (preferences.getBoolean(CitraSettings.PREF_SHOW_HOME_APPS, false)) {
-            (binding.gridGames.adapter as GameAdapter).submitList(games)
+        val shown = if (preferences.getBoolean(CitraSettings.PREF_SHOW_HOME_APPS, false)) {
+            games
         } else {
-            val filteredList = games.filter { !it.isSystemTitle }
-            (binding.gridGames.adapter as GameAdapter).submitList(filteredList)
+            games.filter { !it.isSystemTitle }
         }
+        (binding.gridGames.adapter as GameAdapter).submitList(shown)
+        shelf?.setGames(shown)
     }
 
     private fun scrollToTop() {

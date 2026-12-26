@@ -117,19 +117,23 @@ class GameAdapter(
         }
         lastClickTime = SystemClock.elapsedRealtime()
 
-        val holder = view.tag as GameViewHolder
-        gameExists(holder)
+        openGame((view.tag as GameViewHolder).game, view)
+    }
+
+    /** Starts the game and remembers when; the view is one inside the main screen */
+    fun openGame(game: Game, view: View) {
+        gameExists(game)
 
         val preferences =
             PreferenceManager.getDefaultSharedPreferences(CitraApplication.appContext)
         preferences.edit()
             .putLong(
-                holder.game.keyLastPlayedTime,
+                game.keyLastPlayedTime,
                 System.currentTimeMillis()
             )
             .apply()
 
-        val action = HomeNavigationDirections.actionGlobalEmulationActivity(holder.game)
+        val action = HomeNavigationDirections.actionGlobalEmulationActivity(game)
         view.findNavController().navigate(action)
     }
 
@@ -139,28 +143,32 @@ class GameAdapter(
      * @param view The view representing the game the user wants to play.
      */
     override fun onLongClick(view: View): Boolean {
-        val context = view.context
-        val holder = view.tag as GameViewHolder
-        gameExists(holder)
+        openProperties((view.tag as GameViewHolder).game, view)
+        return true
+    }
 
-        if (!holder.game.valid) {
+    /** Shows the game's sheet: cheats, settings, shortcut and so on */
+    fun openProperties(game: Game, view: View) {
+        val context = view.context
+        gameExists(game)
+
+        if (!game.valid) {
             MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.properties)
                 .setMessage(R.string.properties_not_loaded)
                 .setPositiveButton(android.R.string.ok, null)
                 .show()
         } else {
-            showAboutGameDialog(context, holder.game, holder, view)
+            showAboutGameDialog(context, game, view)
         }
-        return true
     }
 
     // Triggers a library refresh if the user clicks on stale data
-    private fun gameExists(holder: GameViewHolder): Boolean {
-        if (holder.game.isInstalled) {
+    private fun gameExists(game: Game): Boolean {
+        if (game.isInstalled) {
             return true
         }
-        val path = holder.game.path
+        val path = game.path
         val pathUri = path.toUri()
         var gameExists: Boolean
         if (BuildUtil.isGooglePlayBuild || FileUtil.isNativePath(path)) {
@@ -486,12 +494,7 @@ class GameAdapter(
         return final
     }
 
-    private fun showAboutGameDialog(
-        context: Context,
-        game: Game,
-        holder: GameViewHolder,
-        view: View
-    ) {
+    private fun showAboutGameDialog(context: Context, game: Game, view: View) {
         val bottomSheetView = inflater.inflate(R.layout.dialog_about_game, null)
 
         val bottomSheetDialog = BottomSheetDialog(context)
@@ -534,7 +537,7 @@ class GameAdapter(
         GameIconUtils.loadGameIcon(activity, game, bottomSheetView.findViewById(R.id.game_icon))
 
         bottomSheetView.findViewById<MaterialButton>(R.id.about_game_play).setOnClickListener {
-            val action = HomeNavigationDirections.actionGlobalEmulationActivity(holder.game)
+            val action = HomeNavigationDirections.actionGlobalEmulationActivity(game)
             view.findNavController().navigate(action)
         }
 
@@ -631,7 +634,7 @@ class GameAdapter(
         }
 
         bottomSheetView.findViewById<MaterialButton>(R.id.cheats).setOnClickListener {
-            val action = CheatsFragmentDirections.actionGlobalCheatsFragment(holder.game.titleId)
+            val action = CheatsFragmentDirections.actionGlobalCheatsFragment(game.titleId)
             view.findNavController().navigate(action)
             bottomSheetDialog.dismiss()
         }
@@ -640,8 +643,8 @@ class GameAdapter(
             SettingsActivity.launch(
                 context,
                 SettingsFile.FILE_NAME_CONFIG,
-                String.format("%016X", holder.game.titleId),
-                holder.game.title
+                String.format("%016X", game.titleId),
+                game.title
             )
             bottomSheetDialog.dismiss()
         }
@@ -662,12 +665,12 @@ class GameAdapter(
             compressDecompressButton.setOnClickListener {
                 val shouldCompress = !game.isCompressed
                 val recommendedExt = NativeLibrary.getRecommendedExtension(
-                    holder.game.path,
+                    game.path,
                     shouldCompress
                 )
-                val baseName = holder.game.filename.substringBeforeLast('.')
+                val baseName = game.filename.substringBeforeLast('.')
                 onRequestCompressOrDecompress?.invoke(
-                    holder.game.path,
+                    game.path,
                     "$baseName.$recommendedExt",
                     shouldCompress
                 )
