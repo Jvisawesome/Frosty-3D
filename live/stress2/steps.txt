@@ -14,8 +14,4 @@ tap Allow 889 505
 NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
 tap Next 1155 802
 tap Continue 1019 428
-NOT FOUND Look and music | on screen: []
-NOT FOUND Settings | on screen: []
-NOT FOUND Look and music | on screen: []
-NOT FOUND Cream | on screen: []
-STRESS 0  []
+COVER 0 
