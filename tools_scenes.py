@@ -58,11 +58,13 @@ def main():
             relook('Cream' if i % 2 == 0 else 'Glass city'); p = sh(f'pidof {P}').strip(); say('STRESS', i, p, sh(f'dumpsys meminfo {P} | grep -E "TOTAL PSS|GL mtrack|Graphics:|Activities"').split())
             if not p: return
         shot('end')
-    if PART == 'stress1': flip(12)
-    if PART == 'stress2': size(624, 986); time.sleep(3); flip(12)
-    if PART == 'stress3':
-        for i in range(10): size(*[(624, 986), (924, 1224), (1224, 924)][i % 3]); time.sleep(3); say('SIZE', i, sh(f'pidof {P}').strip())
-        shot('end')
+    if PART.startswith('stress'):
+        sh('setprop debug.frosty.v ' + {'stress1': 'off', 'stress2': 'flat', 'stress3': 'normal'}[PART])
+        sh(f'am force-stop {P}'); sh(f'monkey -p {P} 1'); time.sleep(8); shot('start')
+        for i in range(4):
+            size(624, 986); time.sleep(4); p = sh(f'pidof {P}').strip(); say('COVER', i, p); shot('cover')
+            if not p: return
+            size(1224, 924); time.sleep(3)
     if PART == 'glass':
         screens('glass'); tap('Turbo Comet Racers', long=True); shot('glass-game'); tap('Cheats', 2); shot('glass-cheats', 2); back(); back()
         relook('Classic'); shot('classic-menu'); tap('Options'); shot('classic-home'); tap('Settings'); shot('classic-settings')

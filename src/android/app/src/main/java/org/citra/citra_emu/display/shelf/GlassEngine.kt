@@ -76,6 +76,7 @@ internal class GlassEngine(
     }
 
     private fun open() {
+        check(variant != "off") { "switched off" }
         if (egl != null) return
         display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
         val version = IntArray(2)
@@ -93,7 +94,12 @@ internal class GlassEngine(
         egl = made
     }
 
+    private val variant = try {
+        Runtime.getRuntime().exec(arrayOf("getprop", "debug.frosty.v")).inputStream.bufferedReader().readText().trim()
+    } catch (_: Exception) { "" }
+
     private fun choose(samples: Int): EGLConfig? {
+        if (variant == "flat" && samples > 0) return null
         val wanted = intArrayOf(
             EGL14.EGL_RENDERABLE_TYPE, 0x40, // OpenGL ES 3
             EGL14.EGL_SURFACE_TYPE, EGL14.EGL_WINDOW_BIT,
