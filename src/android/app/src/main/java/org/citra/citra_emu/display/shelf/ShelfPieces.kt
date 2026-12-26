@@ -12,6 +12,7 @@ import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
@@ -23,6 +24,7 @@ import androidx.core.graphics.ColorUtils
 import kotlin.math.PI
 import kotlin.math.max
 import kotlin.math.sin
+import org.citra.citra_emu.display.look.CreamScreen
 
 /** Fades between white tints so what is behind a pane still shows a little */
 private fun frost(h: Float, strength: Float) = LinearGradient(
@@ -66,6 +68,10 @@ class BackdropView(context: Context, private val art: ShelfArt) : View(context) 
         val h = height.toFloat()
         val two = split in 1 until height
         val stage = if (two) split.toFloat() else h
+        if (art.cream) {
+            paper(canvas, w, h, stage, two)
+            return
+        }
         val b = art.world(world)
         if (b == null) {
             canvas.drawColor(0xFF8EDCF0.toInt())
@@ -110,9 +116,39 @@ class BackdropView(context: Context, private val art: ShelfArt) : View(context) 
         )
         canvas.drawRect(0f, split.toFloat(), w, top, hinge)
     }
+
+    /** Dotted paper with a few stars, and a white table below */
+    private fun paper(canvas: Canvas, w: Float, h: Float, stage: Float, two: Boolean) {
+        val dp = resources.displayMetrics.density
+        hinge.isAntiAlias = true
+        CreamScreen.paper(canvas, Rect(0, 0, width, stage.toInt()), dp, hinge)
+        fun star(x: Float, y: Float, r: Float, turn: Float, color: Int) {
+            hinge.color = color
+            Cream.star(canvas, x * w, y * stage, r * dp, turn, hinge)
+        }
+        star(.955f, .17f, 9f, 10f, Cream.YELLOW)
+        star(.045f, .60f, 7f, -14f, Cream.BLUE)
+        star(.72f, .235f, 6f, 20f, Cream.BLUE)
+        star(.10f, .24f, 6f, 6f, Cream.YELLOW)
+        if (!two) return
+        val top = split + gap.toFloat()
+        hinge.color = 0xFFFFFFFF.toInt()
+        canvas.drawRect(0f, split.toFloat(), w, h, hinge)
+        hinge.shader = LinearGradient(
+            0f,
+            split.toFloat(),
+            0f,
+            top + 4 * dp,
+            0xFFD9C6AB.toInt(),
+            0x00F5EADB,
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawRect(0f, split.toFloat(), w, top + 4 * dp, hinge)
+        hinge.shader = null
+    }
 }
 
-/** A glass bubble with a game's cartridge floating in it */
+/** A glass bubble with a game's cartridge floating in it; on paper, a coloured spot under it */
 @SuppressLint("ViewConstructor")
 class BubbleView(context: Context, private val art: ShelfArt, private val halo: Boolean) :
     View(context) {
@@ -160,8 +196,47 @@ class BubbleView(context: Context, private val art: ShelfArt, private val halo: 
     fun retire() {
         retired = true
         floating.cancel()
-        alpha = 0f
+        // the spot of colour stays under the live card
+        if (art.cream) invalidate() else alpha = 0f
     }
+
+    /** The spot under the card; not where the card at the side has its own colour */
+    var spot = true
+        set(value) {
+            field = value
+            invalidate()
+        }
+    private val color = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val shade = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    private fun onPaper(canvas: Canvas) {
+        val w = width.toFloat()
+        val c = w / 2
+        if (halo && spot) {
+            color.color = Cream.pale(Cream.tint(label))
+            canvas.drawCircle(c, c, w * .43f, color)
+        }
+        if (!hasGame) return
+        if (retired) {
+            Cream.shade(canvas, c, c + w * .335f, w * .29f, w * .045f, shade)
+            return
+        }
+        val lift = if (halo) bob * w * .01f else 0f
+        val turn = if (halo) -5f + bob * 1.6f else tilt
+        Cream.card(
+            canvas,
+            art,
+            label,
+            c,
+            c + lift,
+            w * (if (halo) .64f else .80f) * pop,
+            turn,
+            shade
+        )
+    }
+
+    /** How crooked a card without a spot lies there, in degrees */
+    var tilt = 0f
 
     override fun onVisibilityAggregated(isVisible: Boolean) {
         super.onVisibilityAggregated(isVisible)
@@ -169,6 +244,10 @@ class BubbleView(context: Context, private val art: ShelfArt, private val halo: 
     }
 
     override fun onDraw(canvas: Canvas) {
+        if (art.cream) {
+            onPaper(canvas)
+            return
+        }
         // The pictures are 400 units wide with a ball of radius 128 in the middle
         val unit = width / if (halo) 330f else 262f
         val size = 400 * unit
@@ -201,7 +280,9 @@ class GlassButton(
     context: Context,
     private val art: ShelfArt,
     private val shape: Shape,
-    private val icon: Drawable? = null
+    private val icon: Drawable? = null,
+    /** Yellow where the others are white, on paper */
+    private val bright: Boolean = false
 ) : View(context) {
     enum class Shape { KNOB, ORB, PILL }
 
@@ -230,7 +311,7 @@ class GlassButton(
 
     override fun drawableStateChanged() {
         super.drawableStateChanged()
-        val to = if (isPressed) .93f else 1f
+        val to = if (isPressed && !art.cream) .93f else 1f
         if (scaleX != to) animate().scaleX(to).scaleY(to).setDuration(110).start()
         invalidate()
     }
@@ -238,6 +319,10 @@ class GlassButton(
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val h = height.toFloat()
+        if (art.cream) {
+            onPaper(canvas, w, h)
+            return
+        }
         when (shape) {
             Shape.KNOB -> {
                 art.draw(canvas, art.knob, 0f, 0f, w, h)
@@ -274,6 +359,54 @@ class GlassButton(
             val e = h * .05f
             canvas.drawRoundRect(e, e, w - e, h - e, h / 2, h / 2, ring)
         }
+    }
+
+    private val flat = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** Thick and round, and it goes down when pressed */
+    private fun onPaper(canvas: Canvas, w: Float, h: Float) {
+        val knob = shape == Shape.KNOB
+        val m = if (knob) w * .06f else 2 * resources.displayMetrics.density
+        val edge = h * if (knob) .06f else .08f
+        val r = (h - 2 * m - edge) / 2
+        val down = if (isPressed) edge * .75f else 0f
+        flat.color = when {
+            !knob -> Cream.RED_EDGE
+            bright -> Cream.YELLOW_EDGE
+            else -> Cream.EDGE
+        }
+        canvas.drawRoundRect(m, m + edge, w - m, h - m, r, r, flat)
+        flat.color = when {
+            !knob -> Cream.RED
+            bright -> Cream.YELLOW
+            else -> 0xFFFFFFFF.toInt()
+        }
+        canvas.drawRoundRect(m, m + down, w - m, h - m - edge + down, r, r, flat)
+        val cy = m + r + down
+        if (isFocused && !isInTouchMode) {
+            ring.color = Cream.INK
+            ring.strokeWidth = h * .04f
+            canvas.drawRoundRect(m, m + down, w - m, h - m - edge + down, r, r, ring)
+        }
+        if (knob) {
+            val s = w * .36f
+            icon?.setTint(Cream.INK)
+            icon?.setBounds(
+                (w / 2 - s / 2).toInt(),
+                (cy - s / 2).toInt(),
+                (w / 2 + s / 2).toInt(),
+                (cy + s / 2).toInt()
+            )
+            icon?.draw(canvas)
+            return
+        }
+        paint.clearShadowLayer()
+        paint.textSize = fitted(h * .34f, w * .62f)
+        val a = h * .24f
+        val total = a + h * .12f + paint.measureText(text)
+        val l = (w - total) / 2
+        triangle(canvas, l + a / 2, cy, a)
+        canvas.drawText(text, l + a + h * .12f, cy + paint.textSize * .35f, paint)
     }
 
     private fun fitted(size: Float, room: Float): Float {
@@ -373,19 +506,72 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val glow = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val text = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ShelfArt.INK
+        color = art.ink
         typeface = art.textFont
         textAlign = Paint.Align.CENTER
     }
     private var lines = emptyList<String>()
+    private var note = ""
+    private var crooked = 0f
+    private val shade = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** A card with its name under it, and a coloured tag */
+    private fun onPaper(canvas: Canvas) {
+        val dp = resources.displayMetrics.density
+        val w = width.toFloat()
+        val size = w * .80f
+        val cy = w * .46f
+        fill.shader = null
+        if (title == null) {
+            val e = w * .13f
+            glow.color = Cream.EDGE
+            glow.strokeWidth = 2 * dp
+            glow.pathEffect = android.graphics.DashPathEffect(floatArrayOf(7 * dp, 6 * dp), 0f)
+            canvas.drawRoundRect(e, e, w - e, w - e, w * .12f, w * .12f, glow)
+            glow.pathEffect = null
+            return
+        }
+        val turn = if (chosen) -4f else crooked
+        if (chosen) {
+            val e = w * .055f
+            canvas.save()
+            canvas.rotate(turn, w / 2, cy)
+            fill.color = 0xFFFFFFFF.toInt()
+            canvas.drawRoundRect(e, cy - w / 2 + e, w - e, cy + w / 2 - e, w * .15f, w * .15f, fill)
+            glow.color = Cream.RED
+            glow.strokeWidth = 3.5f * dp
+            canvas.drawRoundRect(e, cy - w / 2 + e, w - e, cy + w / 2 - e, w * .15f, w * .15f, glow)
+            canvas.restore()
+        }
+        Cream.card(canvas, art, label, w / 2, cy, size, turn, shade)
+        text.color = art.ink
+        text.isFakeBoldText = false
+        text.textSize = (w * .095f).coerceIn(12 * dp, 16 * dp)
+        val name = shortened(title ?: "", w * .94f)
+        canvas.drawText(name, w / 2, w * 1.06f, text)
+        if (note.isEmpty()) return
+        val tint = Cream.tint(label)
+        text.textSize = (w * .078f).coerceIn(11 * dp, 13 * dp)
+        val tag = shortened(note, w * .8f)
+        val half = text.measureText(tag) / 2 + 9 * dp
+        val top = w * 1.10f
+        val tall = text.textSize * 1.7f
+        fill.color = Cream.pale(tint)
+        canvas.drawRoundRect(w / 2 - half, top, w / 2 + half, top + tall, tall, tall, fill)
+        text.color = Cream.mix(tint, 0xFF1E1A10.toInt(), .62f)
+        canvas.drawText(tag, w / 2, top + tall / 2 + text.textSize * .36f, text)
+    }
 
     init {
         isFocusable = true
         defaultFocusHighlightEnabled = false
     }
 
-    fun bind(title: String?, label: Bitmap?, chosen: Boolean) {
+    /** @param note a word about it for the paper look, which writes it under the name */
+    fun bind(title: String?, label: Bitmap?, chosen: Boolean, note: String = "") {
         val changed = this.title != title
+        this.note = note
+        crooked = ((title.hashCode() and 0xFF) % 5 - 2) * .8f
         this.title = title
         this.label = label
         contentDescription = title
@@ -422,7 +608,7 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
 
     override fun onMeasure(widthSpec: Int, heightSpec: Int) {
         val w = MeasureSpec.getSize(widthSpec)
-        setMeasuredDimension(w, w)
+        setMeasuredDimension(w, if (art.cream) (w * PAPER_TALL).toInt() else w)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -456,6 +642,10 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
     }
 
     override fun onDraw(canvas: Canvas) {
+        if (art.cream) {
+            onPaper(canvas)
+            return
+        }
         val w = width.toFloat()
         val e = w * .075f
         val r = w * .135f
@@ -486,6 +676,11 @@ class TileView(context: Context, private val art: ShelfArt) : View(context) {
         val base = w * .803f + text.textSize * .36f - step * (lines.size - 1) / 2
         lines.forEachIndexed { i, line -> canvas.drawText(line, w / 2, base + i * step, text) }
     }
+
+    companion object {
+        /** A place on the paper shelf is this much taller than wide, for the name */
+        const val PAPER_TALL = 1.30f
+    }
 }
 
 /** Which game of how many */
@@ -514,6 +709,12 @@ class DotsView(context: Context, private val art: ShelfArt) : View(context) {
         val cy = height / 2f
         for (i in first until first + n) {
             val w = if (i == at) wide else d
+            if (art.cream) {
+                paint.color = if (i == at) Cream.RED else 0xFFE0CFB4.toInt()
+                canvas.drawRoundRect(x, cy - d / 2, x + w, cy + d / 2, d, d, paint)
+                x += w + gap
+                continue
+            }
             paint.color = 0xD0FFFFFF.toInt()
             canvas.drawRoundRect(x - dp, cy - d / 2 - dp, x + w + dp, cy + d / 2 + dp, d, d, paint)
             paint.color = if (i == at) {

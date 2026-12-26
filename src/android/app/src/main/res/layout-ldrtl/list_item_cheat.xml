@@ -5,7 +5,7 @@
     android:id="@+id/cheat_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:background="?attr/lookRow"
     android:paddingVertical="16dp"
     android:paddingHorizontal="20dp"
     android:focusable="true"
@@ -13,7 +13,7 @@
 
     <TextView
         android:id="@+id/text_name"
-        style="@style/TextAppearance.AppCompat.Headline"
+        style="?attr/textAppearanceBodyLarge"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/spacing_large"

@@ -6,7 +6,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/path"
-        style="@style/TextAppearance.Material3.BodyMedium"
+        style="?attr/textAppearanceBodyMedium"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"

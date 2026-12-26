@@ -20,7 +20,7 @@
                 android:layout_gravity="center_horizontal"/>
 
             <com.google.android.material.textview.MaterialTextView
-                style="@style/TextAppearance.Material3.HeadlineLarge"
+                style="?attr/textAppearanceHeadlineLarge"
                 android:id="@+id/text_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -28,7 +28,7 @@
                 tools:text="@string/license_adreno_tools" />
 
             <com.google.android.material.textview.MaterialTextView
-                style="@style/TextAppearance.Material3.BodyLarge"
+                style="?attr/textAppearanceBodyLarge"
                 android:id="@+id/text_link"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
                 tools:text="@string/license_adreno_tools_link" />
 
             <com.google.android.material.textview.MaterialTextView
-                style="@style/TextAppearance.Material3.BodyLarge"
+                style="?attr/textAppearanceBodyLarge"
                 android:id="@+id/text_copyright"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -48,7 +48,7 @@
                 tools:text="@string/license_adreno_tools_copyright" />
 
             <com.google.android.material.textview.MaterialTextView
-                style="@style/TextAppearance.Material3.BodyMedium"
+                style="?attr/textAppearanceBodyMedium"
                 android:id="@+id/text_license"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

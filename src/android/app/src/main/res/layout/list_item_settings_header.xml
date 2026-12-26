@@ -6,22 +6,23 @@
     android:orientation="vertical"
     android:focusable="false"
     android:clickable="false"
-    android:padding="16dp">
+    android:paddingHorizontal="?attr/lookRowPadding"
+    android:paddingVertical="16dp">
 
 <com.google.android.material.textview.MaterialTextView
 
     android:id="@+id/text_header_name"
-    style="@style/TextAppearance.Material3.TitleSmall"
+    style="?attr/textAppearanceTitleSmall"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_gravity="start|center_vertical"
     android:textAlignment="viewStart"
-    android:textColor="?attr/colorPrimary"
+    android:textColor="?attr/lookHeader"
     android:textStyle="bold"
     tools:text="CPU Settings" />
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/text_header_description"
-        style="@style/TextAppearance.Material3.BodySmall"
+        style="?attr/textAppearanceBodySmall"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/spacing_small"

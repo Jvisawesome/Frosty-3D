@@ -35,7 +35,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/title"
-                style="@style/TextAppearance.Material3.TitleMedium"
+                style="?attr/textAppearanceTitleMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="none"
@@ -47,7 +47,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/version"
-                style="@style/TextAppearance.Material3.BodyMedium"
+                style="?attr/textAppearanceBodyMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
@@ -60,7 +60,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/description"
-                style="@style/TextAppearance.Material3.BodyMedium"
+                style="?attr/textAppearanceBodyMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"

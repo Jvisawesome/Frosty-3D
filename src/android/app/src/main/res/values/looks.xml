@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- What the menu looks change in the screens. The plain look keeps what was there. -->
+    <attr name="lookScreen" format="reference|color" />
+    <attr name="lookInner" format="reference|color" />
+    <attr name="lookRow" format="reference|color" />
+    <attr name="lookCard" format="reference|color" />
+    <attr name="lookBadge" format="reference|color" />
+    <attr name="lookBar" format="reference|color" />
+    <attr name="lookSheet" format="reference|color" />
+    <attr name="lookIcon" format="color" />
+    <attr name="lookHeader" format="color" />
+    <attr name="lookRowPadding" format="dimension" />
+    <attr name="lookCardGap" format="dimension" />
+
+    <style name="Theme.Citra.Glass" parent="Theme.Citra">
+        <item name="colorPrimary">#FF08719F</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorPrimaryContainer">#FFB5E6FA</item>
+        <item name="colorOnPrimaryContainer">#FF06283F</item>
+        <item name="colorSecondary">#FF2C6A86</item>
+        <item name="colorOnSecondary">#FFFFFFFF</item>
+        <item name="colorSecondaryContainer">#FFC6EAF7</item>
+        <item name="colorOnSecondaryContainer">#FF06283F</item>
+        <item name="colorTertiary">#FF0B7A72</item>
+        <item name="colorOnTertiary">#FFFFFFFF</item>
+        <item name="colorTertiaryContainer">#FFB8F0E8</item>
+        <item name="colorOnTertiaryContainer">#FF00302C</item>
+        <item name="colorSurfaceVariant">#FFD3ECF6</item>
+        <item name="colorOnSurfaceVariant">#FF27536C</item>
+        <item name="colorOutline">#FF5F8DA4</item>
+        <item name="colorOutlineVariant">#FFAFD2E0</item>
+        <item name="android:colorBackground">#FFE6F6FC</item>
+        <item name="colorOnBackground">#FF06283F</item>
+        <item name="colorSurface">#FFE6F6FC</item>
+        <item name="colorOnSurface">#FF06283F</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFFFF</item>
+        <item name="colorSurfaceContainerLow">#FFF1FAFE</item>
+        <item name="colorSurfaceContainer">#FFE9F7FC</item>
+        <item name="colorSurfaceContainerHigh">#FFF0FAFE</item>
+        <item name="colorSurfaceContainerHighest">#FFD8EEF7</item>
+        <item name="colorSurfaceInverse">#FF06283F</item>
+        <item name="colorOnSurfaceInverse">#FFFFFFFF</item>
+        <item name="colorPrimaryInverse">#FFB5E6FA</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="lookScreen">@drawable/look_glass_screen</item>
+        <item name="lookInner">@android:color/transparent</item>
+        <item name="lookRow">@drawable/look_glass_row</item>
+        <item name="lookCard">@drawable/look_glass_card</item>
+        <item name="lookBadge">@drawable/look_glass_badge</item>
+        <item name="lookBar">@drawable/look_glass_bar</item>
+        <item name="lookSheet">@drawable/look_glass_sheet</item>
+        <item name="lookIcon">#FF0A4766</item>
+        <item name="lookHeader">#FF0A4766</item>
+        <item name="lookRowPadding">28dp</item>
+        <item name="lookCardGap">10dp</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Look.Glass.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Look.Glass.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Look.Glass.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Look.Glass.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Look.Glass.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Look.Glass.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Look.Glass.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Look.Glass.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Look.Glass.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Look.Glass.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Look.Glass.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Look.Glass.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Look.Glass.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Look.Glass.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Look.Glass.LabelSmall</item>
+        <item name="android:textViewStyle">@style/Widget.Look.Glass.Text</item>
+        <item name="appBarLayoutStyle">@style/Widget.Look.AppBar</item>
+        <item name="toolbarStyle">@style/Widget.Look.Toolbar</item>
+        <item name="collapsingToolbarLayoutMediumStyle">@style/Widget.Look.CollapsingToolbar</item>
+        <item name="materialCardViewFilledStyle">@style/Widget.Look.Glass.Card</item>
+        <item name="materialCardViewOutlinedStyle">@style/Widget.Look.Glass.Card</item>
+        <item name="materialCardViewStyle">@style/Widget.Look.Glass.Card</item>
+        <item name="bottomNavigationStyle">@style/Widget.Look.BottomBar</item>
+        <item name="navigationRailStyle">@style/Widget.Look.Rail</item>
+        <item name="navigationViewStyle">@style/Widget.Look.Drawer</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Look.Dialog</item>
+    </style>
+
+    <style name="Widget.Look.Glass.Text" parent="android:Widget.Material.TextView">
+        <item name="fontFamily">@font/glass_text</item>
+        <item name="android:fontFamily">@font/glass_text</item>
+    </style>
+
+    <style name="Widget.Look.Glass.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">#E6F8FDFF</item>
+        <item name="strokeColor">#FF8DB9CC</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Look.Card</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">40sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">34sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">21sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/glass_title</item>
+        <item name="android:fontFamily">@font/glass_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/glass_text</item>
+        <item name="android:fontFamily">@font/glass_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/glass_text</item>
+        <item name="android:fontFamily">@font/glass_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/glass_text</item>
+        <item name="android:fontFamily">@font/glass_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/glass_text</item>
+        <item name="android:fontFamily">@font/glass_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/glass_text</item>
+        <item name="android:fontFamily">@font/glass_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Glass.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/glass_text</item>
+        <item name="android:fontFamily">@font/glass_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Theme.Citra.Cream" parent="Theme.Citra">
+        <item name="colorPrimary">#FFC9302A</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorPrimaryContainer">#FFFFDDD7</item>
+        <item name="colorOnPrimaryContainer">#FF4A100C</item>
+        <item name="colorSecondary">#FF6B5748</item>
+        <item name="colorOnSecondary">#FFFFFFFF</item>
+        <item name="colorSecondaryContainer">#FFFFE6A6</item>
+        <item name="colorOnSecondaryContainer">#FF3D2C00</item>
+        <item name="colorTertiary">#FF2F7030</item>
+        <item name="colorOnTertiary">#FFFFFFFF</item>
+        <item name="colorTertiaryContainer">#FFE3F4DC</item>
+        <item name="colorOnTertiaryContainer">#FF14390F</item>
+        <item name="colorSurfaceVariant">#FFF6EADA</item>
+        <item name="colorOnSurfaceVariant">#FF6F5F54</item>
+        <item name="colorOutline">#FF9A8675</item>
+        <item name="colorOutlineVariant">#FFE6D7C2</item>
+        <item name="android:colorBackground">#FFFFF6E9</item>
+        <item name="colorOnBackground">#FF3A2E28</item>
+        <item name="colorSurface">#FFFFF6E9</item>
+        <item name="colorOnSurface">#FF3A2E28</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFFFF</item>
+        <item name="colorSurfaceContainerLow">#FFFFFBF4</item>
+        <item name="colorSurfaceContainer">#FFFFF9F0</item>
+        <item name="colorSurfaceContainerHigh">#FFFFFCF7</item>
+        <item name="colorSurfaceContainerHighest">#FFF3E6D3</item>
+        <item name="colorSurfaceInverse">#FF3A2E28</item>
+        <item name="colorOnSurfaceInverse">#FFFFFFFF</item>
+        <item name="colorPrimaryInverse">#FFFFDDD7</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="lookScreen">@drawable/look_cream_screen</item>
+        <item name="lookInner">@android:color/transparent</item>
+        <item name="lookRow">@drawable/look_cream_row</item>
+        <item name="lookCard">@drawable/look_cream_card</item>
+        <item name="lookBadge">@drawable/look_cream_badge</item>
+        <item name="lookBar">@drawable/look_cream_bar</item>
+        <item name="lookSheet">@drawable/look_cream_sheet</item>
+        <item name="lookIcon">?attr/colorPrimary</item>
+        <item name="lookHeader">?attr/colorPrimary</item>
+        <item name="lookRowPadding">28dp</item>
+        <item name="lookCardGap">10dp</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Look.Cream.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Look.Cream.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Look.Cream.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Look.Cream.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Look.Cream.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Look.Cream.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Look.Cream.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Look.Cream.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Look.Cream.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Look.Cream.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Look.Cream.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Look.Cream.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Look.Cream.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Look.Cream.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Look.Cream.LabelSmall</item>
+        <item name="android:textViewStyle">@style/Widget.Look.Cream.Text</item>
+        <item name="appBarLayoutStyle">@style/Widget.Look.AppBar</item>
+        <item name="toolbarStyle">@style/Widget.Look.Toolbar</item>
+        <item name="collapsingToolbarLayoutMediumStyle">@style/Widget.Look.CollapsingToolbar</item>
+        <item name="materialCardViewFilledStyle">@style/Widget.Look.Cream.Card</item>
+        <item name="materialCardViewOutlinedStyle">@style/Widget.Look.Cream.Card</item>
+        <item name="materialCardViewStyle">@style/Widget.Look.Cream.Card</item>
+        <item name="bottomNavigationStyle">@style/Widget.Look.BottomBar</item>
+        <item name="navigationRailStyle">@style/Widget.Look.Rail</item>
+        <item name="navigationViewStyle">@style/Widget.Look.Drawer</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Look.Dialog</item>
+    </style>
+
+    <style name="Widget.Look.Cream.Text" parent="android:Widget.Material.TextView">
+        <item name="fontFamily">@font/cream_text</item>
+        <item name="android:fontFamily">@font/cream_text</item>
+    </style>
+
+    <style name="Widget.Look.Cream.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">#FFFFFFFF</item>
+        <item name="strokeColor">#FFE9DCC8</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Look.Card</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">29sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">23sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">21sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/cream_title</item>
+        <item name="android:fontFamily">@font/cream_title</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/cream_text</item>
+        <item name="android:fontFamily">@font/cream_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/cream_text</item>
+        <item name="android:fontFamily">@font/cream_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/cream_text</item>
+        <item name="android:fontFamily">@font/cream_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/cream_text</item>
+        <item name="android:fontFamily">@font/cream_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/cream_text</item>
+        <item name="android:fontFamily">@font/cream_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Look.Cream.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/cream_text</item>
+        <item name="android:fontFamily">@font/cream_text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="ShapeAppearance.Look.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="ThemeOverlay.Look.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
+        <item name="android:windowDimAmount">0.45</item>
+    </style>
+
+    <!-- The scenery goes on behind the bars -->
+    <style name="Widget.Look.AppBar" parent="Widget.Material3.AppBarLayout">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="liftOnScroll">false</item>
+        <item name="liftOnScrollColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.Look.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.Look.CollapsingToolbar" parent="Widget.Material3.CollapsingToolbar.Medium">
+        <item name="contentScrim">@android:color/transparent</item>
+        <item name="statusBarScrim">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.Look.BottomBar" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">?attr/lookBar</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Look.Indicator</item>
+    </style>
+
+    <style name="Widget.Look.Rail" parent="Widget.Material3.NavigationRailView">
+        <item name="android:background">?attr/lookBar</item>
+    </style>
+
+    <style name="Widget.Look.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <style name="Widget.Look.Drawer" parent="Widget.Material3.NavigationView">
+        <item name="android:background">?attr/lookScreen</item>
+        <item name="itemShapeAppearance">@style/ShapeAppearance.Look.Card</item>
+    </style>
+</resources>

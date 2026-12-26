@@ -4,11 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
+    android:background="?attr/lookRow"
     android:clickable="true"
     android:focusable="true"
     android:minHeight="72dp"
-    android:padding="16dp">
+    android:paddingHorizontal="?attr/lookRowPadding"
+    android:paddingVertical="16dp">
 
     <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/switch_widget"
@@ -29,7 +30,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/text_setting_name"
-            style="@style/TextAppearance.Material3.HeadlineMedium"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAlignment="viewStart"
@@ -39,7 +40,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/text_setting_description"
-            style="@style/TextAppearance.Material3.BodySmall"
+            style="?attr/textAppearanceBodySmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_small"
@@ -48,7 +49,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/message_use_global"
-            style="@style/TextAppearance.Material3.LabelMedium"
+            style="?attr/textAppearanceLabelMedium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
