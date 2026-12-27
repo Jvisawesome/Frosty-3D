@@ -2070,7 +2070,7 @@ class EmulationFragment :
                     TurboHelper.setTurboEnabled(false, false)
                     Thread({
                         Log.debug("[EmulationFragment] Starting emulation thread.")
-                        NativeLibrary.run(gamePath)
+                        Unit // preview: no core
                     }, "NativeEmulation").start()
                 }
 
