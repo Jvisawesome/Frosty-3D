@@ -8,6 +8,7 @@ import android.app.Presentation
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
@@ -69,6 +70,15 @@ class SecondaryDisplay(val context: Context) : DisplayManager.DisplayListener {
         Context.POWER_SERVICE
     ) as PowerManager
     private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Keeps the Wi-Fi awake between the pictures sent to a wireless TV, which saves some delay */
+    private val quickWifi = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        (context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager)
+            ?.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "Frosty3D:tv")
+            ?.apply { setReferenceCounted(false) }
+    } else {
+        null
+    }
 
     private val pendingUpdateRunnable = Runnable { performUpdateDisplay() }
 
@@ -184,6 +194,7 @@ class SecondaryDisplay(val context: Context) : DisplayManager.DisplayListener {
         try {
             pres = SecondaryDisplayPresentation(context, displayToUse!!, this)
             pres?.show()
+            if (displayToUse != vd.display) quickWifi?.acquire()
         }
         // catch BadTokenException and InvalidDisplayException,
         // the display became invalid asynchronously, so we can assign to null
@@ -209,6 +220,7 @@ class SecondaryDisplay(val context: Context) : DisplayManager.DisplayListener {
             pres?.dismiss()
         } catch (_: Exception) { }
         pres = null
+        if (quickWifi?.isHeld == true) quickWifi.release()
     }
 
     fun releaseVD() {
@@ -253,6 +265,10 @@ class SecondaryDisplayPresentation(
                 WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
         }
         window?.setFlags(flags, flags)
+        // Asks the TV for its game mode, without the picture processing that takes time
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window?.attributes = window?.attributes?.apply { preferMinimalPostProcessing = true }
+        }
 
         // Initialize SurfaceView
         surfaceView = SurfaceView(context)
