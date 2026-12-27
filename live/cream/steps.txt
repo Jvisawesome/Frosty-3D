@@ -53,9 +53,9 @@ hotkey_pause_resume =
 hotkey_q
 tap Settings 1161 77
 tap TV skin 416 405
-tap Glass city 889 313
-NOT FOUND Side by side | on screen: ['TV skin', 'Console', 'Glass city', 'Cream', 'No skin', 'Done']
-tap Done 1118 763
+tap Glass city 473 359
+tap Side by side 129 522
+tap Done 1118 638
 tap Super Mario 3D Land 122 745
 tap Play 1093 277
 NOT FOUND Settings | on screen: []
