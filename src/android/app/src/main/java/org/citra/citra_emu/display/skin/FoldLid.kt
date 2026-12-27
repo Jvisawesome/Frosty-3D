@@ -5,6 +5,7 @@
 package org.citra.citra_emu.display.skin
 
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
@@ -20,7 +21,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.AccelerateInterpolator
-import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -36,6 +36,7 @@ import org.citra.citra_emu.activities.EmulationActivity
  *
  * Android recreates the game screen when the phone folds, so the state lives here.
  */
+@SuppressLint("StaticFieldLeak") // let go when the next game screen appears or the game ends
 object FoldLid {
     private const val PREFERENCE = "foldLid"
     private const val LAST_SKIN = "lastSkinId"
@@ -47,6 +48,12 @@ object FoldLid {
     /** True while the console is closed by folding */
     var isClosed = false
         private set
+
+    /** Asks the hinge for as long as one game screen lives */
+    private var hingeWatch: HingeWatch? = null
+
+    /** The lid on the current game screen */
+    private var closedFrame: View? = null
 
     /** True from unfolding until the opening has been seen */
     private var opening = false
@@ -86,14 +93,97 @@ object FoldLid {
         val open = activity.resources.configuration.smallestScreenWidthDp >= LARGE_DISPLAY_DP
         val previous = wasOpen
         wasOpen = open
+        hingeWatch?.stop()
+        hingeWatch = null
+        closedFrame = null
         when {
             // Also when the screen was made again while opening, for example to turn it
             open && (isClosed || opening) -> openLid(activity)
+
             open && holdingUpright -> watchForUpright(activity)
+
             // Still folded, but the screen was made again (for example after turning the phone)
-            !open && isClosed -> closeLid(activity, animate = false)
-            !open && gameRunning && previous == true && isWanted(activity) -> closeLid(activity)
+            !open && isClosed -> {
+                closeLid(activity, animate = false)
+                // With a TV the inner screen counts as small too, so only the hinge can tell
+                askHinge(activity) { folded ->
+                    if (folded || !isOnTv(activity)) return@askHinge false
+                    wasOpen = true
+                    openAtOnce(activity)
+                    true
+                }
+            }
+
+            !open && gameRunning && previous == true && isWanted(activity) ->
+                closeIfFolded(activity)
+
+            !open -> askHinge(activity) { folded ->
+                wasOpen = !folded
+                true
+            }
         }
+    }
+
+    /**
+     * The screen got small. That is not always from folding: while the phone is mirrored to a TV,
+     * its picture has the TV's shape, which makes the inner screen small as well. The hinge knows.
+     */
+    private fun closeIfFolded(activity: Activity) {
+        // Dark until it is clear, so that nothing flashes up before the lid
+        val cover = frame(activity)
+        activity.addContentView(cover, ViewGroup.LayoutParams(MATCH, MATCH))
+        var known = false
+        // Until then nothing has changed, also if the screen is made again meanwhile
+        wasOpen = true
+        fun decide(folded: Boolean) {
+            if (known || activity.isDestroyed) return
+            known = true
+            wasOpen = !folded
+            if (folded) closeLid(activity)
+            remove(cover)
+        }
+        val asked = askHinge(activity) { folded ->
+            decide(folded)
+            true
+        }
+        if (!asked) {
+            decide(!isOnTv(activity))
+        } else {
+            cover.postDelayed({ decide(!isOnTv(activity)) }, HINGE_PATIENCE)
+        }
+    }
+
+    /**
+     * Reports whether the phone is folded, now and whenever the hinge moves, until [onFolded]
+     * returns true or the screen is made again. Returns false if there is no hinge to ask.
+     */
+    private fun askHinge(activity: Activity, onFolded: (Boolean) -> Boolean): Boolean {
+        val watch = HingeWatch(activity) { angle ->
+            if (onFolded(angle < OPEN_ANGLE)) {
+                hingeWatch?.stop()
+                hingeWatch = null
+            }
+        }
+        if (!watch.isAvailable) return false
+        hingeWatch = watch
+        watch.start()
+        return true
+    }
+
+    /** Whether the game has a TV, or another screen that isn't part of the phone */
+    private fun isOnTv(activity: Activity) =
+        (activity as? EmulationActivity)?.secondaryDisplayManager?.availableDisplays
+            ?.isNotEmpty() == true
+
+    /** Without the animation, which needs the inner screen in its own shape */
+    private fun openAtOnce(activity: Activity) {
+        isClosed = false
+        closedOrientation = null
+        NativeLibrary.setShellClosed(false)
+        activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        applyOrientation(activity)
+        closedFrame?.let { remove(it) }
+        closedFrame = null
     }
 
     /** Called when the game ends, so the next game starts with the lid open. */
@@ -102,6 +192,9 @@ object FoldLid {
         isClosed = false
         opening = false
         stopWatching()
+        hingeWatch?.stop()
+        hingeWatch = null
+        closedFrame = null
         wasOpen = null
         closedOrientation = null
     }
@@ -136,8 +229,10 @@ object FoldLid {
     fun orientation(setting: Int): Int = closedOrientation
         ?: when {
             opening -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+
             holdingUpright && setting == ActivityInfo.SCREEN_ORIENTATION_USER ->
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+
             else -> setting
         }
 
@@ -172,6 +267,7 @@ object FoldLid {
         // A closed console doesn't keep its screen on
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val frame = frame(activity)
+        closedFrame = frame
         activity.addContentView(frame, ViewGroup.LayoutParams(MATCH, MATCH))
         val lid = lid(activity, turn = true)
         if (!animate) {
@@ -492,6 +588,9 @@ object FoldLid {
             }
         )
     }
+
+    /** How long to wait for the hinge's first word, in milliseconds */
+    private const val HINGE_PATIENCE = 400L
 
     private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 
