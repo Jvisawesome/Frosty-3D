@@ -53,4 +53,4 @@ hotkey_pause_resume =
 hotkey_q
 tap Super Mario 3D Land 122 745
 tap Play 1093 277
-NOT FOUND menu_secondary_screen_layout|.*Secondary.* | on screen: ['Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Frosty 3D', 'Gmail', 'Google', 'Maps', 'Messages', 'Phone', 'Photos', 'Settings', 'TMoble', 'YouTube', 'YT Music', 'Clock', 'Contacts', 'Calendar', 'Maps', 'Phone', 'Settings', 'Search', 'Google app', 'Search apps, web and more', 'Voice search', 'Google Lens', 'Home', 'Search', 'Google app', 'Voice search', 'Google Lens', 'Gmail', 'Chrome', 'YouTube', 'Photos', 'Messages', 'Frosty 3D']
+NOT FOUND menu_secondary_screen_layout|.*Secondary.* | on screen: ['Sun, Dec 27', 'Home', 'Search', 'Google app', 'Voice search', 'Google Lens', 'Phone', 'Messages', 'Chrome', 'Camera', 'Gmail', 'Frosty 3D']
