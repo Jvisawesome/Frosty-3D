@@ -15,7 +15,7 @@ n = 0
 stream = subprocess.Popen(['adb', 'logcat'], stdout=open(f'{OUT}/stream.txt', 'wb'))
 def shot(name, wait=1.2):
     global n; time.sleep(wait)
-    open(f'{OUT}/{n:02d}-{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', out=True)); n += 1
+    open(f'{OUT}/{n:02d}-{name}.png', 'wb').write((lambda b: b[max(b.find(b'\x89PNG'), 0):])(adb('exec-out', 'screencap', '-p', out=True))); n += 1
 def nodes():
     sh('uiautomator dump /sdcard/ui.xml')
     try: root = ET.fromstring(adb('exec-out', 'cat', '/sdcard/ui.xml', out=True))

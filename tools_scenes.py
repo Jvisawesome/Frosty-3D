@@ -59,7 +59,7 @@ def tv():
     sh('am force-stop ' + P)
     cfg = sh('ls /sdcard/Frosty/config/config.ini; cat /sdcard/Frosty/config/config.ini | grep -v "^#" | grep .'); say(cfg[:600])
     sh('mkdir -p /sdcard/Frosty/config')
-    open('/tmp/c.ini', 'w').write('[Renderer]\nbg_red = 1\nbg_blue = 0\nbg_green = 0\n[Layout]\nbg_red = 1\n'); adb('push', '/tmp/c.ini', '/sdcard/Frosty/config/config.ini')
+    open('/tmp/c.ini', 'w').write('[Renderer]\ngraphics_api = 1\nbg_red = 1\nbg_blue = 0\nbg_green = 0\n[Layout]\nbg_red = 1\n'); adb('push', '/tmp/c.ini', '/sdcard/Frosty/config/config.ini')
     sh(f'monkey -p {P} 1'); time.sleep(9)
     if PART == 'glass':
         boot('console')
