@@ -1,477 +1,378 @@
- for track-id
-12-27 00:08:14.272  6871  7009 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-27 00:08:14.272  6871  7009 D CCodecConfig: no c2 equivalents for flags
-12-27 00:08:14.272  6871  7009 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
-12-27 00:08:14.272  6871  7009 W Codec2Client: query -- param skipped: index = 1107298332.
-12-27 00:08:14.272  6871  7009 D CCodec  : encoding statistics level = 0
-12-27 00:08:14.272  6871  7009 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t bitrate = 64000
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t channel-count = 1
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t max-input-size = 65536
-12-27 00:08:14.272  6871  7009 D CCodec  :   string mime = "audio/raw"
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t pcm-encoding = 2
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t sample-rate = 44100
-12-27 00:08:14.272  6871  7009 D CCodec  : }
-12-27 00:08:14.272  6871  7009 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t channel-count = 1
-12-27 00:08:14.272  6871  7009 D CCodec  :   string mime = "audio/raw"
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t pcm-encoding = 2
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t sample-rate = 44100
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t channel-mask = 0
-12-27 00:08:14.272  6871  7009 D CCodec  :   int32_t android._config-pcm-encoding = 2
-12-27 00:08:14.272  6871  7009 D CCodec  : }
-12-27 00:08:14.272  6871  7009 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-27 00:08:14.272  6871  7009 W Codec2Client: query -- param skipped: index = 1342179345.
-12-27 00:08:14.272  6871  7009 W Codec2Client: query -- param skipped: index = 2415921170.
-12-27 00:08:14.273  6871  7009 D CCodecBufferChannel: [c2.android.raw.decoder#653] Created input block pool with allocatorID 16 => poolID 26 - OK (0)
-12-27 00:08:14.273  6871  7009 I CCodecBufferChannel: [c2.android.raw.decoder#653] Created output block pool with allocatorID 16 => poolID 46 - OK
-12-27 00:08:14.273  6871  7009 D CCodecBufferChannel: [c2.android.raw.decoder#653] Configured output block pool ids 46 => OK
-12-27 00:08:14.273   474  7010 D SimpleC2Component: Using output block pool with poolID 46 => got 46 - 0
-12-27 00:08:14.274   464   893 D MediaBufferGroup: creating MemoryDealer
-12-27 00:08:14.278   521  2636 D CoreBackPreview: Window{f9b3817 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.activities.EmulationActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8ec7be9, mPriority=0, mIsAnimationCallback=false}
-12-27 00:08:14.279  6871  7009 D CCodecBufferChannel: [c2.android.raw.decoder#653] MediaCodec discarded an unknown buffer
-12-27 00:08:14.279  6871  7009 D CCodecBufferChannel: [c2.android.raw.decoder#653] MediaCodec discarded an unknown buffer
-12-27 00:08:14.279  6871  7009 D CCodecBufferChannel: [c2.android.raw.decoder#653] MediaCodec discarded an unknown buffer
-12-27 00:08:14.283   521   767 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 2]
-12-27 00:08:14.288  6871  7009 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-27 00:08:14.289   474   878 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-27 00:08:14.289   474   878 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7443e6237288 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-27 00:08:14.289  6871  6993 D MediaCodec: flushMediametrics
-12-27 00:08:14.294  6871  6993 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
-12-27 00:08:14.294  6871  7013 D CCodec  : allocate(c2.android.raw.decoder)
-12-27 00:08:14.295  6871  7013 I CCodec  : setting up 'default' as default (vendor) store
-12-27 00:08:14.295  6871  7013 I CCodec  : Created component [c2.android.raw.decoder]
-12-27 00:08:14.295  6871  7013 D CCodecConfig: read media type: audio/raw
-12-27 00:08:14.296  6871  7013 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-27 00:08:14.296  6871  7013 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-27 00:08:14.296  6871  7013 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-27 00:08:14.296  6871  7013 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-27 00:08:14.296  6871  7013 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-27 00:08:14.296  6871  7013 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-27 00:08:14.296  6871  7013 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-27 00:08:14.296  6871  7013 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-27 00:08:14.296  6871  7013 D CCodecConfig: c2 config diff is Dict {
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-27 00:08:14.296  6871  7013 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-27 00:08:14.296  6871  7013 D CCodecConfig: }
-12-27 00:08:14.297  6871  7013 D MediaCodec: flushMediametrics
-12-27 00:08:14.298  6871  7013 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-27 00:08:14.298  6871  7013 D CCodecConfig: no c2 equivalents for durationUs
-12-27 00:08:14.298  6871  7013 D CCodecConfig: no c2 equivalents for track-id
-12-27 00:08:14.298  6871  7013 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-27 00:08:14.298  6871  7013 D CCodecConfig: no c2 equivalents for flags
-12-27 00:08:14.298  6871  7013 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
-12-27 00:08:14.298  6871  7013 W Codec2Client: query -- param skipped: index = 1107298332.
-12-27 00:08:14.298  6871  7013 D CCodec  : encoding statistics level = 0
-12-27 00:08:14.298  6871  7013 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t bitrate = 64000
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t channel-count = 1
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t max-input-size = 65536
-12-27 00:08:14.298  6871  7013 D CCodec  :   string mime = "audio/raw"
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t pcm-encoding = 2
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t sample-rate = 44100
-12-27 00:08:14.298  6871  7013 D CCodec  : }
-12-27 00:08:14.298  6871  7013 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t channel-count = 1
-12-27 00:08:14.298  6871  7013 D CCodec  :   string mime = "audio/raw"
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t pcm-encoding = 2
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t sample-rate = 44100
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t channel-mask = 0
-12-27 00:08:14.298  6871  7013 D CCodec  :   int32_t android._config-pcm-encoding = 2
-12-27 00:08:14.298  6871  7013 D CCodec  : }
-12-27 00:08:14.298  6871  7013 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-27 00:08:14.298  6871  7013 W Codec2Client: query -- param skipped: index = 1342179345.
-12-27 00:08:14.298  6871  7013 W Codec2Client: query -- param skipped: index = 2415921170.
-12-27 00:08:14.298  6871  7013 D CCodecBufferChannel: [c2.android.raw.decoder#405] Created input block pool with allocatorID 16 => poolID 27 - OK (0)
-12-27 00:08:14.299  6871  7013 I CCodecBufferChannel: [c2.android.raw.decoder#405] Created output block pool with allocatorID 16 => poolID 47 - OK
-12-27 00:08:14.299  6871  7013 D CCodecBufferChannel: [c2.android.raw.decoder#405] Configured output block pool ids 47 => OK
-12-27 00:08:14.299   474  7014 D SimpleC2Component: Using output block pool with poolID 47 => got 47 - 0
-12-27 00:08:14.299   464   893 D MediaBufferGroup: creating MemoryDealer
-12-27 00:08:14.305   521   767 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
-12-27 00:08:14.306  6871  7013 D CCodecBufferChannel: [c2.android.raw.decoder#405] MediaCodec discarded an unknown buffer
-12-27 00:08:14.306  6871  7013 D CCodecBufferChannel: [c2.android.raw.decoder#405] MediaCodec discarded an unknown buffer
-12-27 00:08:14.306  6871  7013 D CCodecBufferChannel: [c2.android.raw.decoder#405] MediaCodec discarded an unknown buffer
-12-27 00:08:14.313   474   878 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7443e6239788 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-27 00:08:14.313  6871  7013 D MediaCodec: flushMediametrics
-12-27 00:08:14.314   474   878 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-27 00:08:14.315  6871  7016 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-27 00:08:14.317  6871  6993 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
-12-27 00:08:14.324  6871  6891 I CitraNative: [  20.672004] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_surfaceChanged:565: Surface changed
-12-27 00:08:14.324  6871  7017 D CCodec  : allocate(c2.android.raw.decoder)
-12-27 00:08:14.326  6871  7017 I CCodec  : setting up 'default' as default (vendor) store
-12-27 00:08:14.326  6871  6891 I CitraNative: [  20.673948] Frontend <Info> main/jni/native.cpp:RunCitra:305: Azahar starting...
-12-27 00:08:14.340  6871  7017 I CCodec  : Created component [c2.android.raw.decoder]
-12-27 00:08:14.341  6871  7017 D CCodecConfig: read media type: audio/raw
-12-27 00:08:14.343  6871  7017 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-27 00:08:14.343  6871  7017 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-27 00:08:14.344  6871  7017 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-27 00:08:14.344  6871  7017 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-27 00:08:14.344  6871  7017 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-27 00:08:14.345  6871  7017 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-27 00:08:14.345  6871  7017 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-27 00:08:14.346  6871  7017 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-27 00:08:14.346  6871  7017 D CCodecConfig: c2 config diff is Dict {
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-27 00:08:14.346  6871  7017 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-27 00:08:14.346  6871  7017 D CCodecConfig: }
-12-27 00:08:14.348  6871  7017 D MediaCodec: flushMediametrics
-12-27 00:08:14.349  6871  7017 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-27 00:08:14.349  6871  7017 D CCodecConfig: no c2 equivalents for durationUs
-12-27 00:08:14.350  6871  7017 D CCodecConfig: no c2 equivalents for track-id
-12-27 00:08:14.350  6871  7017 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-27 00:08:14.350  6871  7017 D CCodecConfig: no c2 equivalents for flags
-12-27 00:08:14.350  6871  7017 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
-12-27 00:08:14.350  6871  7017 W Codec2Client: query -- param skipped: index = 1107298332.
-12-27 00:08:14.351  6871  7017 D CCodec  : encoding statistics level = 0
-12-27 00:08:14.351  6871  7017 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t bitrate = 64000
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t channel-count = 1
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t max-input-size = 65536
-12-27 00:08:14.351  6871  7017 D CCodec  :   string mime = "audio/raw"
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t pcm-encoding = 2
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t sample-rate = 44100
-12-27 00:08:14.351  6871  7017 D CCodec  : }
-12-27 00:08:14.351  6871  7017 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t android._codec-pcm-encoding = 2
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t channel-count = 1
-12-27 00:08:14.351  6871  7017 D CCodec  :   string mime = "audio/raw"
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t pcm-encoding = 2
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t sample-rate = 44100
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t channel-mask = 0
-12-27 00:08:14.351  6871  7017 D CCodec  :   int32_t android._config-pcm-encoding = 2
-12-27 00:08:14.351  6871  7017 D CCodec  : }
-12-27 00:08:14.351  6871  7017 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-27 00:08:14.353  6871  7017 W Codec2Client: query -- param skipped: index = 1342179345.
-12-27 00:08:14.353  6871  7017 W Codec2Client: query -- param skipped: index = 2415921170.
-12-27 00:08:14.354  6871  7017 D CCodecBufferChannel: [c2.android.raw.decoder#170] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
-12-27 00:08:14.358  6871  7017 I CCodecBufferChannel: [c2.android.raw.decoder#170] Created output block pool with allocatorID 16 => poolID 48 - OK
-12-27 00:08:14.358  6871  7017 D CCodecBufferChannel: [c2.android.raw.decoder#170] Configured output block pool ids 48 => OK
-12-27 00:08:14.360   474  7019 D SimpleC2Component: Using output block pool with poolID 48 => got 48 - 0
-12-27 00:08:14.361   464  7002 D MediaBufferGroup: creating MemoryDealer
-12-27 00:08:14.367  6871  7017 D CCodecBufferChannel: [c2.android.raw.decoder#170] MediaCodec discarded an unknown buffer
-12-27 00:08:14.367  6871  7017 D CCodecBufferChannel: [c2.android.raw.decoder#170] MediaCodec discarded an unknown buffer
-12-27 00:08:14.367  6871  7017 D CCodecBufferChannel: [c2.android.raw.decoder#170] MediaCodec discarded an unknown buffer
-12-27 00:08:14.409  6871  7017 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-27 00:08:14.409   474  4267 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-27 00:08:14.410   474  4267 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7443e623a568 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-27 00:08:14.411  6871  6993 D MediaCodec: flushMediametrics
-12-27 00:08:14.528   521   540 I ActivityTaskManager: Displayed io.github.jvisawesome.frosty3d/org.citra.citra_emu.activities.EmulationActivity for user 0: +434ms
-12-27 00:08:14.528   521   540 V WindowManager: Sent Transition #18 createdAt=12-27 00:08:14.092 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity } baseActivity=ComponentInfo{io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity} topActivity=ComponentInfo{io.github.jvisawesome.frosty3d/org.citra.citra_emu.activities.EmulationActivity} origActivity=null realActivity=ComponentInfo{io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity} numActivities=2 lastActiveTime=200426 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{82d9939 Task{27312ce #10 type=standard A=10192:io.github.jvisawesome.frosty3d}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{128ddff org.citra.citra_emu.activities.EmulationActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-27 00:08:14.528   521   540 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
-12-27 00:08:14.528   521   540 V WindowManager:     info={id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{5604961 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.activities.EmulationActivity)/@0xc9f3159 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1224, 924) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{ff2bc9 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity)/@0xe3d1a0 sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 1224, 924) d=0}]}
-12-27 00:08:14.528   833   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@a201052: {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{5604961 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.activities.EmulationActivity)/@0x3b5e9d9 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1224, 924) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{ff2bc9 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity)/@0x88adf9e sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 1224, 924) d=0}]}
-12-27 00:08:14.528   833   864 V WindowManagerShell: Playing animation for (#18)android.os.BinderProxy@a201052@0
-12-27 00:08:14.528   833   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@d81d2bc
-12-27 00:08:14.528   833   864 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@7e43245
-12-27 00:08:14.528   833   864 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@9d89d9a
-12-27 00:08:14.529   833   864 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@5c36cb
-12-27 00:08:14.529   833   864 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
-12-27 00:08:14.529   833   864 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@bf75ea8
-12-27 00:08:14.529   833   864 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@51aadc1
-12-27 00:08:14.529   833   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@192f966
-12-27 00:08:14.529   833   864 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{5604961 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.activities.EmulationActivity)/@0x3b5e9d9 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1224, 924) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{ff2bc9 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity)/@0x88adf9e sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 1224, 924) d=0}]}
-12-27 00:08:14.529   833   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@b8f2433, appThread = android.app.IApplicationThread$Stub$Proxy@b6c23f0, debugName = LauncherToDream }}
-12-27 00:08:14.529   833   864 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@b9e9d69, appThread = android.app.IApplicationThread$Stub$Proxy@eb533ee, debugName = QuickstepLaunchHome }}
-12-27 00:08:14.529   833   864 V WindowManagerShell:  Delegate animation for #18 to null
-12-27 00:08:14.529   833   864 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@efab443
-12-27 00:08:14.529   833   864 V WindowManagerShell: start default transition animation, info = {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{5604961 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.activities.EmulationActivity)/@0x3b5e9d9 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1224, 924) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{ff2bc9 u0 io.github.jvisawesome.frosty3d/org.citra.citra_emu.ui.main.MainActivity)/@0x88adf9e sb=Rect(0, 0 - 1224, 924) eb=Rect(0, 0 - 1224, 924) d=0}]}
-12-27 00:08:14.531   833   864 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#18)android.os.BinderProxy@a201052@0
-12-27 00:08:14.541   521   540 V WindowManager: Finish Transition #18: created at 12-27 00:08:14.092 collect-started=0.035ms request-sent=3.825ms started=5.381ms ready=7.806ms sent=434.669ms finished=448.274ms
-12-27 00:08:14.541   833   864 V WindowManagerShell: Track 0 became idle
-12-27 00:08:14.541   833   864 V WindowManagerShell: All active transition animations finished
-12-27 00:08:14.541   833   864 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@efab443
-12-27 00:08:14.541   833   864 V WindowManagerShell: Track 0 became idle
-12-27 00:08:14.541   833   864 V WindowManagerShell: All active transition animations finished
-12-27 00:08:14.542   521   540 V WindowManager: Sent Transition #19 createdAt=12-27 00:08:14.146 via request=TransitionRequestInfo { type = SLEEP, triggerTask = null, remoteTransition = null, displayChange = null }
-12-27 00:08:14.542   521   540 V WindowManager:     startWCT=null
-12-27 00:08:14.542   521   540 V WindowManager:     info={id=19 t=SLEEP f=0x0 trk=1 r=[] c=[]}
-12-27 00:08:14.542   833   864 V WindowManagerShell: Transition requested: android.os.BinderProxy@d924a95 TransitionRequestInfo { type = SLEEP, triggerTask = null, remoteTransition = null, displayChange = null }
-12-27 00:08:14.542   521  2808 W Transition: Transition already started id=19 state=2
-12-27 00:08:14.543   833   864 V WindowManagerShell: onTransitionReady android.os.BinderProxy@d924a95: {id=19 t=SLEEP f=0x0 trk=1 r=[] c=[]}
-12-27 00:08:14.543   833   864 V WindowManagerShell: No transition roots in (#19)android.os.BinderProxy@d924a95@1 so abort
-12-27 00:08:14.543   833   864 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#19)android.os.BinderProxy@d924a95@1
-12-27 00:08:14.544   521   540 V WindowManager: Finish Transition #19: created at 12-27 00:08:14.146 collect-started=381.622ms request-sent=395.972ms started=396.049ms ready=396.047ms sent=396.104ms finished=397.676ms
-12-27 00:08:14.544   833   864 V WindowManagerShell: Track 1 became idle
-12-27 00:08:14.544   833   864 V WindowManagerShell: All active transition animations finished
-12-27 00:08:14.587   521  2429 D CoreBackPreview: Window{53634b8 u0 io.github.jvisawesome.frosty3d}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2e68df7, mPriority=0, mIsAnimationCallback=false}
-12-27 00:08:14.605  6871  6891 W CitraNative: [  20.937342] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
-12-27 00:08:14.605  6871  6891 I CitraNative: [  20.937350] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
-12-27 00:08:14.624  6871  6891 I CitraNative: [  20.972306] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
-12-27 00:08:14.627  6871  6891 I CitraNative: [  20.974709] Config <Info> common/settings.cpp:LogSettings:88: Azahar Configuration:
-12-27 00:08:14.627  6871  6891 I CitraNative: [  20.974716] Config <Info> common/settings.cpp:operator():85: Core_UseCpuJit: true
-12-27 00:08:14.627  6871  6891 I CitraNative: [  20.974718] Config <Info> common/settings.cpp:operator():85: Core_UseFastInterp: true
-12-27 00:08:14.627  6871  6891 I CitraNative: [  20.974720] Config <Info> common/settings.cpp:operator():85: Core_CPUClockPercentage: 100
-12-27 00:08:14.627  6871  6891 I CitraNative: [  20.974721] Config <Info> common/settings.cpp:operator():85: Controller_UseArticController: false
-12-27 00:08:14.628  6871  6891 I CitraNative: [  20.974723] Config <Info> common/settings.cpp:operator():85: Renderer_UseGLES: false
-12-27 00:08:14.628  6871  6891 I CitraNative: [  20.974724] Config <Info> common/settings.cpp:operator():85: Renderer_GraphicsAPI: Vulkan
-12-27 00:08:14.628  6871  6891 I CitraNative: [  20.974726] Config <Info> common/settings.cpp:operator():85: Renderer_AsyncShaders: false
-12-27 00:08:14.628  6871  6891 I CitraNative: [  20.974752] Config <Info> common/settings.cpp:operator():85: Renderer_AsyncPresentation: true
-12-27 00:08:14.628  6871  6891 I CitraNative: [  20.974754] Config <Info> common/settings.cpp:operator():85: Renderer_SpirvShaderGen: true
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974756] Config <Info> common/settings.cpp:operator():85: Renderer_DisableSpirvOptimizer: true
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974757] Config <Info> common/settings.cpp:operator():85: Renderer_Debug: false
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974758] Config <Info> common/settings.cpp:operator():85: Renderer_PicaDebugging: false
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974760] Config <Info> common/settings.cpp:operator():85: Renderer_UseHwShader: true
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974761] Config <Info> common/settings.cpp:operator():85: Renderer_ShadersAccurateMul: false
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974763] Config <Info> common/settings.cpp:operator():85: Renderer_UseShaderJit: true
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974764] Config <Info> common/settings.cpp:operator():85: Renderer_UseResolutionFactor: 1
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974766] Config <Info> common/settings.cpp:operator():85: Renderer_SampleCount: 0
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974767] Config <Info> common/settings.cpp:operator():85: Renderer_UseIntegerScaling: false
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974771] Config <Info> common/settings.cpp:operator():85: Renderer_FrameLimit: 100
-12-27 00:08:14.629  6871  6891 I CitraNative: [  20.974772] Config <Info> common/settings.cpp:operator():85: Renderer_VSyncNew: false
-12-27 00:08:14.630  6871  6891 I CitraNative: [  20.974783] Config <Info> common/settings.cpp:operator():85: Renderer_SkipDuplicateFrames: false
-12-27 00:08:14.630  6871  6891 I CitraNative: [  20.974784] Config <Info> common/settings.cpp:operator():85: Renderer_UseLimitFramesAheadOfGPU: false
-12-27 00:08:14.630  6871  6891 I CitraNative: [  20.974785] Config <Info> common/settings.cpp:operator():85: Renderer_PostProcessingShader: None (builtin)
-12-27 00:08:14.631  6871  6891 I CitraNative: [  20.974787] Config <Info> common/settings.cpp:operator():85: Renderer_FilterMode: true
-12-27 00:08:14.631  6871  6891 I CitraNative: [  20.974788] Config <Info> common/settings.cpp:operator():85: Renderer_TextureFilter: None
-12-27 00:08:14.631  6871  6891 I CitraNative: [  20.974790] Config <Info> common/settings.cpp:operator():85: Renderer_TextureSampling: GameControlled
-12-27 00:08:14.631  6871  6891 I CitraNative: [  20.974792] Config <Info> common/settings.cpp:operator():85: Renderer_DelayGameRenderThreadUs: 0
-12-27 00:08:14.631  6871  6891 I CitraNative: [  20.974793] Config <Info> common/settings.cpp:operator():85: Renderer_Simulate3DSGPUTimings: false
-12-27 00:08:14.632  6871  6891 I CitraNative: [  20.974795] Config <Info> common/settings.cpp:operator():85: Renderer_DisableRightEyeRender: false
-12-27 00:08:14.632  6871  6891 I CitraNative: [  20.974796] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Render3d: 2
-12-27 00:08:14.632  6871  6891 I CitraNative: [  20.974797] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Factor3d: 0
-12-27 00:08:14.632  6871  6891 I CitraNative: [  20.974799] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Swap_Eyes: false
-12-27 00:08:14.632  6871  6891 I CitraNative: [  20.974800] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Render_3d_to_which_display: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974801] Config <Info> common/settings.cpp:operator():85: Stereoscopy_MonoRenderOption: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974802] Config <Info> common/settings.cpp:operator():85: Layout_LayoutOption: 2
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974804] Config <Info> common/settings.cpp:operator():85: Layout_PortraitLayoutOption: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974805] Config <Info> common/settings.cpp:operator():85: Layout_SecondaryDisplayLayout: 4
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974806] Config <Info> common/settings.cpp:operator():85: Layout_SwapScreen: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974807] Config <Info> common/settings.cpp:operator():85: Layout_UprightScreen: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974809] Config <Info> common/settings.cpp:operator():85: Layout_ScreenGap: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974811] Config <Info> common/settings.cpp:operator():85: Layout_LargeScreenProportion: 2.25
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974812] Config <Info> common/settings.cpp:operator():85: Layout_SmallScreenPosition: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974813] Config <Info> common/settings.cpp:operator():85: Utility_DumpTextures: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974814] Config <Info> common/settings.cpp:operator():85: Utility_CustomTextures: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974816] Config <Info> common/settings.cpp:operator():85: Utility_PreloadTextures: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974817] Config <Info> common/settings.cpp:operator():85: Utility_AsyncCustomLoading: true
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974819] Config <Info> common/settings.cpp:operator():85: Utility_UseDiskShaderCache: true
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974820] Config <Info> common/settings.cpp:operator():85: Audio_Emulation: HLE
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974864] Config <Info> common/settings.cpp:operator():85: Audio_OutputType: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974866] Config <Info> common/settings.cpp:operator():85: Audio_OutputDevice: Auto
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974867] Config <Info> common/settings.cpp:operator():85: Audio_InputType: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974869] Config <Info> common/settings.cpp:operator():85: Audio_InputDevice: Auto
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974870] Config <Info> common/settings.cpp:operator():85: Audio_EnableDspLleJit: true
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974871] Config <Info> common/settings.cpp:operator():85: Audio_EnableAudioStretching: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974873] Config <Info> common/settings.cpp:operator():85: Audio_EnableRealtime: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974875] Config <Info> common/settings.cpp:operator():85: Camera_OuterRightName: ndk
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974876] Config <Info> common/settings.cpp:operator():85: Camera_OuterRightConfig: _back
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974878] Config <Info> common/settings.cpp:operator():85: Camera_OuterRightFlip: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974879] Config <Info> common/settings.cpp:operator():85: Camera_InnerName: ndk
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974880] Config <Info> common/settings.cpp:operator():85: Camera_InnerConfig: _front
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974882] Config <Info> common/settings.cpp:operator():85: Camera_InnerFlip: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974883] Config <Info> common/settings.cpp:operator():85: Camera_OuterLeftName: ndk
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974885] Config <Info> common/settings.cpp:operator():85: Camera_OuterLeftConfig: _back
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974886] Config <Info> common/settings.cpp:operator():85: Camera_OuterLeftFlip: 0
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974888] Config <Info> common/settings.cpp:operator():85: DataStorage_UseVirtualSd: true
-12-27 00:08:14.633   521  2429 I ImeTracker: io.github.jvisawesome.frosty3d:feb28d03: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974892] Config <Info> common/settings.cpp:operator():85: DataStorage_UseCustomStorage: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974893] Config <Info> common/settings.cpp:operator():85: System_IsNew3ds: true
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974894] Config <Info> common/settings.cpp:operator():85: System_LLEApplets: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974896] Config <Info> common/settings.cpp:operator():85: System_RegionValue: -1
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974898] Config <Info> common/settings.cpp:operator():85: System_PluginLoader: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974900] Config <Info> common/settings.cpp:operator():85: System_PluginLoaderAllowed: true
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974902] Config <Info> common/settings.cpp:operator():85: System_ApplyRegionFreePatch: true
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974903] Config <Info> common/settings.cpp:operator():85: Debugging_DelayStartForLLEModules: true
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974905] Config <Info> common/settings.cpp:operator():85: Debugging_DeterministicAsyncOperations: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974906] Config <Info> common/settings.cpp:operator():85: Debugging_UseGdbstub: false
-12-27 00:08:14.633   521  2429 I ImeTracker: io.github.jvisawesome.frosty3d:feb28d03: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974908] Config <Info> common/settings.cpp:operator():85: Debugging_GdbstubPort: 24689
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974910] Config <Info> common/settings.cpp:operator():85: Debugging_InstantDebugLog: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974912] Config <Info> common/settings.cpp:operator():85: Debugging_ToggleUniqueDataConsoleType: false
-12-27 00:08:14.633  6871  6891 I CitraNative: [  20.974913] Config <Info> common/settings.cpp:operator():85: Debugging_EnableExceptionHandler: false
-12-27 00:08:14.638  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
-12-27 00:08:14.638  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
-12-27 00:08:14.638  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jvisawesome.frosty3d fieldId=0 fieldName=null extras=null}, false)
-12-27 00:08:14.638  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-27 00:08:14.638  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-27 00:08:15.049   521   541 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 1000; state: DISABLED
-12-27 00:08:15.050   521   541 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 1000; state: DISABLED
-12-27 00:08:15.230   521   541 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 1000; state: ENABLED
-12-27 00:08:15.232   521   541 D CoreBackPreview: Window{2a1410b u0 ImmersiveModeConfirmation}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@7facd71, mPriority=0, mIsAnimationCallback=false}
-12-27 00:08:15.402  6871  7018 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
-12-27 00:08:15.402  6871  7018 I AudioStreamBuilder: rate   =      0, channels  = 0, channelMask = 0, format   = 0, sharing = SH, dir = OUTPUT
-12-27 00:08:15.403  6871  7018 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
-12-27 00:08:15.403  6871  7018 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
-12-27 00:08:15.403  6871  7018 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
-12-27 00:08:15.418  6871  7018 D wesome.frosty3d: PlayerBase::PlayerBase()
-12-27 00:08:15.418  6871  7018 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
-12-27 00:08:15.421   397  1857 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
-12-27 00:08:15.422   397  1857 D AudioFlinger: Client defaulted notificationFrames to 960 for frameCount 4360
-12-27 00:08:15.423   397  1857 D AF::TrackHandle: OpPlayAudio: track:61 usage:1 not muted
-12-27 00:08:15.426  6871  7018 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
-12-27 00:08:15.426  6871  7018 D AudioStreamTrack: open() perfMode changed from 12 to 10
-12-27 00:08:15.426  6871  7018 D AAudioStream: setState(s#1) from 0 to 2
-12-27 00:08:15.428  6871  7018 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
-12-27 00:08:15.429  6871  7018 D AAudio  : AAudioStream_close(s#1) called ---------------
-12-27 00:08:15.429  6871  7018 D AAudioStream: setState(s#1) from 2 to 11
-12-27 00:08:15.430   397  1048 D audioserver: FGS Logger Transaction failed
-12-27 00:08:15.430   397  1048 D audioserver: -129
-12-27 00:08:15.431   397  1857 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
-12-27 00:08:15.431   397  1857 D AF::TrackHandle: OpPlayAudio: track:62 usage:14 not muted
-12-27 00:08:15.432  6871  7018 D AAudioStream: setState(s#1) from 11 to 12
-12-27 00:08:15.432  6871  7018 D AAudioStream: ~AudioStream(s#1) mPlayerBase strongCount = 2
-12-27 00:08:15.432  6871  7018 D AAudio  : AAudioStream_close(s#1) returned 0 ---------
-12-27 00:08:15.432  6871  7018 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
-12-27 00:08:15.432  6871  7018 I AudioStreamBuilder: rate   =  32728, channels  = 2, channelMask = 0x80000003, format   = 1, sharing = SH, dir = OUTPUT
-12-27 00:08:15.432  6871  7018 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
-12-27 00:08:15.433  6871  7018 I AudioStreamBuilder: usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
-12-27 00:08:15.433  6871  7018 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
-12-27 00:08:15.433  6871  7018 D wesome.frosty3d: PlayerBase::PlayerBase()
-12-27 00:08:15.434  6871  7018 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
-12-27 00:08:15.437   397   415 D audioserver: FGS Logger Transaction failed
-12-27 00:08:15.437   397   415 D audioserver: -129
-12-27 00:08:15.441   397   397 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
-12-27 00:08:15.442   397   397 D AudioFlinger: Client defaulted notificationFrames to 654 for frameCount 2980
-12-27 00:08:15.526   521   541 W Looper  : Slow dispatch took 435ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@1e8885c m=0
-12-27 00:08:15.528   521   541 W Looper  : Slow delivery took 437ms android.ui h=android.view.ViewRootImpl$ViewRootHandler c=null m=17
-12-27 00:08:15.580   397   397 D AF::TrackHandle: OpPlayAudio: track:63 usage:1 not muted
-12-27 00:08:15.582  6871  7018 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
-12-27 00:08:15.582  6871  7018 D AudioStreamTrack: open() perfMode changed from 12 to 10
-12-27 00:08:15.582  6871  7018 D AAudioStream: setState(s#2) from 0 to 2
-12-27 00:08:15.585  6871  7018 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
-12-27 00:08:15.586  6871  7018 D AAudio  : AAudioStream_requestStart(s#2) called --------------
-12-27 00:08:15.586  6871  7018 D AAudioStream: setState(s#2) from 2 to 3
-12-27 00:08:15.586   397   397 D audioserver: FGS Logger Transaction failed
-12-27 00:08:15.586   397   397 D audioserver: -129
-12-27 00:08:15.587  6871  7018 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
-12-27 00:08:15.595  6871  6883 D AudioStreamLegacy: onAudioDeviceUpdate(deviceId = 2)
-12-27 00:08:15.595  6871  7032 D AAudioStream: setState(s#2) from 3 to 4
-12-27 00:08:15.624  6871  6891 I CitraNative: [  21.945198] Audio.Sink <Info> audio_core/cubeb_sink.cpp:StateCallback:156: Cubeb Audio Stream Started
-12-27 00:08:15.625  6871  6994 D EGL_emulation: app_time_stats: avg=86.17ms min=1.21ms max=674.14ms count=11
-12-27 00:08:15.649   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(10)
-12-27 00:08:15.717   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(34)
-12-27 00:08:15.927   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-27 00:08:15.967  1589  2085 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.013  1589  2085 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.014  1589  2085 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.254  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.404  1589  2461 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.468   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(7)
-12-27 00:08:16.631  6871  6994 D EGL_emulation: app_time_stats: avg=38.47ms min=31.15ms max=54.00ms count=23
-12-27 00:08:16.642   521   926 W ProcessStats: Tracking association SourceState{5fefe1d com.google.android.gms.persistent/10131 ImpBg #13750} whose proc state 6 is better than process ProcessState{6203c71 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 8 (390 skipped)
-12-27 00:08:16.655   521  6728 W OpenGLRenderer: Incorrectly called buildLayer on View: RelativeLayout, destroying layer...
-12-27 00:08:16.657  5603  6588 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 202 [CONTEXT service_id=218 ]
-12-27 00:08:16.658   521   541 W Looper  : Slow dispatch took 1129ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@1e8885c m=0
-12-27 00:08:16.658   521   541 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
-12-27 00:08:16.659   521   541 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 1000; state: ENABLED
-12-27 00:08:16.660   521   541 I ImeTracker: android:baa13210: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-27 00:08:16.660   521   541 I ImeTracker: android:baa13210: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-27 00:08:16.661   521   541 W Looper  : Drained
-12-27 00:08:16.667  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
-12-27 00:08:16.671  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
-12-27 00:08:16.674  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=android fieldId=0 fieldName=null extras=null}, false)
-12-27 00:08:16.674  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-27 00:08:16.677   397   397 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
-12-27 00:08:16.678   397   397 D AF::TrackHandle: OpPlayAudio: track:64 usage:14 not muted
-12-27 00:08:16.680  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-27 00:08:16.681   397   397 D audioserver: FGS Logger Transaction failed
-12-27 00:08:16.681   397   397 D audioserver: -129
-12-27 00:08:16.793  5603  6638 W .gms.persistent: Long monitor contention with owner netscheduler-queue-handler (5666) at int bytb.l(bysm, aphn)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):59) waiters=0 in int bytb.r(byps) for 109ms
-12-27 00:08:16.809   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(10)
-12-27 00:08:16.817  5603  7036 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 203 [CONTEXT service_id=218 ]
-12-27 00:08:16.891  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.896  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.897  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:16.900  5603  7036 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 278 uptime_millis: 278 exec_start_elapsed_seconds: 202 [CONTEXT service_id=218 ]
-12-27 00:08:16.923   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(55)
-12-27 00:08:17.005  6871  6883 D wesome.frosty3d: PlayerBase::~PlayerBase()
-12-27 00:08:17.052   521   541 W Looper  : Slow dispatch took 385ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@1e8885c m=0
-12-27 00:08:17.052   521   541 W Looper  : Slow delivery took 393ms android.ui h=android.view.ViewRootImpl$ViewRootHandler c=null m=13
-12-27 00:08:17.054  5696  5814 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
-12-27 00:08:17.054  5696  5814 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
-12-27 00:08:17.057  5696  5814 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
-12-27 00:08:17.060  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
-12-27 00:08:17.061  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
-12-27 00:08:17.061  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=android fieldId=0 fieldName=null extras=null}, false)
-12-27 00:08:17.062  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
-12-27 00:08:17.062  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
-12-27 00:08:17.066  5696  5696 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
-12-27 00:08:17.067  5696  5696 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
-12-27 00:08:17.115   521   926 I OpenGLRenderer: Davey! duration=1815ms; Flags=0, FrameTimelineVsyncId=24730, IntendedVsync=201564824903, Vsync=201848158225, InputEventId=0, HandleInputStart=201859844976, AnimationStart=201859845617, PerformTraversalsStart=202980513924, DrawStart=202982652396, FrameDeadline=201881491557, FrameInterval=201859709812, FrameStartTime=16666666, SyncQueued=202982846401, SyncStart=202985912245, IssueDrawCommandsStart=202988699317, SwapBuffers=203258763309, FrameCompleted=203383045007, DequeueBufferDuration=8509, QueueBufferDuration=30121047, GpuCompleted=203382962998, SwapBuffersCompleted=203383045007, DisplayPresentTime=0, CommandSubmissionCompleted=203258763309, 
-12-27 00:08:17.125   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(10)
-12-27 00:08:17.158  5696  5814 I Pay     : Migration already completed. [CONTEXT service_id=198 ]
-12-27 00:08:17.161  5696  5814 I Pay     : Migration already completed. [CONTEXT service_id=198 ]
-12-27 00:08:17.161  5696  5814 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
-12-27 00:08:17.161  5696  5814 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
-12-27 00:08:17.161  5696  5814 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
-12-27 00:08:17.161  5696  5814 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
-12-27 00:08:17.161  5696  5814 I Pay     : [SeTosMigration] walletJpEligibility is not enabled [CONTEXT service_id=198 ]
-12-27 00:08:17.162  5696  5814 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
-12-27 00:08:17.163  5696  5814 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
-12-27 00:08:17.164   521  3249 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-12-27 00:08:17.165   521   541 W Looper  : Drained
-12-27 00:08:17.167   521   542 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
-12-27 00:08:17.167   397   397 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
-12-27 00:08:17.169   397   397 D AF::TrackHandle: OpPlayAudio: track:65 usage:14 not muted
-12-27 00:08:17.172   397   397 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.172  1589  2075 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.172  1589  2075 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.173   397   397 D audioserver: -129
-12-27 00:08:17.183  5603  6638 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 396 uptime_millis: 396 exec_start_elapsed_seconds: 203 [CONTEXT service_id=218 ]
-12-27 00:08:17.200   397   500 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.201   397   500 D audioserver: -129
-12-27 00:08:17.221   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(45)
-12-27 00:08:17.223   397   500 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.223   397   500 D audioserver: -129
-12-27 00:08:17.254  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.257  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.311   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(1)
-12-27 00:08:17.325  5603  6588 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 203 [CONTEXT service_id=218 ]
-12-27 00:08:17.326  5603  6588 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 30 uptime_millis: 30 exec_start_elapsed_seconds: 203 [CONTEXT service_id=218 ]
-12-27 00:08:17.350  6871  6891 I CitraNative: [  23.698480] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
-12-27 00:08:17.352  1589  6260 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.412   397   397 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
-12-27 00:08:17.412  6871  6891 E CitraNative: [  23.759939] Service.FS <Error> core/file_sys/savedata_archive.cpp:OpenFile:76: Non-existing file /nand/data/00000000000000000000000000000000/sysdata/00010035/00000000/news.db can't be open without mode create.
-12-27 00:08:17.413   397   397 D AF::TrackHandle: OpPlayAudio: track:66 usage:14 not muted
-12-27 00:08:17.415  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.415  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.416  1589  3948 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.417   397   397 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.417   397   397 D audioserver: -129
-12-27 00:08:17.443  5603  6638 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 203 [CONTEXT service_id=218 ]
-12-27 00:08:17.445   397   500 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.445   397   500 D audioserver: -129
-12-27 00:08:17.468   397   500 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.469   397   500 D audioserver: -129
-12-27 00:08:17.470  5603  6588 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 24 uptime_millis: 24 exec_start_elapsed_seconds: 203 [CONTEXT service_id=218 ]
-12-27 00:08:17.496  1589  2085 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.498  1589  2085 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.498  1589  2085 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.499  1589  2085 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.565  1589  2461 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.565  1589  2461 W MediaProvider: isAppCloneUserPair for user 0: false
-12-27 00:08:17.661  6871  6994 D EGL_emulation: app_time_stats: avg=37.73ms min=25.27ms max=98.78ms count=24
-12-27 00:08:17.692   397   500 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.692   397   500 D audioserver: -129
-12-27 00:08:17.716   397   500 D AudioFlinger: mixer(0x77853fbbd930) throttle end: throttle time(64)
-12-27 00:08:17.747  5603  7040 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 204 [CONTEXT service_id=218 ]
-12-27 00:08:17.752  5603  6588 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 14 uptime_millis: 14 exec_start_elapsed_seconds: 204 [CONTEXT service_id=218 ]
-12-27 00:08:17.799  6871  6891 E CitraNative: [  24.136157] Service.HTTP <Error> core/hle/service/http/http_c.cpp:DecryptClCertA:2312: ClCertA file missing, using default
-12-27 00:08:17.877  6871  7018 E platform: Failed to open rendernode: No such file or directory
-12-27 00:08:17.878  6871  7018 I androidemu: HealthMonitor enabled. Returning monitor.
-12-27 00:08:17.880   397  1857 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
-12-27 00:08:17.881   397  1857 D AF::TrackHandle: OpPlayAudio: track:67 usage:14 not muted
-12-27 00:08:17.882  6871  7018 D vulkan  : searching for layers in '/data/app/~~6Ul7ftatleY4EmMKMKeTgg==/io.github.jvisawesome.frosty3d-tI6S3mCVIoOij3FUwx9rQQ==/lib/x86_64'
-12-27 00:08:17.888   397  1857 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.888   397  1857 D audioserver: -129
-12-27 00:08:17.891   397   397 D audioserver: FGS Logger Transaction failed
-12-27 00:08:17.891   397   397 D audioserver: -129
-12-27 00:08:18.008  6871  7018 D vulkan  : added global layer 'VK_LAYER_KHRONOS_validation' from library '/data/app/~~6Ul7ftatleY4EmMKMKeTgg==/io.github.jvisawesome.frosty3d-tI6S3mCVIoOij3FUwx9rQQ==/lib/x86_64/libVkLayer_khronos_validation.so'
-12-27 00:08:18.019  6871  7018 D vulkan  : searching for layers in '/data/app/~~6Ul7ftatleY4EmMKMKeTgg==/io.github.jvisawesome.frosty3d-tI6S3mCVIoOij3FUwx9rQQ==/base.apk!/lib/x86_64'
+tes to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:16.182   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:16.182  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:16.192   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-27 00:19:16.351   519  6651 D EGL_emulation: app_time_stats: avg=71.70ms min=8.97ms max=129.30ms count=14
+12-27 00:19:16.815   519   610 D ActivityManager: freezing 1864 com.google.process.gservices
+12-27 00:19:17.212  7278  7278 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@707e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 0, 0); boundsInWindow: Rect(0, 0 - 0, 0); packageName: com.google.android.apps.nexuslauncher; className: null; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: false; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: null; isTextSelectable: false
+12-27 00:19:17.267  1026  1282 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-27 00:19:17.267  1026  1282 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-27 00:19:17.267  1026  1282 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-27 00:19:17.275  7278  7278 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@53d1d; boundsInParent: Rect(0, 0 - 1056, 83); boundsInScreen: Rect(396, 121 - 1452, 203); boundsInWindow: Rect(396, 121 - 1452, 203); packageName: com.google.android.apps.nexuslauncher; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/ripple; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:17.281  7278  7278 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5088f; boundsInParent: Rect(0, 0 - 98, 81); boundsInScreen: Rect(1428, 193 - 1526, 274); boundsInWindow: Rect(1428, 193 - 1526, 274); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/fast_scroller_popup; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:17.290  7278  7278 W AccessibilityNodeInfoDumper: Fetch time: 93ms
+12-27 00:19:17.297   519  1729 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:17.297   519  1729 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:19:17.301   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:19:17.303  7278  7278 D AndroidRuntime: Shutting down VM
+12-27 00:19:17.315  1592  6895 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:17.328  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:17.333  1715  2256 I A       : NGA disabled due to not being eligible.
+12-27 00:19:17.334  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:17.334  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:17.334  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:17.336  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:17.336  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:17.336  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:17.337  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:17.338  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:17.338   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:17.339  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:17.404   519  6651 D EGL_emulation: app_time_stats: avg=70.09ms min=14.84ms max=123.42ms count=15
+12-27 00:19:18.084  1086  1929 D EGL_emulation: app_time_stats: avg=1024.35ms min=977.45ms max=1071.25ms count=2
+12-27 00:19:18.408   519  6651 D EGL_emulation: app_time_stats: avg=71.63ms min=10.86ms max=172.64ms count=14
+12-27 00:19:19.482  7297  7297 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:19:19.491   519  6651 D EGL_emulation: app_time_stats: avg=67.65ms min=10.90ms max=116.38ms count=16
+12-27 00:19:19.497  7297  7297 I AndroidRuntime: Using default boot image
+12-27 00:19:19.497  7297  7297 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:19:19.501  7297  7297 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 00:19:19.507  7297  7297 I app_process: Using CollectorTypeCC GC.
+12-27 00:19:19.645  7297  7297 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:19:19.665  7297  7297 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:19:19.666  7297  7297 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-27 00:19:19.675  7297  7297 W app_process: Unexpected CPU variant for x86: x86_64.
+12-27 00:19:19.675  7297  7297 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 00:19:19.678  7297  7297 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-27 00:19:19.679  7297  7297 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-27 00:19:19.700  7297  7297 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-27 00:19:19.701  7297  7297 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-27 00:19:19.701  7297  7297 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-27 00:19:19.698  7297  7297 W main    : type=1400 audit(0.0:152): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:19.698  7297  7297 W main    : type=1400 audit(0.0:153): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:19.738  7297  7297 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:19:19.742  7297  7297 D UiAutomationConnection: Created on user UserHandle{0}
+12-27 00:19:19.742  7297  7297 I UiAutomation: Initialized for user 0 on display 0
+12-27 00:19:19.742  7297  7297 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-27 00:19:19.698  7297  7297 W main    : type=1400 audit(0.0:154): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:19.745   519  1729 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-27 00:19:19.745   519  1729 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-27 00:19:19.746   519  1729 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:19.747  1592  4063 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:19.755  1715  2265 I A       : NGA disabled due to not being eligible.
+12-27 00:19:19.759  7297  7310 V UiAutomation: Init UiAutomation@82f6f76[id=28, displayId=0, flags=0]
+12-27 00:19:19.760   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-27 00:19:19.765   519  2628 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:19.772  1592  4063 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:19.774  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:19.774  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:19.774  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:19.775  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:19.776  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:19.776  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:19.776  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:19.776  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:19.777  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:19.777  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:19.778   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:19.781  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:19.786  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:19.787   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:19.787  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:20.050  1086  1929 D EGL_emulation: app_time_stats: avg=980.57ms min=970.49ms max=990.66ms count=2
+12-27 00:19:20.541   519  6651 D EGL_emulation: app_time_stats: avg=65.56ms min=11.79ms max=118.29ms count=16
+12-27 00:19:20.804  7297  7297 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@707e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 0, 0); boundsInWindow: Rect(0, 0 - 0, 0); packageName: com.google.android.apps.nexuslauncher; className: null; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: false; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: null; isTextSelectable: false
+12-27 00:19:20.818  7297  7297 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@53d29; boundsInParent: Rect(0, 0 - 1056, 83); boundsInScreen: Rect(396, 121 - 1452, 203); boundsInWindow: Rect(396, 121 - 1452, 203); packageName: com.google.android.apps.nexuslauncher; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/ripple; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:20.887  7297  7297 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5089b; boundsInParent: Rect(0, 0 - 98, 81); boundsInScreen: Rect(1428, 193 - 1526, 274); boundsInWindow: Rect(1428, 193 - 1526, 274); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/fast_scroller_popup; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:20.900  7297  7297 W AccessibilityNodeInfoDumper: Fetch time: 105ms
+12-27 00:19:20.903   519  2237 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:20.903   519  2237 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:19:20.904  1592  4063 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:20.904  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:20.904  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:20.904  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:20.904  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:20.904  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:20.904  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:20.904  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:20.904  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:20.905  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:20.905  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:20.905   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:20.907   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:19:20.915  1715  2256 I A       : NGA disabled due to not being eligible.
+12-27 00:19:20.918  7297  7297 D AndroidRuntime: Shutting down VM
+12-27 00:19:21.093  1086  1929 D EGL_emulation: app_time_stats: avg=1042.69ms min=1042.69ms max=1042.69ms count=1
+12-27 00:19:21.094   519   540 W Looper  : Slow dispatch took 126ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@5ae190 m=0
+12-27 00:19:21.473   838   838 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-27 00:19:21.584   519  6651 D EGL_emulation: app_time_stats: avg=69.53ms min=6.09ms max=228.68ms count=15
+12-27 00:19:22.597   519  6651 D EGL_emulation: app_time_stats: avg=67.42ms min=10.24ms max=117.77ms count=15
+12-27 00:19:23.055  1086  1929 D EGL_emulation: app_time_stats: avg=980.69ms min=957.32ms max=1004.06ms count=2
+12-27 00:19:23.132  7316  7316 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:19:23.141  7316  7316 I AndroidRuntime: Using default boot image
+12-27 00:19:23.142  7316  7316 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:19:23.147  7316  7316 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 00:19:23.149  7316  7316 I app_process: Using CollectorTypeCC GC.
+12-27 00:19:23.278  7316  7316 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:19:23.293  7316  7316 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:19:23.294  7316  7316 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-27 00:19:23.302  7316  7316 W app_process: Unexpected CPU variant for x86: x86_64.
+12-27 00:19:23.302  7316  7316 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 00:19:23.305  7316  7316 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-27 00:19:23.307  7316  7316 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-27 00:19:23.342  7316  7316 W main    : type=1400 audit(0.0:155): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:23.362  7316  7316 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-27 00:19:23.367  7316  7316 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-27 00:19:23.368  7316  7316 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-27 00:19:23.369  7316  7316 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:19:23.358  7316  7316 W main    : type=1400 audit(0.0:156): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:23.366  7316  7316 W main    : type=1400 audit(0.0:157): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:23.380  7316  7316 D UiAutomationConnection: Created on user UserHandle{0}
+12-27 00:19:23.380  7316  7316 I UiAutomation: Initialized for user 0 on display 0
+12-27 00:19:23.380  7316  7316 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-27 00:19:23.381   519  1763 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-27 00:19:23.381   519  1763 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-27 00:19:23.384   519  1763 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:23.385  7316  7330 V UiAutomation: Init UiAutomation@2b9d91a[id=29, displayId=0, flags=0]
+12-27 00:19:23.388  1592  4063 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:23.389  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:23.389  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:23.389  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:23.389  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:23.389  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:23.389  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:23.389  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:23.389  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:23.391   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-27 00:19:23.396  1715  2265 I A       : NGA disabled due to not being eligible.
+12-27 00:19:23.401  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:23.402  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:23.419   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:23.424   519  2628 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:23.433  1592  4063 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:23.435  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:23.436  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:23.436  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:23.436  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:23.437  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:23.437  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:23.437  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:23.437  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:23.437  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:23.438   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:23.438  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:23.487   519   540 W Looper  : Slow dispatch took 100ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@5ae190 m=0
+12-27 00:19:23.599   519  6651 D EGL_emulation: app_time_stats: avg=76.97ms min=8.33ms max=145.71ms count=13
+12-27 00:19:24.056  1086  1929 D EGL_emulation: app_time_stats: avg=999.07ms min=999.07ms max=999.07ms count=1
+12-27 00:19:24.443  7316  7316 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@707e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 0, 0); boundsInWindow: Rect(0, 0 - 0, 0); packageName: com.google.android.apps.nexuslauncher; className: null; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: false; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: null; isTextSelectable: false
+12-27 00:19:24.473  7316  7316 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@53d31; boundsInParent: Rect(0, 0 - 1056, 83); boundsInScreen: Rect(396, 121 - 1452, 203); boundsInWindow: Rect(396, 121 - 1452, 203); packageName: com.google.android.apps.nexuslauncher; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/ripple; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:24.479  7316  7316 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@508a3; boundsInParent: Rect(0, 0 - 98, 81); boundsInScreen: Rect(1428, 193 - 1526, 274); boundsInWindow: Rect(1428, 193 - 1526, 274); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/fast_scroller_popup; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:24.484  7316  7316 W AccessibilityNodeInfoDumper: Fetch time: 53ms
+12-27 00:19:24.487   519  1763 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:24.487   519  1763 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:19:24.490  1715  2256 I A       : NGA disabled due to not being eligible.
+12-27 00:19:24.491   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:19:24.493  7316  7316 D AndroidRuntime: Shutting down VM
+12-27 00:19:24.497  1592  4063 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:24.499  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:24.500  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:24.500  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:24.500  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:24.501  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:24.501  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:24.501  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:24.502  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:24.504  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:24.505   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:24.505  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:24.635   519  6651 D EGL_emulation: app_time_stats: avg=64.70ms min=11.24ms max=153.97ms count=16
+12-27 00:19:25.647   519  6651 D EGL_emulation: app_time_stats: avg=67.40ms min=9.57ms max=110.72ms count=15
+12-27 00:19:26.036  1086  1929 D EGL_emulation: app_time_stats: avg=989.09ms min=979.91ms max=998.27ms count=2
+12-27 00:19:26.201   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-27 00:19:26.563  7334  7334 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:19:26.570  7334  7334 I AndroidRuntime: Using default boot image
+12-27 00:19:26.572  7334  7334 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:19:26.584  7334  7334 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 00:19:26.586  7334  7334 I app_process: Using CollectorTypeCC GC.
+12-27 00:19:26.699   519  6651 D EGL_emulation: app_time_stats: avg=75.06ms min=9.86ms max=150.83ms count=14
+12-27 00:19:26.730  7334  7334 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:19:26.756  7334  7334 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:19:26.758  7334  7334 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-27 00:19:26.767  7334  7334 W app_process: Unexpected CPU variant for x86: x86_64.
+12-27 00:19:26.767  7334  7334 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 00:19:26.779  7334  7334 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-27 00:19:26.782  7334  7334 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-27 00:19:26.810  7334  7334 W main    : type=1400 audit(0.0:158): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:26.824  7334  7334 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-27 00:19:26.832  7334  7334 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-27 00:19:26.822  7334  7334 W main    : type=1400 audit(0.0:159): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:26.833  7334  7334 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-27 00:19:26.837  7334  7334 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:19:26.830  7334  7334 W main    : type=1400 audit(0.0:160): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:19:26.841  7334  7334 D UiAutomationConnection: Created on user UserHandle{0}
+12-27 00:19:26.841  7334  7334 I UiAutomation: Initialized for user 0 on display 0
+12-27 00:19:26.841  7334  7334 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-27 00:19:26.844   519  2628 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-27 00:19:26.844   519  2628 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-27 00:19:26.846   519  2628 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:26.849  1592  4063 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:26.852  7334  7348 V UiAutomation: Init UiAutomation@aa1a855[id=30, displayId=0, flags=0]
+12-27 00:19:26.855  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:26.855  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:26.855  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:26.855  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:26.855  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:26.855  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:26.855  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:26.855  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:26.863  1715  2265 I A       : NGA disabled due to not being eligible.
+12-27 00:19:26.866   519  1728 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:26.867  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:26.870   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:26.870  1592  1642 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:26.871  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:26.872  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:26.873  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:26.873  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:26.873  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:26.873   519   519 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-27 00:19:26.874  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:26.874  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:26.874  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:26.875  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:26.876  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:26.876   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:26.877  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:26.878   519   610 D ActivityManager: freezing 2508 com.android.externalstorage
+12-27 00:19:26.881   519   610 D ActivityManager: freezing 1051 com.android.settings
+12-27 00:19:26.881   519   610 D ActivityManager: freezing 3552 com.android.dynsystem:dynsystem
+12-27 00:19:26.882   519   610 D ActivityManager: freezing 3516 com.android.dynsystem
+12-27 00:19:26.882   519   610 D ActivityManager: freezing 2418 com.android.localtransport
+12-27 00:19:26.882   519   610 D ActivityManager: freezing 1845 com.android.keychain
+12-27 00:19:27.052  1086  1929 D EGL_emulation: app_time_stats: avg=1015.76ms min=1015.76ms max=1015.76ms count=1
+12-27 00:19:27.728   519  6651 D EGL_emulation: app_time_stats: avg=64.28ms min=6.75ms max=120.41ms count=16
+12-27 00:19:27.886  7334  7334 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@707e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 0, 0); boundsInWindow: Rect(0, 0 - 0, 0); packageName: com.google.android.apps.nexuslauncher; className: null; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: false; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: null; isTextSelectable: false
+12-27 00:19:27.905  7334  7334 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@53d41; boundsInParent: Rect(0, 0 - 1056, 83); boundsInScreen: Rect(396, 121 - 1452, 203); boundsInWindow: Rect(396, 121 - 1452, 203); packageName: com.google.android.apps.nexuslauncher; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/ripple; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:27.910  7334  7334 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@508b3; boundsInParent: Rect(0, 0 - 98, 81); boundsInScreen: Rect(1428, 193 - 1526, 274); boundsInWindow: Rect(1428, 193 - 1526, 274); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/fast_scroller_popup; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-27 00:19:27.939  7334  7334 W AccessibilityNodeInfoDumper: Fetch time: 64ms
+12-27 00:19:27.948  1592  1642 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:19:27.949  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:27.951  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:27.951  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:27.952  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:27.953  1592  1986 I AiAiEcho: Predicting[0]: 
+12-27 00:19:27.953  1592  1986 I AiAiEcho: EchoTargets: 
+12-27 00:19:27.953  1592  1986 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:19:27.955  1592  1986 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:19:27.960   519  1763 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:19:27.960  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:19:27.960   519  1763 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:19:27.966  7334  7334 D AndroidRuntime: Shutting down VM
+12-27 00:19:27.974  1715  2256 I A       : NGA disabled due to not being eligible.
+12-27 00:19:27.983   519   519 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:19:27.984  1592  1986 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:19:27.989   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:19:28.071  1086  1929 D EGL_emulation: app_time_stats: avg=1018.78ms min=1018.78ms max=1018.78ms count=1
+12-27 00:19:28.115   519   540 W Looper  : Slow dispatch took 128ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@5ae190 m=0
+12-27 00:19:28.731   519  6651 D EGL_emulation: app_time_stats: avg=71.50ms min=15.81ms max=195.87ms count=14
+12-27 00:19:29.048   519   542 I OverlayDisplayAdapter: Dismissing all overlay display devices.
+12-27 00:19:29.048   519   542 W OverlayDisplayAdapter: Malformed overlay display devices setting: none
+12-27 00:19:29.074   519   540 W View    : TextureView not displayed because it is too large to fit into a software layer (or drawing cache), needs 8294400 bytes, only 4523904 available
+12-27 00:19:29.079   519   540 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a5922b7
+12-27 00:19:29.080   519   540 D CoreBackPreview: Window{ca623db u0 Overlay #1: 1920x1080, 240 dpi}: Setting back callback null
+12-27 00:19:29.081   519   540 W InputManager-JNI: Input channel object 'ca623db Overlay #1: 1920x1080, 240 dpi (client)' was disposed without first being removed with the input manager!
+12-27 00:19:29.089   519   542 I DisplayDeviceRepository: Display device removed: DisplayDeviceInfo{"Overlay #1": uniqueId="overlay:1", 1920 x 1080, modeId 3, renderFrameRate 60.000004, defaultModeId 3, supportedModes [{id=3, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 240, 240.0 x 240.0 dpi, appVsyncOff 0, presDeadline 33333332, touch VIRTUAL, rotation 0, type OVERLAY, deviceProductInfo null, state ON, committedState UNKNOWN, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRESENTATION, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 00:19:29.091  1086  1929 D EGL_emulation: app_time_stats: avg=1005.80ms min=1005.80ms max=1005.80ms count=1
+12-27 00:19:29.097   519   542 I LogicalDisplayMapper: Removing display: 3
+12-27 00:19:29.101   519   542 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-27 00:19:29.111   838   869 V WindowManagerShell: Display removed: 3
+12-27 00:19:29.125   519  2628 E BufferQueueProducer: [SurfaceTexture-0-519-0](id:20700000002,api:1,p:400,c:519) queueBuffer: BufferQueue has been abandoned
+12-27 00:19:29.125   400   400 E Surface : queueBuffer: error queuing buffer, -19
+12-27 00:19:29.125   400   400 E CompositionEngine: Error when queueing buffer for display [Overlay #1]: -19
+12-27 00:19:29.127   519   623 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.127   519   623 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:29.128   519  1728 E BufferQueueProducer: [SurfaceTexture-0-519-0](id:20700000002,api:1,p:400,c:519) cancelBuffer: BufferQueue has been abandoned
+12-27 00:19:29.135   519  2416 I InputManager: Not applying additional properties for display 3 because the pointer is currently targeting display 0.
+12-27 00:19:31.026  1086  1929 D EGL_emulation: app_time_stats: avg=967.49ms min=917.98ms max=1017.01ms count=2
+12-27 00:19:32.830   519   549 D ActivityManager: sync unfroze 5096 com.google.android.googlequicksearchbox for 3
+12-27 00:19:32.835   519  2628 D OomAdjuster: Not killing cached processes
+12-27 00:19:33.026  1086  1929 D EGL_emulation: app_time_stats: avg=999.70ms min=985.25ms max=1014.15ms count=2
+12-27 00:19:33.138  7362  7362 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-27 00:19:33.138  7362  7362 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 00:19:33.395     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-27 00:19:33.207   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 00:19:33.208  7362  7363 I Gralloc4: mapper 4.x is not supported
+12-27 00:19:33.507   519   542 I OverlayDisplayAdapter: Showing overlay display device #1: name=Overlay #1, modes=[{width=1280, height=960, densityDpi=240}], flags={secure=false, ownContentOnly=false, shouldShowSystemDecorations=false}
+12-27 00:19:33.520   519   540 D CoreBackPreview: Window{ebe7d16 u0 Overlay #1: 1280x960, 240 dpi}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@1129533, mPriority=0, mIsAnimationCallback=false}
+12-27 00:19:33.528   519   542 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"Overlay #1": uniqueId="overlay:1", 1280 x 960, modeId 4, renderFrameRate 60.000004, defaultModeId 4, supportedModes [{id=4, width=1280, height=960, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 240, 240.0 x 240.0 dpi, appVsyncOff 0, presDeadline 33333332, touch VIRTUAL, rotation 0, type OVERLAY, deviceProductInfo null, state ON, committedState UNKNOWN, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRESENTATION, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=155091305 displayWidth=1280 displayHeight=960 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 00:19:33.530   519   542 I LogicalDisplayMapper: Applying layout: [{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}], Previous layout: [{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}]
+12-27 00:19:33.530   519   542 I LogicalDisplayMapper: Setting new display group 0 for display 4, from previous group: null
+12-27 00:19:33.531   519   542 I LogicalDisplayMapper: Adding new display: 4: DisplayInfo{"Overlay #1", displayId 4, displayGroupId 0, FLAG_PRESENTATION, FLAG_TRUSTED, real 1280 x 960, largest app 1280 x 960, smallest app 1280 x 960, appVsyncOff 0, presDeadline 33333332, mode 460.000004, defaultMode 4, modes [{id=4, width=1280, height=960, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type OVERLAY, uniqueId "overlay:1", app 1280 x 960, density 240 (240.0 x 240.0) dpi, layerStack 4, colorMode 0, supportedColorModes [0], deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+12-27 00:19:33.532   519   542 W BrightnessThrottler: DeviceConfig ThermalBrightnessThrottlingData is null
+12-27 00:19:33.532   519   542 W DisplayPowerController2[4]: Screen brightness nits configuration is unavailable; falling back
+12-27 00:19:33.533   519   543 I DisplayDevice: [4] Layerstack set to 4 for overlay:1
+12-27 00:19:33.534   519   542 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-27 00:19:33.536   519   542 I InputManager-JNI: Viewport [1] to add: overlay:1, isActive: true
+12-27 00:19:33.537   519   566 V DisplayPowerController2[4]: Brightness [0.0] reason changing to: 'manual', previous reason: '0'.
+12-27 00:19:33.537   519   566 I DisplayPowerController2[4]: BrightnessEvent: disp=4, physDisp=overlay:1, brt=0.0, initBrt=NaN, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=-1, thrmMax=1.0, powerFactor=1.0, wasShortTermModelActive=false, flags=, reason=manual, autoBrightness=false, strategy=InvalidBrightnessStrategy
+12-27 00:19:33.538   519   623 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-27 00:19:33.538   519   623 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.538   519   623 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.538   519   623 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.539   519   623 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.539   519   623 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.539   519   623 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.539   519   623 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.539   519   623 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.539   519   623 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.539   519   623 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:19:33.562   519   540 I WindowManager: Override config changes=20005df8 {0.0 ?mcc0mnc ?localeList ?layoutDir sw640dp w853dp h640dp 240dpi lrg land ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 960) mAppBounds=Rect(0, 0 - 1280, 960) mMaxBounds=Rect(0, 0 - 1280, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment} for displayId=4
+12-27 00:19:33.564   519   540 V WindowManager: Content Recording: Successfully created a ContentRecordingSession for displayId=4 to mirror content from displayId=0
+12-27 00:19:33.565   519   540 V WindowManager: Content Recording: Display 4 has no content and is on, so start recording for state 2
+12-27 00:19:33.567   838   869 W DisplayController: Skipping Display Configuration change on non-added display.
+12-27 00:19:33.569   519   540 V WindowManager: Content Recording: Display 4 was already recording, so apply transformations if necessary
+12-27 00:19:33.569   519   540 V WindowManager: Content Recording: Going ahead with updating recording for display 4 to new bounds Rect(0, 0 - 1848, 1386) and/or orientation -1.
+12-27 00:19:33.575   519   542 D DisplayManagerService: Ignore redundant display event 4/2 to 10157/1793
+12-27 00:19:33.576   519   542 D DisplayManagerService: Ignore redundant display event 4/2 to 10098/3125
+12-27 00:19:33.577   519   542 D DisplayManagerService: Ignore redundant display event 4/2 to 10192/7071
+12-27 00:19:33.578   838   869 V WindowManagerShell: Display added: 4
+12-27 00:19:33.579   519   540 V WindowManager: Content Recording: Display 4 state is now (2), so update recording?
+12-27 00:19:33.579   519   540 V WindowManager: Content Recording: Display 4 state is now (2), so update recording?
+12-27 00:19:34.026  1086  1929 D EGL_emulation: app_time_stats: avg=1000.27ms min=1000.27ms max=1000.27ms count=1
+12-27 00:19:34.646   519  6651 D EGL_emulation: app_time_stats: avg=57.95ms min=11.00ms max=93.16ms count=19
+12-27 00:19:35.646   519  6651 D EGL_emulation: app_time_stats: avg=52.56ms min=11.65ms max=101.97ms count=19
+12-27 00:19:36.014  1086  1929 D EGL_emulation: app_time_stats: avg=993.24ms min=985.91ms max=1000.57ms count=2
+12-27 00:19:36.199   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-27 00:19:36.681   519  6651 D EGL_emulation: app_time_stats: avg=54.43ms min=13.70ms max=105.50ms count=19
+12-27 00:19:37.709   519  6651 D EGL_emulation: app_time_stats: avg=54.03ms min=43.04ms max=85.93ms count=19
+12-27 00:19:38.010  1086  1929 D EGL_emulation: app_time_stats: avg=997.82ms min=997.28ms max=998.37ms count=2
+12-27 00:19:38.786   519  6651 D EGL_emulation: app_time_stats: avg=53.78ms min=15.35ms max=90.62ms count=20
+12-27 00:19:38.974     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-27 00:19:39.051  1086  1929 D EGL_emulation: app_time_stats: avg=1039.70ms min=1039.70ms max=1039.70ms count=1
+12-27 00:19:39.831   519  6651 D EGL_emulation: app_time_stats: avg=52.25ms min=7.49ms max=104.57ms count=20
+12-27 00:19:40.513   519   519 I ResourceTimer: GetResourceValue count=10898 pvalues=1000,9000,12000,34000
+12-27 00:19:40.514   519   519 I ResourceTimer: RetrieveAttributes count=14727 pvalues=1000,2000,4000,16000
+12-27 00:19:40.861   519  6651 D EGL_emulation: app_time_stats: avg=51.43ms min=4.76ms max=94.41ms count=20
+12-27 00:19:41.000  1715  2349 I BistoDBWrapper: Close DB
+12-27 00:19:41.058  1086  1929 D EGL_emulation: app_time_stats: avg=1003.39ms min=975.99ms max=1030.79ms count=2
+12-27 00:19:41.699  7375  7375 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-27 00:19:41.701  7375  7375 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 00:19:41.784   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 00:19:41.785  7375  7376 I Gralloc4: mapper 4.x is not supported
+12-27 00:19:41.971     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-27 00:19:41.925   519  6651 D EGL_emulation: app_time_stats: avg=62.55ms min=13.37ms max=188.25ms count=17

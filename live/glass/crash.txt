@@ -1,0 +1,41 @@
+--------- beginning of crash
+12-27 00:18:04.492  6781  7033 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 7033 (NativeEmulation), pid 6781 (wesome.frosty3d)
+12-27 00:18:06.022  7054  7054 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-27 00:18:06.023  7054  7054 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-27 00:18:06.023  7054  7054 F DEBUG   : Revision: '0'
+12-27 00:18:06.024  7054  7054 F DEBUG   : ABI: 'x86_64'
+12-27 00:18:06.024  7054  7054 F DEBUG   : Timestamp: 2026-12-27 00:18:04.676856189+0000
+12-27 00:18:06.024  7054  7054 F DEBUG   : Process uptime: 23s
+12-27 00:18:06.025  7054  7054 F DEBUG   : Cmdline: io.github.jvisawesome.frosty3d
+12-27 00:18:06.025  7054  7054 F DEBUG   : pid: 6781, tid: 7033, name: NativeEmulation  >>> io.github.jvisawesome.frosty3d <<<
+12-27 00:18:06.026  7054  7054 F DEBUG   : uid: 10192
+12-27 00:18:06.026  7054  7054 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+12-27 00:18:06.026  7054  7054 F DEBUG   : Cause: null pointer dereference
+12-27 00:18:06.026  7054  7054 F DEBUG   :     rax 996c459846f92dc6  rbx 00007a5fe9400b98  rcx 0000000000000001  rdx 0000000000000002
+12-27 00:18:06.026  7054  7054 F DEBUG   :     r8  5f1e000000030003  r9  0000000000000001  r10 0000000000000000  r11 0000000000000246
+12-27 00:18:06.026  7054  7054 F DEBUG   :     r12 00007a618c4ad990  r13 00007a618c4ad994  r14 00007a5fe9400618  r15 00007a618c4ad880
+12-27 00:18:06.026  7054  7054 F DEBUG   :     rdi 0000000000000003  rsi 0000000000000000
+12-27 00:18:06.026  7054  7054 F DEBUG   :     rbp 00007a618c4ad998  rsp 00007a5fded0ef38  rip 0000000000000000
+12-27 00:18:06.026  7054  7054 F DEBUG   : 21 total frames
+12-27 00:18:06.027  7054  7054 F DEBUG   : backtrace:
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #01 pc 0000000002746124  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (OpenGL::BlitHelper::BlitHelper(OpenGL::Driver const&)+612) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #02 pc 00000000000230df  [anon:scudo:primary]
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #03 pc 0000000002740880  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (OpenGL::TextureRuntime::TextureRuntime(OpenGL::Driver const&, VideoCore::RendererBase&)+32) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #04 pc 00000000000230df  [anon:scudo:primary]
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #05 pc 0000000002738cbc  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (OpenGL::RasterizerOpenGL::RasterizerOpenGL(Memory::MemorySystem&, Pica::PicaCore&, VideoCore::CustomTexManager&, VideoCore::RendererBase&, OpenGL::Driver&)+652) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #06 pc 00000000000bd52f  [anon:.bss]
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #07 pc 0000000002734324  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (OpenGL::RendererOpenGL::RendererOpenGL(Core::System&, Pica::PicaCore&, Frontend::EmuWindow&, Frontend::EmuWindow*)+308) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #08 pc 0000000000022fff  [anon:scudo:primary]
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #09 pc 00000000027340c7  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (VideoCore::CreateRenderer(Frontend::EmuWindow&, Frontend::EmuWindow*, Pica::PicaCore&, Core::System&)+247) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.027  7054  7054 F DEBUG   :       #10 pc 0000000000000a7f  [anon:scudo:secondary]
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #11 pc 00000000026df712  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (VideoCore::GPU::GPU(Core::System&, Frontend::EmuWindow&, Frontend::EmuWindow*)+338) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #12 pc 000000000000406f  [anon:scudo:primary]
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #13 pc 00000000021ae56a  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (Core::System::Init(Frontend::EmuWindow&, Frontend::EmuWindow*, Kernel::MemoryMode, unsigned int)+4298) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #14 pc 0000000001000000  <unknown>
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #15 pc 00000000021b2a1b  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (Core::System::Load(Frontend::EmuWindow&, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, Frontend::EmuWindow*)+1147) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #16 pc 000000000000000f  [anon:bionic_alloc_lob]
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #17 pc 0000000002134895  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/lib/x86_64/libcitra-android.so (Java_org_citra_citra_1emu_NativeLibrary_run__Ljava_lang_String_2+3733) (BuildId: 80eb54872624fc5320931293ebd41da91dcc6c04)
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #18 pc 000000000010289f  [anon:stack_and_tls:7033]
+12-27 00:18:06.030  7054  7054 F DEBUG   :       #19 pc 0000000000391a4b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-27 00:18:06.031  7054  7054 F DEBUG   :       #20 pc 00000000003485af  /data/app/~~fxzy_WGJguPwXD0H_wBSLw==/io.github.jvisawesome.frosty3d-nCyWjVfsd4Tet2FrBbl4Sg==/base.apk (offset 0x1000)
