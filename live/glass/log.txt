@@ -1,231 +1,173 @@
- 00:34:50.463  6636  6656 I CitraNative: [  17.614483] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
-12-27 00:34:50.465  6636  6656 I CitraNative: [  17.616098] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
-12-27 00:34:50.466  6636  6656 E CitraNative: [  17.616673] Service.CFG <Error> core/hle/service/cfg/cfg.cpp:SaveMacAddress:1162: Cannot open mac address file for write
-12-27 00:34:50.514  6636  6656 I CitraNative: [  17.664733] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [EmulationFragment] Starting application !/storage/emulated/0/Games/Super Mario 3D Land.3dsx
-12-27 00:34:50.616  6636  6656 I CitraNative: [  17.767499] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_surfaceChanged:565: Surface changed
-12-27 00:34:50.621  6636  6656 I CitraNative: [  17.771989] Frontend <Info> main/jni/native.cpp:RunCitra:305: Azahar starting...
-12-27 00:34:50.940  6636  6656 W CitraNative: [  18.090593] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
-12-27 00:34:50.940  6636  6656 I CitraNative: [  18.091087] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
-12-27 00:34:50.958  6636  6656 I CitraNative: [  18.097064] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
-12-27 00:34:50.958  6636  6656 I CitraNative: [  18.109233] Config <Info> common/settings.cpp:LogSettings:88: Azahar Configuration:
-12-27 00:34:50.958  6636  6656 I CitraNative: [  18.109244] Config <Info> common/settings.cpp:operator():85: Core_UseCpuJit: true
-12-27 00:34:50.958  6636  6656 I CitraNative: [  18.109245] Config <Info> common/settings.cpp:operator():85: Core_UseFastInterp: true
-12-27 00:34:50.958  6636  6656 I CitraNative: [  18.109247] Config <Info> common/settings.cpp:operator():85: Core_CPUClockPercentage: 100
-12-27 00:34:50.958  6636  6656 I CitraNative: [  18.109249] Config <Info> common/settings.cpp:operator():85: Controller_UseArticController: false
-12-27 00:34:50.958  6636  6656 I CitraNative: [  18.109250] Config <Info> common/settings.cpp:operator():85: Renderer_UseGLES: false
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109251] Config <Info> common/settings.cpp:operator():85: Renderer_GraphicsAPI: Software
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109252] Config <Info> common/settings.cpp:operator():85: Renderer_AsyncShaders: false
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109253] Config <Info> common/settings.cpp:operator():85: Renderer_AsyncPresentation: true
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109254] Config <Info> common/settings.cpp:operator():85: Renderer_SpirvShaderGen: true
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109255] Config <Info> common/settings.cpp:operator():85: Renderer_DisableSpirvOptimizer: true
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109257] Config <Info> common/settings.cpp:operator():85: Renderer_Debug: false
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109257] Config <Info> common/settings.cpp:operator():85: Renderer_PicaDebugging: false
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109259] Config <Info> common/settings.cpp:operator():85: Renderer_UseHwShader: true
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109260] Config <Info> common/settings.cpp:operator():85: Renderer_ShadersAccurateMul: false
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109260] Config <Info> common/settings.cpp:operator():85: Renderer_UseShaderJit: true
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109261] Config <Info> common/settings.cpp:operator():85: Renderer_UseResolutionFactor: 1
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109263] Config <Info> common/settings.cpp:operator():85: Renderer_SampleCount: 0
-12-27 00:34:50.959  6636  6656 I CitraNative: [  18.109264] Config <Info> common/settings.cpp:operator():85: Renderer_UseIntegerScaling: false
-12-27 00:34:50.962  6636  6656 I CitraNative: [  18.113047] Config <Info> common/settings.cpp:operator():85: Renderer_FrameLimit: 100
-12-27 00:34:50.962  6636  6656 I CitraNative: [  18.113059] Config <Info> common/settings.cpp:operator():85: Renderer_VSyncNew: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113615] Config <Info> common/settings.cpp:operator():85: Renderer_SkipDuplicateFrames: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113619] Config <Info> common/settings.cpp:operator():85: Renderer_UseLimitFramesAheadOfGPU: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113620] Config <Info> common/settings.cpp:operator():85: Renderer_PostProcessingShader: None (builtin)
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113621] Config <Info> common/settings.cpp:operator():85: Renderer_FilterMode: true
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113623] Config <Info> common/settings.cpp:operator():85: Renderer_TextureFilter: None
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113625] Config <Info> common/settings.cpp:operator():85: Renderer_TextureSampling: GameControlled
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113627] Config <Info> common/settings.cpp:operator():85: Renderer_DelayGameRenderThreadUs: 0
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113628] Config <Info> common/settings.cpp:operator():85: Renderer_Simulate3DSGPUTimings: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113630] Config <Info> common/settings.cpp:operator():85: Renderer_DisableRightEyeRender: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113632] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Render3d: 2
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113633] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Factor3d: 0
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113634] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Swap_Eyes: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113636] Config <Info> common/settings.cpp:operator():85: Stereoscopy_Render_3d_to_which_display: 0
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113637] Config <Info> common/settings.cpp:operator():85: Stereoscopy_MonoRenderOption: 0
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113639] Config <Info> common/settings.cpp:operator():85: Layout_LayoutOption: 2
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113639] Config <Info> common/settings.cpp:operator():85: Layout_PortraitLayoutOption: 0
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113641] Config <Info> common/settings.cpp:operator():85: Layout_SecondaryDisplayLayout: 4
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113642] Config <Info> common/settings.cpp:operator():85: Layout_SwapScreen: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113643] Config <Info> common/settings.cpp:operator():85: Layout_UprightScreen: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113645] Config <Info> common/settings.cpp:operator():85: Layout_ScreenGap: 0
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113647] Config <Info> common/settings.cpp:operator():85: Layout_LargeScreenProportion: 2.25
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113648] Config <Info> common/settings.cpp:operator():85: Layout_SmallScreenPosition: 0
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113649] Config <Info> common/settings.cpp:operator():85: Utility_DumpTextures: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113649] Config <Info> common/settings.cpp:operator():85: Utility_CustomTextures: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113651] Config <Info> common/settings.cpp:operator():85: Utility_PreloadTextures: false
-12-27 00:34:50.963  6636  6656 I CitraNative: [  18.113652] Config <Info> common/settings.cpp:operator():85: Utility_AsyncCustomLoading: true
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113654] Config <Info> common/settings.cpp:operator():85: Utility_UseDiskShaderCache: true
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113655] Config <Info> common/settings.cpp:operator():85: Audio_Emulation: HLE
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113715] Config <Info> common/settings.cpp:operator():85: Audio_OutputType: 0
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113716] Config <Info> common/settings.cpp:operator():85: Audio_OutputDevice: Auto
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113716] Config <Info> common/settings.cpp:operator():85: Audio_InputType: 0
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113717] Config <Info> common/settings.cpp:operator():85: Audio_InputDevice: Auto
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113718] Config <Info> common/settings.cpp:operator():85: Audio_EnableDspLleJit: true
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113718] Config <Info> common/settings.cpp:operator():85: Audio_EnableAudioStretching: false
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113719] Config <Info> common/settings.cpp:operator():85: Audio_EnableRealtime: false
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113720] Config <Info> common/settings.cpp:operator():85: Camera_OuterRightName: ndk
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113720] Config <Info> common/settings.cpp:operator():85: Camera_OuterRightConfig: _back
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113721] Config <Info> common/settings.cpp:operator():85: Camera_OuterRightFlip: 0
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113722] Config <Info> common/settings.cpp:operator():85: Camera_InnerName: ndk
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113722] Config <Info> common/settings.cpp:operator():85: Camera_InnerConfig: _front
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113723] Config <Info> common/settings.cpp:operator():85: Camera_InnerFlip: 0
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113723] Config <Info> common/settings.cpp:operator():85: Camera_OuterLeftName: ndk
-12-27 00:34:50.964  6636  6656 I CitraNative: [  18.113723] Config <Info> common/settings.cpp:operator():85: Camera_OuterLeftConfig: _back
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113724] Config <Info> common/settings.cpp:operator():85: Camera_OuterLeftFlip: 0
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113725] Config <Info> common/settings.cpp:operator():85: DataStorage_UseVirtualSd: true
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113725] Config <Info> common/settings.cpp:operator():85: DataStorage_UseCustomStorage: false
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113726] Config <Info> common/settings.cpp:operator():85: System_IsNew3ds: true
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113726] Config <Info> common/settings.cpp:operator():85: System_LLEApplets: false
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113727] Config <Info> common/settings.cpp:operator():85: System_RegionValue: -1
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113727] Config <Info> common/settings.cpp:operator():85: System_PluginLoader: false
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113728] Config <Info> common/settings.cpp:operator():85: System_PluginLoaderAllowed: true
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113729] Config <Info> common/settings.cpp:operator():85: System_ApplyRegionFreePatch: true
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113729] Config <Info> common/settings.cpp:operator():85: Debugging_DelayStartForLLEModules: true
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113730] Config <Info> common/settings.cpp:operator():85: Debugging_DeterministicAsyncOperations: false
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113730] Config <Info> common/settings.cpp:operator():85: Debugging_UseGdbstub: false
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113731] Config <Info> common/settings.cpp:operator():85: Debugging_GdbstubPort: 24689
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113731] Config <Info> common/settings.cpp:operator():85: Debugging_InstantDebugLog: false
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113732] Config <Info> common/settings.cpp:operator():85: Debugging_ToggleUniqueDataConsoleType: false
-12-27 00:34:50.965  6636  6656 I CitraNative: [  18.113732] Config <Info> common/settings.cpp:operator():85: Debugging_EnableExceptionHandler: false
-12-27 00:34:50.965  6636  6656 F CitraNative: [  18.113837] Frontend <Critical> main/jni/native.cpp:RunCitra:390: Unknown or unsupported graphics API 0, falling back to available default
-12-27 00:34:51.400  6636  6656 I CitraNative: [  18.551246] Audio.Sink <Info> audio_core/cubeb_sink.cpp:StateCallback:156: Cubeb Audio Stream Started
-12-27 00:34:52.407  6636  6656 I CitraNative: [  19.557640] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
-12-27 00:34:52.502  6636  6656 E CitraNative: [  19.653499] Service.FS <Error> core/file_sys/savedata_archive.cpp:OpenFile:76: Non-existing file /nand/data/00000000000000000000000000000000/sysdata/00010035/00000000/news.db can't be open without mode create.
-12-27 00:34:52.740  6636  6656 E CitraNative: [  19.891004] Service.HTTP <Error> core/hle/service/http/http_c.cpp:DecryptClCertA:2312: ClCertA file missing, using default
-12-27 00:34:52.766  6636  6656 F CitraNative: [  19.915700] Render <Critical> video_core/video_core.cpp:CreateRenderer:51: Unknown or unsupported graphics API 0, falling back to available default
-12-27 00:34:52.794  6636  6656 I CitraNative: [  19.945262] Render.OpenGL <Info> video_core/renderer_opengl/gl_driver.cpp:ReportDriverInfo:133: GL_VERSION: OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
-12-27 00:34:52.795  6636  6656 I CitraNative: [  19.945901] Render.OpenGL <Info> video_core/renderer_opengl/gl_driver.cpp:ReportDriverInfo:134: GL_VENDOR: Google (Google Inc.)
-12-27 00:34:52.795  6636  6656 I CitraNative: [  19.946078] Render.OpenGL <Info> video_core/renderer_opengl/gl_driver.cpp:ReportDriverInfo:135: GL_RENDERER: Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-27 00:34:52.821  6636  6656 E CitraNative: [  19.971981] Render.OpenGL <Error> video_core/renderer_opengl/gl_shader_util.cpp:LoadShader:76: Error compiling vertex shader BICUBIC_FRAG_vert:
-12-27 00:34:52.821  6636  6656 E CitraNative: ERROR: 0:1: '320' : version number not supported
-12-27 00:34:52.821  6636  6656 E CitraNative: ERROR: 0:15: 'out' : storage qualifier supported in GLSL ES 3.00 only  
-12-27 00:34:52.821  6636  6656 E CitraNative: ERROR: 0:16: 'gl_' : reserved built-in name 
-12-27 00:34:52.821  6636  6656 E CitraNative: ERROR: 0:15: 'out' : interface blocks supported in GLSL ES 3.00 only  
-12-27 00:34:52.821  6636  6656 E CitraNative: ERROR: 0:15: 'gl_' : reserved built-in name 
-12-27 00:34:52.821  6636  6656 E CitraNative: ERROR: 0:15: 'out' : invalid qualifier: interface blocks must be uniform
-12-27 00:34:52.821  6636  6656 E CitraNative: ERROR: 0:19: 'layout' : syntax error 
-12-27 00:34:52.822  6636  6656 E CitraNative: [  19.973256] Render.OpenGL <Error> video_core/renderer_opengl/gl_shader_util.cpp:LoadShader:77: Shader source code:
-12-27 00:34:52.822  6636  6656 E CitraNative: #version 320 es
-12-27 00:34:52.822  6636  6656 E CitraNative: 
-12-27 00:34:52.822  6636  6656 E CitraNative: #if defined(GL_ANDROID_extension_pack_es31a)
-12-27 00:34:52.822  6636  6656 E CitraNative: #extension GL_ANDROID_extension_pack_es31a : enable
-12-27 00:34:52.822  6636  6656 E CitraNative: #endif // defined(GL_ANDROID_extension_pack_es31a)
-12-27 00:34:52.822  6636  6656 E CitraNative: 
-12-27 00:34:52.822  6636  6656 E CitraNative: #if defined(GL_EXT_clip_cull_distance)
-12-27 00:34:52.822  6636  6656 E CitraNative: #extension GL_EXT_clip_cull_distance : enable
-12-27 00:34:52.822  6636  6656 E CitraNative: #endif // defined(GL_EXT_clip_cull_distance)
-12-27 00:34:52.822  6636  6656 E CitraNative: // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
-12-27 00:34:52.822  6636  6656 E CitraNative: // SPDX-License-Identifier: GPL-2.0-or-later
-12-27 00:34:52.822  6636  6656 E CitraNative: 
-12-27 00:34:52.822  6636  6656 E CitraNative: //? #version 450
-12-27 00:34:52.822  6636  6656 E CitraNative: 
-12-27 00:34:52.822  6636  6656 E CitraNative: out gl_PerVertex {
-12-27 00:34:52.822  6636  6656 E CitraNative:     vec4 gl_Position;
-12-27 00:34:52.822  6636  6656 E CitraNative: };
-12-27 00:34:52.822  6636  6656 E CitraNative: 
-12-27 00:34:52.822  6636  6656 E CitraNative: layout(location = 0) out vec2 texcoord;
-12-27 00:34:52.822  6636  6656 E CitraNative: 
-12-27 00:34:52.822  6636  6656 E CitraNative: #ifdef VULKAN
-12-27 00:34:52.822  6636  6656 E CitraNative: #define gl_VertexID gl_VertexIndex
-12-27 00:34:52.822  6636  6656 E CitraNative: #define BEGIN_PUSH_CONSTANTS layout(push_constant) uniform PushConstants {
-12-27 00:34:52.822  6636  6656 E CitraNative: #define END_PUSH_CONSTANTS };
-12-27 00:34:52.822  6636  6656 E CitraNative: #define UNIFORM(n)
-12-27 00:34:52.822  6636  6656 E CitraNative: #else // if OpenGL
-12-27 00:34:52.822  6636  6656 E CitraNative: #define BEGIN_PUSH_CONSTANTS
-12-27 00:34:52.822  6636  6656 E CitraNative: #define END_PUSH_CONSTANTS
-12-27 00:34:52.822  6636  6656 E CitraNative: #define UNIFORM(n) layout (location = n) uniform
-12-27 00:34:52.822  6636  6656 E CitraNative: #endif
-12-27 00:34:52.822  6636  6656 E CitraNative: 
-12-27 00:34:52.822  6636  6656 E CitraNative: BEGIN_PUSH_CONSTANTS
-12-27 00:34:52.822  6636  6656 E CitraNative: UNIFORM(0) vec2 tex_scale;
-12-27 00:34:52.822  6636  6656 E CitraNative: UNIFORM(1) vec2 tex_offset;
-12-27 00:34:52.822  6636  6656 E CitraNative: END_PUSH_CONSTA
-12-27 00:34:52.826  6636  6656 E CitraNative: [  19.976728] Render.OpenGL <Error> video_core/renderer_opengl/gl_shader_util.cpp:LoadShader:76: Error compiling fragment shader BICUBIC_FRAG_frag:
-12-27 00:34:52.826  6636  6656 E CitraNative: ERROR: 0:1: '320' : version number not supported
-12-27 00:34:52.826  6636  6656 E CitraNative: ERROR: 0:17: 'layout' : syntax error 
-12-27 00:34:52.826  6636  6656 E CitraNative: [  19.977360] Render.OpenGL <Error> video_core/renderer_opengl/gl_shader_util.cpp:LoadShader:77: Shader source code:
-12-27 00:34:52.826  6636  6656 E CitraNative: #version 320 es
-12-27 00:34:52.826  6636  6656 E CitraNative: 
-12-27 00:34:52.826  6636  6656 E CitraNative: #if defined(GL_ANDROID_extension_pack_es31a)
-12-27 00:34:52.826  6636  6656 E CitraNative: #extension GL_ANDROID_extension_pack_es31a : enable
-12-27 00:34:52.826  6636  6656 E CitraNative: #endif // defined(GL_ANDROID_extension_pack_es31a)
-12-27 00:34:52.826  6636  6656 E CitraNative: 
-12-27 00:34:52.826  6636  6656 E CitraNative: #if defined(GL_EXT_clip_cull_distance)
-12-27 00:34:52.826  6636  6656 E CitraNative: #extension GL_EXT_clip_cull_distance : enable
-12-27 00:34:52.826  6636  6656 E CitraNative: #endif // defined(GL_EXT_clip_cull_distance)
-12-27 00:34:52.826  6636  6656 E CitraNative: // Copyright 2023 Citra Emulator Project
-12-27 00:34:52.826  6636  6656 E CitraNative: // Licensed under GPLv2 or any later version
-12-27 00:34:52.826  6636  6656 E CitraNative: // Refer to the misc/licenses/gplv2.txt file included.
-12-27 00:34:52.826  6636  6656 E CitraNative: 
-12-27 00:34:52.826  6636  6656 E CitraNative: //? #version 330
-12-27 00:34:52.826  6636  6656 E CitraNative: precision mediump float;
-12-27 00:34:52.826  6636  6656 E CitraNative: 
-12-27 00:34:52.826  6636  6656 E CitraNative: layout(location = 0) in vec2 tex_coord;
-12-27 00:34:52.826  6636  6656 E CitraNative: layout(location = 0) out vec4 frag_color;
-12-27 00:34:52.826  6636  6656 E CitraNative: 
-12-27 00:34:52.826  6636  6656 E CitraNative: layout(binding = 0) uniform sampler2D input_texture;
-12-27 00:34:52.826  6636  6656 E CitraNative: 
-12-27 00:34:52.826  6636  6656 E CitraNative: // from http://www.java-gaming.org/index.php?topic=35123.0
-12-27 00:34:52.826  6636  6656 E CitraNative: vec4 cubic(float v) {
-12-27 00:34:52.826  6636  6656 E CitraNative:     vec4 n = vec4(1.0, 2.0, 3.0, 4.0) - v;
-12-27 00:34:52.826  6636  6656 E CitraNative:     vec4 s = n * n * n;
-12-27 00:34:52.826  6636  6656 E CitraNative:     float x = s.x;
-12-27 00:34:52.826  6636  6656 E CitraNative:     float y = s.y - 4.0 * s.x;
-12-27 00:34:52.826  6636  6656 E CitraNative:     float z = s.z - 4.0 * s.y + 6.0 * s.x;
-12-27 00:34:52.826  6636  6656 E CitraNative:     float w = 6.0 - x - y - z;
-12-27 00:34:52.826  6636  6656 E CitraNative:     return vec4(
-12-27 00:34:52.857  6636  6656 E CitraNative: [  20.007919] Render.OpenGL <Error> video_core/renderer_opengl/gl_shader_util.cpp:LoadProgram:122: Error linking shader BICUBIC_FRAG: No log produced.
-12-27 00:34:54.792  6840  6840 F DEBUG   : Abort message: '[  18.113837] Frontend <Critical> main/jni/native.cpp:RunCitra:390: Unknown or unsupported graphics API 0, falling back to available default'
-12-27 00:34:55.046  6853  6853 D [Azahar Frontend]: [DirectoryInitialization] User Dir: content://com.android.externalstorage.documents/tree/primary%3AFrosty
-12-27 00:34:55.131  6853  6874 I CitraNative: [   0.000085] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_createLogFile:1106: Logging backend initialised
-12-27 00:34:55.131  6853  6874 I CitraNative: [   0.000124] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logUserDirectory:1113: User directory path: content://com.android.externalstorage.documents/tree/primary%3AFrosty
-12-27 00:34:55.138  6853  6874 I CitraNative: [   0.003387] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
-12-27 00:34:55.144  6853  6874 I CitraNative: [   0.012462] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1351: Azahar Version: f84f542 | shelf-preview-f84f542
-12-27 00:34:55.144  6853  6874 I CitraNative: [   0.012527] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1352: Host CPU: Android virtual processor
-12-27 00:34:55.144  6853  6874 I CitraNative: [   0.012536] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1354: Host OS: Android API level 34
-12-27 00:34:55.144  6853  6874 I CitraNative: [   0.012564] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Manufacturer - Google
-12-27 00:34:55.144  6853  6874 I CitraNative: [   0.012569] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Model - sdk_gphone64_x86_64
-12-27 00:34:55.144  6853  6874 I CitraNative: [   0.012577] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Manufacturer - AOSP
-12-27 00:34:55.144  6853  6874 I CitraNative: [   0.012585] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Model - ranchu
-12-27 00:34:55.145  6853  6874 I CitraNative: [   0.013933] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Total System Memory - 4.0 GB
-12-27 00:34:55.153  6853  6875 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
-12-27 00:34:55.154  6853  6875 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
-12-27 00:34:55.183  6853  6874 I CitraNative: [   0.050713] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: OpenGL ES Renderer - Android Emulator OpenGL ES Translator (Google SwiftShader)
-12-27 00:34:55.478  6853  6874 I CitraNative: [   0.346721] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
-12-27 00:34:55.479  6853  6874 I CitraNative: [   0.347820] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
-12-27 00:34:55.480  6853  6874 I CitraNative: [   0.348525] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
-12-27 00:34:55.480  6853  6874 I CitraNative: [   0.349076] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
-12-27 00:34:55.481  6853  6874 I CitraNative: [   0.349859] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
-12-27 00:34:55.482  6853  6874 I CitraNative: [   0.350407] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
-12-27 00:34:55.482  6853  6874 I CitraNative: [   0.351053] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
-12-27 00:34:55.483  6853  6874 I CitraNative: [   0.351548] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
-12-27 00:35:49.060  7004  7004 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:35:49.093  7004  7004 I AndroidRuntime: Using default boot image
-12-27 00:35:49.093  7004  7004 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:35:49.227  7004  7004 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:35:49.303  7004  7004 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:35:50.384  7004  7004 D AndroidRuntime: Shutting down VM
-12-27 00:35:52.404  7025  7025 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:35:52.409  7025  7025 I AndroidRuntime: Using default boot image
-12-27 00:35:52.409  7025  7025 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:35:52.472  7025  7025 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:35:52.530  7025  7025 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:35:53.562  7025  7025 D AndroidRuntime: Shutting down VM
-12-27 00:35:55.531  7053  7053 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:35:55.535  7053  7053 I AndroidRuntime: Using default boot image
-12-27 00:35:55.535  7053  7053 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:35:55.631  7053  7053 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:35:55.675  7053  7053 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:35:56.761  7053  7053 D AndroidRuntime: Shutting down VM
-12-27 00:35:58.695  7071  7071 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:35:58.698  7071  7071 I AndroidRuntime: Using default boot image
-12-27 00:35:58.698  7071  7071 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:35:58.759  7071  7071 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:35:58.801  7071  7071 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:35:59.828  7071  7071 D AndroidRuntime: Shutting down VM
-12-27 00:36:01.835  7090  7090 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:36:01.839  7090  7090 I AndroidRuntime: Using default boot image
-12-27 00:36:01.839  7090  7090 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:36:01.943  7090  7090 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:36:01.993  7090  7090 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:36:03.049  7090  7090 D AndroidRuntime: Shutting down VM
+ uid 2000 <<<<<<
+12-27 00:50:24.752  6403  6403 I AndroidRuntime: Using default boot image
+12-27 00:50:24.752  6403  6403 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:50:24.792  6403  6403 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:50:24.813  6403  6403 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:50:25.675  4002  6063 I CitraNative: [  40.903454] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-27 00:50:25.675  4002  6063 I CitraNative: [  40.904144] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: nothing better
+12-27 00:50:25.832  6403  6403 D AndroidRuntime: Shutting down VM
+12-27 00:50:26.676  4002  6063 I CitraNative: [  41.905035] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-27 00:50:26.692  4002  6063 I CitraNative: [  41.920771] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/d5e94cb3-e350-45fc-948d-86d98d8cf972.png -> 200
+12-27 00:50:26.742  4002  6063 I CitraNative: [  41.970825] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: CARD from https://images.launchbox-app.com/d5e94cb3-e350-45fc-948d-86d98d8cf972.png
+12-27 00:50:27.711  6426  6426 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:50:27.714  6426  6426 I AndroidRuntime: Using default boot image
+12-27 00:50:27.714  6426  6426 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:50:27.743  4002  6063 I CitraNative: [  42.971723] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-27 00:50:27.750  6426  6426 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:50:27.770  6426  6426 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:50:27.775  4002  6063 I CitraNative: [  43.004370] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/fb848191-d133-4aa9-af5e-e3d36045b4a5.jpg -> 200
+12-27 00:50:28.018  4002  6063 I CitraNative: [  43.246493] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: BOX from https://images.launchbox-app.com/fb848191-d133-4aa9-af5e-e3d36045b4a5.jpg
+12-27 00:50:28.799  6426  6426 D AndroidRuntime: Shutting down VM
+12-27 00:50:29.021  4002  6063 I CitraNative: [  44.249966] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-27 00:50:29.053  4002  6063 I CitraNative: [  44.282133] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/r2_5c57db46-db3d-4c26-9847-6aabc6ce7319.png -> 200
+12-27 00:50:29.152  4002  6063 I CitraNative: [  44.381063] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: CARD from https://images.launchbox-app.com/r2_5c57db46-db3d-4c26-9847-6aabc6ce7319.png
+12-27 00:50:29.691  6513  6513 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:50:29.695  6513  6513 I AndroidRuntime: Using default boot image
+12-27 00:50:29.695  6513  6513 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:50:29.733  6513  6513 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:50:29.754  6513  6513 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:50:30.153  4002  6063 I CitraNative: [  45.382019] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-27 00:50:30.180  4002  6063 I CitraNative: [  45.409228] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] https://images.launchbox-app.com/r2_a4341870-adec-40a9-9c2e-a8af72a5e4a7.png -> 200
+12-27 00:50:30.475  4002  6063 I CitraNative: [  45.703480] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: CARD from https://images.launchbox-app.com/r2_a4341870-adec-40a9-9c2e-a8af72a5e4a7.png
+12-27 00:50:30.775  6513  6513 D AndroidRuntime: Shutting down VM
+12-27 00:50:34.265  6553  6553 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:50:34.267  6553  6553 I AndroidRuntime: Using default boot image
+12-27 00:50:34.267  6553  6553 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:50:34.309  6553  6553 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:50:34.332  6553  6553 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:50:35.353  6553  6553 D AndroidRuntime: Shutting down VM
+12-27 00:50:36.234  4002  6063 I CitraNative: [  51.463227] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [GamepadHelper] Migrating old shared preference input settings to config.ini. This is a one-time action.
+12-27 00:50:43.533  6612  6612 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:50:43.538  6612  6612 I AndroidRuntime: Using default boot image
+12-27 00:50:43.538  6612  6612 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:50:43.615  6612  6612 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:50:43.698  6612  6612 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:50:44.787  6612  6612 D AndroidRuntime: Shutting down VM
+12-27 00:50:46.174  6648  6648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:50:46.177  6648  6648 I AndroidRuntime: Using default boot image
+12-27 00:50:46.177  6648  6648 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:50:46.217  6648  6648 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:50:46.252  6648  6648 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-27 00:50:46.338  6648  6648 I AndroidRuntime: VM exiting with result code 0.
+12-27 00:50:46.420  6664  6664 D [Azahar Frontend]: [DirectoryInitialization] User Dir: content://com.android.externalstorage.documents/tree/primary%3AFrosty
+12-27 00:50:46.469  6664  6684 I CitraNative: [   0.000044] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_createLogFile:1106: Logging backend initialised
+12-27 00:50:46.469  6664  6684 I CitraNative: [   0.000067] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logUserDirectory:1113: User directory path: content://com.android.externalstorage.documents/tree/primary%3AFrosty
+12-27 00:50:46.472  6664  6684 I CitraNative: [   0.003098] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
+12-27 00:50:46.477  6664  6684 I CitraNative: [   0.008454] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1351: Azahar Version: 08a18b3 | shelf-preview-08a18b3
+12-27 00:50:46.477  6664  6684 I CitraNative: [   0.008521] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1352: Host CPU: Android virtual processor
+12-27 00:50:46.477  6664  6684 I CitraNative: [   0.008527] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1354: Host OS: Android API level 34
+12-27 00:50:46.477  6664  6684 I CitraNative: [   0.008540] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Manufacturer - Google
+12-27 00:50:46.477  6664  6684 I CitraNative: [   0.008546] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Model - sdk_gphone64_x86_64
+12-27 00:50:46.477  6664  6684 I CitraNative: [   0.008553] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Manufacturer - AOSP
+12-27 00:50:46.477  6664  6684 I CitraNative: [   0.008560] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Model - ranchu
+12-27 00:50:46.478  6664  6684 I CitraNative: [   0.009362] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Total System Memory - 4.0 GB
+12-27 00:50:46.480  6664  6685 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-27 00:50:46.482  6664  6685 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-27 00:50:46.498  6664  6684 I CitraNative: [   0.028956] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: OpenGL ES Renderer - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-27 00:50:46.523  6664  6684 E CitraNative: [   0.054463] Service.FS <Error> core/file_sys/savedata_archive.cpp:OpenFile:76: Non-existing file /nand/data/00000000000000000000000000000000/sysdata/00010017/00000000/config can't be open without mode create.
+12-27 00:50:46.524  6664  6684 E CitraNative: [   0.055290] Service.FS <Error> core/file_sys/savedata_archive.cpp:DeleteFile:117: File not found /nand/data/00000000000000000000000000000000/sysdata/00010017/00000000/config
+12-27 00:50:46.530  6664  6684 I CitraNative: [   0.061645] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
+12-27 00:50:46.531  6664  6684 E CitraNative: [   0.061906] Service.CFG <Error> core/hle/service/cfg/cfg.cpp:SaveMacAddress:1162: Cannot open mac address file for write
+12-27 00:50:46.722  6664  6684 I CitraNative: [   0.253137] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-27 00:50:46.722  6664  6684 I CitraNative: [   0.253717] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-27 00:50:46.723  6664  6684 I CitraNative: [   0.254212] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-27 00:50:46.723  6664  6684 I CitraNative: [   0.254717] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-27 00:50:46.724  6664  6684 I CitraNative: [   0.255197] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-27 00:50:46.724  6664  6684 I CitraNative: [   0.255711] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-27 00:50:46.725  6664  6684 I CitraNative: [   0.256205] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-27 00:50:46.725  6664  6684 I CitraNative: [   0.256673] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-27 00:50:55.586  6764  6764 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:50:55.589  6764  6764 I AndroidRuntime: Using default boot image
+12-27 00:50:55.589  6764  6764 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:50:55.625  6764  6764 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:50:55.644  6764  6764 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-27 00:50:55.666  6764  6764 I AndroidRuntime: VM exiting with result code 0.
+12-27 00:50:55.744  6778  6778 D [Azahar Frontend]: [DirectoryInitialization] User Dir: content://com.android.externalstorage.documents/tree/primary%3AFrosty
+12-27 00:50:55.806  6778  6797 I CitraNative: [   0.000079] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_createLogFile:1106: Logging backend initialised
+12-27 00:50:55.806  6778  6797 I CitraNative: [   0.000889] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logUserDirectory:1113: User directory path: content://com.android.externalstorage.documents/tree/primary%3AFrosty
+12-27 00:50:55.811  6778  6797 I CitraNative: [   0.006148] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
+12-27 00:50:55.818  6778  6797 I CitraNative: [   0.012774] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1351: Azahar Version: 08a18b3 | shelf-preview-08a18b3
+12-27 00:50:55.818  6778  6797 I CitraNative: [   0.012839] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1352: Host CPU: Android virtual processor
+12-27 00:50:55.818  6778  6797 I CitraNative: [   0.012846] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_logDeviceInfo:1354: Host OS: Android API level 34
+12-27 00:50:55.818  6778  6797 I CitraNative: [   0.012861] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Manufacturer - Google
+12-27 00:50:55.818  6778  6797 I CitraNative: [   0.012866] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Device Model - sdk_gphone64_x86_64
+12-27 00:50:55.818  6778  6797 I CitraNative: [   0.012873] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Manufacturer - AOSP
+12-27 00:50:55.818  6778  6797 I CitraNative: [   0.012879] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: SoC Model - ranchu
+12-27 00:50:55.819  6778  6797 I CitraNative: [   0.013551] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: Total System Memory - 4.0 GB
+12-27 00:50:55.821  6778  6798 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-27 00:50:55.822  6778  6798 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-27 00:50:55.843  6778  6797 I CitraNative: [   0.037426] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: OpenGL ES Renderer - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-27 00:50:55.861  6778  6797 I CitraNative: [   0.056164] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
+12-27 00:50:55.862  6778  6797 E CitraNative: [   0.056536] Service.CFG <Error> core/hle/service/cfg/cfg.cpp:SaveMacAddress:1162: Cannot open mac address file for write
+12-27 00:50:56.036  6778  6797 I CitraNative: [   0.230648] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Cubic Ninja: product code ''
+12-27 00:50:56.037  6778  6797 I CitraNative: [   0.231603] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Fire Emblem Fates - Birthright: product code ''
+12-27 00:50:56.038  6778  6797 I CitraNative: [   0.232683] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Garfield Kart: product code ''
+12-27 00:50:56.039  6778  6797 I CitraNative: [   0.234077] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Not A Real Game Anywhere: product code ''
+12-27 00:50:56.040  6778  6797 I CitraNative: [   0.234811] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Pokémon Omega Ruby: product code ''
+12-27 00:50:56.040  6778  6797 I CitraNative: [   0.235340] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Shin Megami Tensei IV: product code ''
+12-27 00:50:56.041  6778  6797 I CitraNative: [   0.235810] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Super Mario 3D Land: product code ''
+12-27 00:50:56.041  6778  6797 I CitraNative: [   0.236300] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [CardArt] Tomodachi Life: product code ''
+12-27 00:51:04.826  6844  6844 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:51:04.830  6844  6844 I AndroidRuntime: Using default boot image
+12-27 00:51:04.830  6844  6844 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:51:04.896  6844  6844 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:51:04.980  6844  6844 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:51:07.064  6844  6844 D AndroidRuntime: Shutting down VM
+12-27 00:51:10.421  6887  6887 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:51:10.431  6887  6887 I AndroidRuntime: Using default boot image
+12-27 00:51:10.431  6887  6887 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:51:10.518  6887  6887 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:51:10.593  6887  6887 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:51:11.786  6887  6887 D AndroidRuntime: Shutting down VM
+12-27 00:51:13.997  6778  6797 I CitraNative: [  18.191770] Config <Info> main/jni/config.cpp:LoadINI:58: Successfully loaded /config/config.ini
+12-27 00:51:13.998  6778  6797 I CitraNative: [  18.193373] Service.CFG <Info> core/hle/service/cfg/cfg.cpp:GetMacAddress:1138: Cannot open mac address file for read, generating a new one
+12-27 00:51:13.999  6778  6797 E CitraNative: [  18.193819] Service.CFG <Error> core/hle/service/cfg/cfg.cpp:SaveMacAddress:1162: Cannot open mac address file for write
+12-27 00:51:14.023  6778  6797 I CitraNative: [  18.218224] Frontend <Info> main/jni/native_log.cpp:Java_org_citra_citra_1emu_utils_Log_info:19: [EmulationFragment] Starting application !/storage/emulated/0/Games/Super Mario 3D Land.3dsx
+12-27 00:51:14.139  6778  6797 I CitraNative: [  18.333923] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_surfaceChanged:565: Surface changed
+12-27 00:51:14.429  6778  6797 W CitraNative: [  18.624333] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
+12-27 00:51:14.429  6778  6797 I CitraNative: [  18.624385] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
+12-27 00:51:35.594  6778  6797 I CitraNative: [  39.788999] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceDestroyed:633: Secondary Surface Destroyed
+12-27 00:51:35.613  6778  6797 W CitraNative: [  39.808047] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
+12-27 00:51:35.613  6778  6797 I CitraNative: [  39.808054] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
+12-27 00:51:44.756  6778  6797 I CitraNative: [  48.950652] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceDestroyed:633: Secondary Surface Destroyed
+12-27 00:51:45.021  6778  6797 I CitraNative: [  49.215345] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_surfaceChanged:565: Surface changed
+12-27 00:51:45.203  6778  6797 W CitraNative: [  49.397603] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
+12-27 00:51:45.206  6778  6797 I CitraNative: [  49.400671] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
+12-27 00:51:58.235  7046  7046 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:51:58.237  7046  7046 I AndroidRuntime: Using default boot image
+12-27 00:51:58.237  7046  7046 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:51:58.278  7046  7046 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:51:58.297  7046  7046 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:51:59.314  7046  7046 D AndroidRuntime: Shutting down VM
+12-27 00:52:01.217  7064  7064 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:52:01.220  7064  7064 I AndroidRuntime: Using default boot image
+12-27 00:52:01.220  7064  7064 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:52:01.255  7064  7064 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:52:01.274  7064  7064 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:52:02.295  7064  7064 D AndroidRuntime: Shutting down VM
+12-27 00:52:04.168  7082  7082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:52:04.170  7082  7082 I AndroidRuntime: Using default boot image
+12-27 00:52:04.170  7082  7082 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:52:04.206  7082  7082 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:52:04.224  7082  7082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:52:05.237  7082  7082 D AndroidRuntime: Shutting down VM
+12-27 00:52:07.114  7100  7100 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:52:07.117  7100  7100 I AndroidRuntime: Using default boot image
+12-27 00:52:07.117  7100  7100 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:52:07.153  7100  7100 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:52:07.172  7100  7100 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:52:08.195  7100  7100 D AndroidRuntime: Shutting down VM
+12-27 00:52:10.070  7119  7119 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:52:10.073  7119  7119 I AndroidRuntime: Using default boot image
+12-27 00:52:10.073  7119  7119 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:52:10.111  7119  7119 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:52:10.132  7119  7119 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:52:11.152  7119  7119 D AndroidRuntime: Shutting down VM
+12-27 00:52:11.996  6778  6797 I CitraNative: [  76.190532] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceDestroyed:633: Secondary Surface Destroyed
+12-27 00:52:12.205  6778  6797 W CitraNative: [  76.399900] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
+12-27 00:52:12.205  6778  6797 I CitraNative: [  76.399946] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
+12-27 00:52:15.022  6778  6797 E CitraNative: [  79.216520] Frontend <Error> common/play_time_manager.cpp:WritePlayTimeFile:69: Failed to open play time file: /sysdata//play_time.bin
+12-27 00:52:15.022  6778  6797 E CitraNative: [  79.216532] Frontend <Error> common/play_time_manager.cpp:Save:134: Failed to update play time database!
+12-27 00:52:16.429  6778  6797 I CitraNative: [  80.624311] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceDestroyed:633: Secondary Surface Destroyed
+12-27 00:52:16.486  6778  6797 W CitraNative: [  80.679797] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
+12-27 00:52:16.486  6778  6797 I CitraNative: [  80.679805] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed

@@ -53,4 +53,4 @@ hotkey_pause_resume =
 hotkey_q
 tap Super Mario 3D Land 122 745
 tap Play 1093 277
-NOT FOUND menu_secondary_screen_layout|.*Secondary.* | on screen: ['Sun, Dec 27', 'Home', 'Search', 'Google app', 'Voice search', 'Google Lens', 'Phone', 'Messages', 'Chrome', 'Camera', 'Gmail', 'Frosty 3D']
+NOT FOUND menu_secondary_screen_layout|.*Secondary.* | on screen: ['Viewing full screen', 'To exit, swipe down from the top.', 'Got it']

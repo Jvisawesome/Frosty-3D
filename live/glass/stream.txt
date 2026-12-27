@@ -1,423 +1,415 @@
-cy: accessibility changed to true, updating policy.
-12-27 00:35:52.536   521  2518 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:52.537  7025  7039 V UiAutomation: Init UiAutomation@325938c[id=27, displayId=0, flags=0]
-12-27 00:35:52.522  7025  7025 W main    : type=1400 audit(0.0:153): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:35:52.538  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:52.539  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:52.539  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:52.540  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:52.541  1710  2202 I A       : NGA disabled due to not being eligible.
-12-27 00:35:52.542  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:52.542  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:52.543   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:52.548   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:52.548  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:52.959   521  6501 D EGL_emulation: app_time_stats: avg=25.13ms min=4.29ms max=45.35ms count=40
-12-27 00:35:53.556  7025  7025 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@58831; boundsInParent: Rect(0, 0 - 0, 24); boundsInScreen: Rect(238, 263 - 238, 287); boundsInWindow: Rect(238, 263 - 238, 287); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-27 00:35:53.558  7025  7025 W AccessibilityNodeInfoDumper: Fetch time: 8ms
-12-27 00:35:53.560   521  2518 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:53.561  1595  1620 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:53.561   521  2518 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-27 00:35:53.562  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:53.562  7025  7025 D AndroidRuntime: Shutting down VM
-12-27 00:35:53.563  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:53.563  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:53.564  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:53.565  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:53.565  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:53.565  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:53.565  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:53.565  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:53.565  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:53.565   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-27 00:35:53.566  1710  2203 I A       : NGA disabled due to not being eligible.
-12-27 00:35:53.572   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:53.967   521  6501 D EGL_emulation: app_time_stats: avg=24.56ms min=5.89ms max=42.55ms count=41
-12-27 00:35:54.985   521  6501 D EGL_emulation: app_time_stats: avg=24.80ms min=5.30ms max=47.07ms count=41
-12-27 00:35:55.334   521   550 D ActivityManager: sync unfroze 4440 com.google.android.settings.intelligence for 10
-12-27 00:35:55.337   521   550 D ActivityManager: sync unfroze 1045 com.android.settings for 10
-12-27 00:35:55.337   521   550 D ActivityManager: sync unfroze 3536 com.android.dynsystem:dynsystem for 10
-12-27 00:35:55.338   521   550 D ActivityManager: sync unfroze 3503 com.android.dynsystem for 10
-12-27 00:35:55.531  7053  7053 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:35:55.535  7053  7053 I AndroidRuntime: Using default boot image
-12-27 00:35:55.535  7053  7053 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:35:55.537  7053  7053 I app_process: Core platform API reporting enabled, enforcing=false
-12-27 00:35:55.537  7053  7053 I app_process: Using CollectorTypeCC GC.
-12-27 00:35:55.631  7053  7053 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:35:55.642  7053  7053 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-27 00:35:55.643  7053  7053 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-27 00:35:55.655  7053  7053 W app_process: Unexpected CPU variant for x86: x86_64.
-12-27 00:35:55.655  7053  7053 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-27 00:35:55.658  7053  7053 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-27 00:35:55.659  7053  7053 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-27 00:35:55.673  7053  7053 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-27 00:35:55.673  7053  7053 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-27 00:35:55.673  7053  7053 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-27 00:35:55.675  7053  7053 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:35:55.670  7053  7053 W main    : type=1400 audit(0.0:154): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:35:55.684  7053  7053 D UiAutomationConnection: Created on user UserHandle{0}
-12-27 00:35:55.685  7053  7053 I UiAutomation: Initialized for user 0 on display 0
-12-27 00:35:55.685  7053  7053 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-27 00:35:55.686   521   915 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-27 00:35:55.686   521   915 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-27 00:35:55.670  7053  7053 W main    : type=1400 audit(0.0:155): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:35:55.670  7053  7053 W main    : type=1400 audit(0.0:156): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:35:55.713   521   915 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:55.714   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-27 00:35:55.715  7053  7067 V UiAutomation: Init UiAutomation@49ec9ab[id=28, displayId=0, flags=0]
-12-27 00:35:55.716  1595  1612 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:55.717  1595  1612 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:55.717  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:55.717  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:55.717  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:55.718  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:55.722  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:55.722   521  2025 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:55.724  1710  2202 I A       : NGA disabled due to not being eligible.
-12-27 00:35:55.724  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:55.724  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:55.724  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:55.724  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:55.724  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:55.724  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:55.724  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:55.724  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:55.725  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:55.725  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:55.725  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:55.725  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:55.725   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:55.725  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:55.726  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:55.726   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:55.727  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:55.834   521  2025 D OomAdjuster: Not killing cached processes
-12-27 00:35:55.835  1016  1301 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
-12-27 00:35:55.835  1016  1301 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
-12-27 00:35:55.972  4753  4753 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
-12-27 00:35:56.019   521  6501 D EGL_emulation: app_time_stats: avg=25.82ms min=4.39ms max=48.23ms count=40
-12-27 00:35:56.747  7053  7053 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@58840; boundsInParent: Rect(0, 0 - 0, 24); boundsInScreen: Rect(238, 263 - 238, 287); boundsInWindow: Rect(238, 263 - 238, 287); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-27 00:35:56.748  7053  7053 W AccessibilityNodeInfoDumper: Fetch time: 2ms
-12-27 00:35:56.749  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:56.749   521  2025 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:56.749   521  2025 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-27 00:35:56.751  1710  2203 I A       : NGA disabled due to not being eligible.
-12-27 00:35:56.752  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:56.752  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:56.752  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:56.752  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:56.753  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:56.753  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:56.753  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:56.753  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:56.753   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-27 00:35:56.760  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:56.760  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:56.760   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:56.761  7053  7053 D AndroidRuntime: Shutting down VM
-12-27 00:35:57.021   521  6501 D EGL_emulation: app_time_stats: avg=25.03ms min=5.03ms max=44.32ms count=40
-12-27 00:35:58.023   521  6501 D EGL_emulation: app_time_stats: avg=27.82ms min=4.85ms max=43.01ms count=36
-12-27 00:35:58.695  7071  7071 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:35:58.698  7071  7071 I AndroidRuntime: Using default boot image
-12-27 00:35:58.698  7071  7071 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:35:58.700  7071  7071 I app_process: Core platform API reporting enabled, enforcing=false
-12-27 00:35:58.700  7071  7071 I app_process: Using CollectorTypeCC GC.
-12-27 00:35:58.759  7071  7071 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:35:58.767  7071  7071 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-27 00:35:58.767  7071  7071 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-27 00:35:58.778  7071  7071 W app_process: Unexpected CPU variant for x86: x86_64.
-12-27 00:35:58.778  7071  7071 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-27 00:35:58.779  7071  7071 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-27 00:35:58.780  7071  7071 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-27 00:35:58.800  7071  7071 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-27 00:35:58.800  7071  7071 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-27 00:35:58.800  7071  7071 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-27 00:35:58.801  7071  7071 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:35:58.803  7071  7071 D UiAutomationConnection: Created on user UserHandle{0}
-12-27 00:35:58.803  7071  7071 I UiAutomation: Initialized for user 0 on display 0
-12-27 00:35:58.803  7071  7071 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-27 00:35:58.798  7071  7071 W main    : type=1400 audit(0.0:157): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:35:58.806   521  1881 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-27 00:35:58.806   521  1881 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-27 00:35:58.808   521  1881 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:58.798  7071  7071 W main    : type=1400 audit(0.0:158): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:35:58.812  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:58.813  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:58.813  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:58.816  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:58.817   521   915 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:58.817  7071  7085 V UiAutomation: Init UiAutomation@617ffca[id=29, displayId=0, flags=0]
-12-27 00:35:58.822   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:58.824  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:58.824  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:58.824  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:58.824  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:58.824  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:58.825  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:58.825   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-27 00:35:58.825  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:58.825  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:58.825  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:58.825  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:58.825  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:35:58.825   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:58.798  7071  7071 W main    : type=1400 audit(0.0:159): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:35:58.829  1710  2202 I A       : NGA disabled due to not being eligible.
-12-27 00:35:59.056   521  6501 D EGL_emulation: app_time_stats: avg=34.41ms min=30.37ms max=55.58ms count=30
-12-27 00:35:59.717   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-27 00:35:59.825  7071  7071 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@58844; boundsInParent: Rect(0, 0 - 0, 24); boundsInScreen: Rect(238, 263 - 238, 287); boundsInWindow: Rect(238, 263 - 238, 287); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-27 00:35:59.826  7071  7071 W AccessibilityNodeInfoDumper: Fetch time: 6ms
-12-27 00:35:59.827   521  2551 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:35:59.827   521  2551 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-27 00:35:59.828  7071  7071 D AndroidRuntime: Shutting down VM
-12-27 00:35:59.828  1710  2203 I A       : NGA disabled due to not being eligible.
-12-27 00:35:59.830   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-27 00:35:59.832  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:35:59.833  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:59.833  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:59.833  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:59.833  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:59.833  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:35:59.833  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:35:59.833  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:35:59.833  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:35:59.834  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:35:59.834   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:35:59.834  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:36:00.005  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:36:00.005  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:36:00.005  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:36:00.005  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:36:00.006  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:36:00.013   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:36:00.024   828   907 D EGL_emulation: app_time_stats: avg=10293.02ms min=10293.02ms max=10293.02ms count=1
-12-27 00:36:00.088   521  6501 D EGL_emulation: app_time_stats: avg=31.24ms min=6.06ms max=46.03ms count=33
-12-27 00:36:00.439     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
-12-27 00:36:01.091   521  6501 D EGL_emulation: app_time_stats: avg=24.46ms min=4.86ms max=45.95ms count=41
-12-27 00:36:01.835  7090  7090 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 00:36:01.839  7090  7090 I AndroidRuntime: Using default boot image
-12-27 00:36:01.839  7090  7090 I AndroidRuntime: Leaving lock profiling enabled
-12-27 00:36:01.841  7090  7090 I app_process: Core platform API reporting enabled, enforcing=false
-12-27 00:36:01.843  7090  7090 I app_process: Using CollectorTypeCC GC.
-12-27 00:36:01.890   521  1881 D ConnectivityService: requestNetwork for uid/pid:10128/2832 activeRequest: null callbackRequest: 142 [NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-27 00:36:01.895  2832  2832 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
-12-27 00:36:01.895  2832  3042 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
-12-27 00:36:01.895  2832  3009 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
-12-27 00:36:01.897   521   760 D ConnectivityService: NetReassign [143 : null → 101] [c 4] [a 0] [i 0]
-12-27 00:36:01.898   521   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-27 00:36:01.898   521   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-27 00:36:01.898   521   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-27 00:36:01.899   521   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-27 00:36:01.900   521  2551 D OomAdjuster: Not killing cached processes
-12-27 00:36:01.902  4753  4753 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
-12-27 00:36:01.902  4753  4753 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
-12-27 00:36:01.914  4753  4753 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-27 00:36:01.914  4753  4753 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-27 00:36:01.916  4753  4753 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-27 00:36:01.916  4753  4819 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
-12-27 00:36:01.916  4753  4819 E constellation: acwp: Stored private key deleted
-12-27 00:36:01.916  4753  4819 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
-12-27 00:36:01.916  4753  4819 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
-12-27 00:36:01.916  4753  4819 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
-12-27 00:36:01.916  4753  4819 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
-12-27 00:36:01.916  4753  4819 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
-12-27 00:36:01.916  4753  4819 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
-12-27 00:36:01.916  4753  4819 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
-12-27 00:36:01.916  4753  4819 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
-12-27 00:36:01.916  4753  4819 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
-12-27 00:36:01.916  4753  4819 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-27 00:36:01.916  4753  4819 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-27 00:36:01.916  4753  4819 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
-12-27 00:36:01.916  4753  4819 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: nkq: 5004: 
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-27 00:36:01.917  2832  3042 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
-12-27 00:36:01.921  2832  3042 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
-12-27 00:36:01.922  2832  2996 I WM-WorkerWrapper: Worker result RETRY for Work [ id=f5d6cd91-7891-4974-bc97-9d55fa4b9f74, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
-12-27 00:36:01.943  7090  7090 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-27 00:36:01.963  7090  7090 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-27 00:36:01.963  7090  7090 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
-12-27 00:36:01.966  7090  7090 W app_process: Unexpected CPU variant for x86: x86_64.
-12-27 00:36:01.966  7090  7090 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-27 00:36:01.968  7090  7090 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
-12-27 00:36:01.971  7090  7090 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
-12-27 00:36:01.991  7090  7090 W libc    : Access denied finding property "ro.product.name_for_attestation"
-12-27 00:36:01.992  7090  7090 W libc    : Access denied finding property "ro.product.brand_for_attestation"
-12-27 00:36:01.992  7090  7090 W libc    : Access denied finding property "ro.product.model_for_attestation"
-12-27 00:36:01.993  7090  7090 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 00:36:01.986  7090  7090 W main    : type=1400 audit(0.0:160): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:36:01.990  7090  7090 W main    : type=1400 audit(0.0:161): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:36:02.001  7090  7090 D UiAutomationConnection: Created on user UserHandle{0}
-12-27 00:36:02.001  7090  7090 I UiAutomation: Initialized for user 0 on display 0
-12-27 00:36:02.001  7090  7090 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
-12-27 00:36:02.002   521  1586 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-27 00:36:02.002   521  1586 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-27 00:36:01.990  7090  7090 W main    : type=1400 audit(0.0:162): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
-12-27 00:36:02.006   521  1586 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:36:02.007  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:36:02.008  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:36:02.008  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:36:02.008  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:36:02.010   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
-12-27 00:36:02.011  7090  7105 V UiAutomation: Init UiAutomation@89fce70[id=30, displayId=0, flags=0]
-12-27 00:36:02.011   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:36:02.012   521  2025 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:36:02.013  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:36:02.013  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:36:02.013  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:36:02.013  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:36:02.015  1710  2202 I A       : NGA disabled due to not being eligible.
-12-27 00:36:02.015  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:36:02.015  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:36:02.015  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:36:02.015  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:36:02.015  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:36:02.016  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:36:02.016   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:36:02.017  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:36:02.129   521  6501 D EGL_emulation: app_time_stats: avg=24.70ms min=4.92ms max=45.74ms count=42
-12-27 00:36:03.041  7090  7090 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@58852; boundsInParent: Rect(0, 0 - 0, 24); boundsInScreen: Rect(238, 263 - 238, 287); boundsInWindow: Rect(238, 263 - 238, 287); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
-12-27 00:36:03.043  7090  7090 W AccessibilityNodeInfoDumper: Fetch time: 7ms
-12-27 00:36:03.045  1595  1622 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
-12-27 00:36:03.045  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:36:03.046  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:36:03.046  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:36:03.046  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:36:03.047  1595  1984 I AiAiEcho: Predicting[0]: 
-12-27 00:36:03.047  1595  1984 I AiAiEcho: EchoTargets: 
-12-27 00:36:03.047  1595  1984 I AiAiEcho: Filtered by AiAi flag check: 
-12-27 00:36:03.047  1595  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-27 00:36:03.047  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-27 00:36:03.048   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-27 00:36:03.048   521   914 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
-12-27 00:36:03.048   521   914 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-27 00:36:03.049  7090  7090 D AndroidRuntime: Shutting down VM
-12-27 00:36:03.050   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
-12-27 00:36:03.051  1595  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-27 00:36:03.055  1710  2203 I A       : NGA disabled due to not being eligible.
-12-27 00:36:03.146   521  6501 D EGL_emulation: app_time_stats: avg=24.71ms min=4.65ms max=45.94ms count=41
-12-27 00:36:03.982   521   541 I OverlayDisplayAdapter: Dismissing all overlay display devices.
-12-27 00:36:03.982   521   541 W OverlayDisplayAdapter: Malformed overlay display devices setting: none
-12-27 00:36:04.008   521   539 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@1959797
-12-27 00:36:04.008   521   539 D CoreBackPreview: Window{9cb0abb u0 Overlay #1: 1920x1080, 240 dpi}: Setting back callback null
-12-27 00:36:04.009   521   541 I DisplayDeviceRepository: Display device removed: DisplayDeviceInfo{"Overlay #1": uniqueId="overlay:1", 1920 x 1080, modeId 3, renderFrameRate 60.000004, defaultModeId 3, supportedModes [{id=3, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 240, 240.0 x 240.0 dpi, appVsyncOff 0, presDeadline 33333332, touch VIRTUAL, rotation 0, type OVERLAY, deviceProductInfo null, state ON, committedState UNKNOWN, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRESENTATION, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
-12-27 00:36:04.009   521   539 W InputManager-JNI: Input channel object '9cb0abb Overlay #1: 1920x1080, 240 dpi (client)' was disposed without first being removed with the input manager!
-12-27 00:36:04.009   521   541 I LogicalDisplayMapper: Removing display: 3
-12-27 00:36:04.010   521  1881 E BufferQueueProducer: [SurfaceTexture-0-521-0](id:20900000002,api:1,p:399,c:521) queueBuffer: BufferQueue has been abandoned
-12-27 00:36:04.011   399   399 E Surface : queueBuffer: error queuing buffer, -19
-12-27 00:36:04.011   399   399 E CompositionEngine: Error when queueing buffer for display [Overlay #1]: -19
-12-27 00:36:04.011   521   534 E BufferQueueProducer: [SurfaceTexture-0-521-0](id:20900000002,api:1,p:399,c:521) cancelBuffer: BufferQueue has been abandoned
-12-27 00:36:04.019   521   541 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
-12-27 00:36:04.023   521   620 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.023   521   620 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:04.026   828   846 V WindowManagerShell: Display removed: 3
-12-27 00:36:04.036   521  1586 I InputManager: Not applying additional properties for display 3 because the pointer is currently targeting display 0.
-12-27 00:36:05.359   521   601 W ProcessStats: Tracking association SourceState{c21e29a com.google.android.googlequicksearchbox:search/10132 BTop #11272} whose proc state 2 is better than process ProcessState{7311b com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (90 skipped)
-12-27 00:36:05.378   521   608 D ActivityManager: freezing 2214 com.android.externalstorage
-12-27 00:36:08.037  7117  7117 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-27 00:36:08.037  7117  7117 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-27 00:36:08.230     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
-12-27 00:36:08.046   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-27 00:36:08.046  7117  7118 I Gralloc4: mapper 4.x is not supported
-12-27 00:36:08.788   521  1586 D OomAdjuster: Not killing cached processes
-12-27 00:36:08.808   521   541 I OverlayDisplayAdapter: Showing overlay display device #1: name=Overlay #1, modes=[{width=1280, height=960, densityDpi=240}], flags={secure=false, ownContentOnly=false, shouldShowSystemDecorations=false}
-12-27 00:36:08.820   521   539 D CoreBackPreview: Window{452310e u0 Overlay #1: 1280x960, 240 dpi}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@6da374b, mPriority=0, mIsAnimationCallback=false}
-12-27 00:36:08.824   521   541 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"Overlay #1": uniqueId="overlay:1", 1280 x 960, modeId 4, renderFrameRate 60.000004, defaultModeId 4, supportedModes [{id=4, width=1280, height=960, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 240, 240.0 x 240.0 dpi, appVsyncOff 0, presDeadline 33333332, touch VIRTUAL, rotation 0, type OVERLAY, deviceProductInfo null, state ON, committedState UNKNOWN, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRESENTATION, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=155091305 displayWidth=1280 displayHeight=960 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
-12-27 00:36:08.824   521   541 I LogicalDisplayMapper: Applying layout: [{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}], Previous layout: [{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}]
-12-27 00:36:08.824   521   541 I LogicalDisplayMapper: Setting new display group 0 for display 4, from previous group: null
-12-27 00:36:08.825   521   541 I LogicalDisplayMapper: Adding new display: 4: DisplayInfo{"Overlay #1", displayId 4, displayGroupId 0, FLAG_PRESENTATION, FLAG_TRUSTED, real 1280 x 960, largest app 1280 x 960, smallest app 1280 x 960, appVsyncOff 0, presDeadline 33333332, mode 460.000004, defaultMode 4, modes [{id=4, width=1280, height=960, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type OVERLAY, uniqueId "overlay:1", app 1280 x 960, density 240 (240.0 x 240.0) dpi, layerStack 4, colorMode 0, supportedColorModes [0], deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
-12-27 00:36:08.825   521   541 W BrightnessThrottler: DeviceConfig ThermalBrightnessThrottlingData is null
-12-27 00:36:08.825   521   541 W DisplayPowerController2[4]: Screen brightness nits configuration is unavailable; falling back
-12-27 00:36:08.831   521   542 I DisplayDevice: [4] Layerstack set to 4 for overlay:1
-12-27 00:36:08.833   521   541 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
-12-27 00:36:08.833   521   541 I InputManager-JNI: Viewport [1] to add: overlay:1, isActive: true
-12-27 00:36:08.833   521   620 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
-12-27 00:36:08.833   521   620 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.833   521   620 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.834   521   620 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.834   521   620 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.834   521   620 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.834   521   620 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.834   521   620 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.834   521   620 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.834   521   620 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.836   521   567 V DisplayPowerController2[4]: Brightness [0.0] reason changing to: 'manual', previous reason: '0'.
-12-27 00:36:08.836   521   567 I DisplayPowerController2[4]: BrightnessEvent: disp=4, physDisp=overlay:1, brt=0.0, initBrt=NaN, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=-1, thrmMax=1.0, powerFactor=1.0, wasShortTermModelActive=false, flags=, reason=manual, autoBrightness=false, strategy=InvalidBrightnessStrategy
-12-27 00:36:08.836   521   620 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
-12-27 00:36:08.845   521   539 I WindowManager: Override config changes=20005df8 {0.0 ?mcc0mnc ?localeList ?layoutDir sw640dp w853dp h640dp 240dpi lrg land ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 960) mAppBounds=Rect(0, 0 - 1280, 960) mMaxBounds=Rect(0, 0 - 1280, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment} for displayId=4
-12-27 00:36:08.846   521   539 V WindowManager: Content Recording: Successfully created a ContentRecordingSession for displayId=4 to mirror content from displayId=0
-12-27 00:36:08.846   521   539 V WindowManager: Content Recording: Display 4 has no content and is on, so start recording for state 2
-12-27 00:36:08.847   828   846 W DisplayController: Skipping Display Configuration change on non-added display.
-12-27 00:36:08.848   521   539 V WindowManager: Content Recording: Display 4 was already recording, so apply transformations if necessary
-12-27 00:36:08.848   521   539 V WindowManager: Content Recording: Going ahead with updating recording for display 4 to new bounds Rect(0, 0 - 1848, 1386) and/or orientation -1.
-12-27 00:36:08.849   521   541 D DisplayManagerService: Ignore redundant display event 4/2 to 10157/1724
-12-27 00:36:08.849   521   541 D DisplayManagerService: Ignore redundant display event 4/2 to 10098/2926
-12-27 00:36:08.849   521   541 D DisplayManagerService: Ignore redundant display event 4/2 to 10192/6853
-12-27 00:36:08.849   828   846 V WindowManagerShell: Display added: 4
-12-27 00:36:08.850   521   539 V WindowManager: Content Recording: Display 4 state is now (2), so update recording?
-12-27 00:36:08.851   521   539 V WindowManager: Content Recording: Display 4 state is now (2), so update recording?
-12-27 00:36:09.716   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-27 00:36:09.905   521  6501 D EGL_emulation: app_time_stats: avg=33.57ms min=32.26ms max=41.89ms count=32
-12-27 00:36:10.906   521  6501 D EGL_emulation: app_time_stats: avg=33.33ms min=32.57ms max=34.08ms count=30
-12-27 00:36:11.939   521  6501 D EGL_emulation: app_time_stats: avg=33.32ms min=32.12ms max=34.80ms count=31
-12-27 00:36:12.939   521  6501 D EGL_emulation: app_time_stats: avg=33.33ms min=32.46ms max=34.56ms count=30
-12-27 00:36:13.972   521  6501 D EGL_emulation: app_time_stats: avg=33.31ms min=31.68ms max=34.59ms count=31
-12-27 00:36:15.005   521  6501 D EGL_emulation: app_time_stats: avg=33.31ms min=32.18ms max=34.67ms count=31
-12-27 00:36:15.401   521   608 D ActivityManager: freezing 4440 com.google.android.settings.intelligence
-12-27 00:36:15.402   521   608 D ActivityManager: freezing 1649 com.google.process.gservices
-12-27 00:36:15.403   521   608 D ActivityManager: freezing 1045 com.android.settings
-12-27 00:36:15.403   521   608 D ActivityManager: freezing 3536 com.android.dynsystem:dynsystem
-12-27 00:36:15.404   521   608 D ActivityManager: freezing 3503 com.android.dynsystem
-12-27 00:36:16.006   521  6501 D EGL_emulation: app_time_stats: avg=33.33ms min=30.60ms max=35.37ms count=30
-12-27 00:36:16.881  7130  7130 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-27 00:36:16.882  7130  7130 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-27 00:36:16.901   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-27 00:36:16.901  7130  7131 I Gralloc4: mapper 4.x is not supported
-12-27 00:36:17.082     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
-12-27 00:36:16.963   521  2557 D OomAdjuster: Not killing cached processes
-12-27 00:36:16.965  4753  4753 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
-12-27 00:36:17.023   521  6501 D EGL_emulation: app_time_stats: avg=33.88ms min=27.13ms max=58.38ms count=30
+dates to UISurface home with targets# 0 (types=[])
+12-27 00:52:01.292   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:01.322   521  6650 D EGL_emulation: app_time_stats: avg=982.16ms min=15.50ms max=1948.82ms count=2
+12-27 00:52:02.291  7064  7064 W AccessibilityNodeInfoDumper: Fetch time: 0ms
+12-27 00:52:02.293   521  1741 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:02.294   521  1741 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:52:02.294  1565  1628 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:02.295  7064  7064 D AndroidRuntime: Shutting down VM
+12-27 00:52:02.297  1617  2290 I A       : NGA disabled due to not being eligible.
+12-27 00:52:02.297   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:52:02.297  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:02.298  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:02.299  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:02.300   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:02.348   521  6650 D EGL_emulation: app_time_stats: avg=1026.07ms min=1026.07ms max=1026.07ms count=1
+12-27 00:52:04.168  7082  7082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:52:04.170  7082  7082 I AndroidRuntime: Using default boot image
+12-27 00:52:04.170  7082  7082 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:52:04.171  7082  7082 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 00:52:04.172  7082  7082 I app_process: Using CollectorTypeCC GC.
+12-27 00:52:04.206  7082  7082 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:52:04.212  7082  7082 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:52:04.212  7082  7082 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-27 00:52:04.215  7082  7082 W app_process: Unexpected CPU variant for x86: x86_64.
+12-27 00:52:04.215  7082  7082 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 00:52:04.216  7082  7082 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-27 00:52:04.216  7082  7082 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-27 00:52:04.224  7082  7082 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-27 00:52:04.224  7082  7082 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-27 00:52:04.224  7082  7082 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-27 00:52:04.224  7082  7082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:52:04.225  7082  7082 D UiAutomationConnection: Created on user UserHandle{0}
+12-27 00:52:04.225  7082  7082 I UiAutomation: Initialized for user 0 on display 0
+12-27 00:52:04.225  7082  7082 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-27 00:52:04.226   521  1740 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-27 00:52:04.226   521  1740 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-27 00:52:04.228   521  1740 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:04.223  7082  7082 W main    : type=1400 audit(0.0:150): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:04.229  1565  1628 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:04.230  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:04.230  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:04.230  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:04.230  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:04.230  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:04.230  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:04.230  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:04.230  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:04.231  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:04.231   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:04.231  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:04.231  1617  2298 I A       : NGA disabled due to not being eligible.
+12-27 00:52:04.231   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-27 00:52:04.231   521  1738 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:04.231  7082  7095 V UiAutomation: Init UiAutomation@8e12c8[id=28, displayId=0, flags=0]
+12-27 00:52:04.223  7082  7082 W main    : type=1400 audit(0.0:151): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:04.234  1565  1628 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:04.234  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:04.234  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:04.234  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:04.234  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:04.234  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:04.234  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:04.234  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:04.240  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:04.240  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:04.240   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:04.240  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:04.223  7082  7082 W main    : type=1400 audit(0.0:152): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:04.267   521  6650 D EGL_emulation: app_time_stats: avg=959.61ms min=8.94ms max=1910.28ms count=2
+12-27 00:52:05.236  7082  7082 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-27 00:52:05.237   521  1738 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:05.237   521  1738 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:52:05.237  7082  7082 D AndroidRuntime: Shutting down VM
+12-27 00:52:05.239  1565  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:05.239  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:05.240  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:05.240  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:05.240  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:05.241  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:05.241  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:05.241  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:05.241  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:05.242  1617  2290 I A       : NGA disabled due to not being eligible.
+12-27 00:52:05.242   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:52:05.243  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:05.243   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:05.243  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:05.290   521  6650 D EGL_emulation: app_time_stats: avg=511.20ms min=4.36ms max=1018.05ms count=2
+12-27 00:52:05.990   521   600 D OomAdjuster: Not killing cached processes
+12-27 00:52:06.051   521   607 D ActivityManager: freezing 4964 com.google.android.settings.intelligence
+12-27 00:52:07.114  7100  7100 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:52:07.117  7100  7100 I AndroidRuntime: Using default boot image
+12-27 00:52:07.117  7100  7100 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:52:07.118  7100  7100 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 00:52:07.118  7100  7100 I app_process: Using CollectorTypeCC GC.
+12-27 00:52:07.153  7100  7100 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:52:07.158  7100  7100 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:52:07.158  7100  7100 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-27 00:52:07.161  7100  7100 W app_process: Unexpected CPU variant for x86: x86_64.
+12-27 00:52:07.161  7100  7100 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 00:52:07.162  7100  7100 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-27 00:52:07.163  7100  7100 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-27 00:52:07.171  7100  7100 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-27 00:52:07.171  7100  7100 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-27 00:52:07.171  7100  7100 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-27 00:52:07.172  7100  7100 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:52:07.167  7100  7100 W main    : type=1400 audit(0.0:153): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:07.171  7100  7100 W main    : type=1400 audit(0.0:154): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:07.171  7100  7100 W main    : type=1400 audit(0.0:155): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:07.180  7100  7100 D UiAutomationConnection: Created on user UserHandle{0}
+12-27 00:52:07.180  7100  7100 I UiAutomation: Initialized for user 0 on display 0
+12-27 00:52:07.180  7100  7100 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-27 00:52:07.181   521   891 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-27 00:52:07.181   521   891 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-27 00:52:07.183   521   891 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:07.183  1565  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:07.183   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-27 00:52:07.184  7100  7114 V UiAutomation: Init UiAutomation@a3276a6[id=29, displayId=0, flags=0]
+12-27 00:52:07.185  1617  2298 I A       : NGA disabled due to not being eligible.
+12-27 00:52:07.185  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:07.185  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:07.185  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:07.185  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:07.186  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:07.186  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:07.186  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:07.186  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:07.186  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:07.188  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:07.189   521  1738 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:07.190   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:07.190  1565  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:07.191  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:07.191  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:07.191  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:07.191  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:07.192  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:07.192  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:07.192  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:07.192  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:07.192  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:07.193   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:07.193  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:07.221   521  6650 D EGL_emulation: app_time_stats: avg=965.62ms min=16.29ms max=1914.96ms count=2
+12-27 00:52:08.193  7100  7100 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-27 00:52:08.194   521  1738 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:08.194   521  1738 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:52:08.194  1565  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:08.194   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:52:08.195  7100  7100 D AndroidRuntime: Shutting down VM
+12-27 00:52:08.196  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:08.196  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:08.196  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:08.197  1617  2290 I A       : NGA disabled due to not being eligible.
+12-27 00:52:08.198   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:08.240   521  6650 D EGL_emulation: app_time_stats: avg=1018.28ms min=1018.28ms max=1018.28ms count=1
+12-27 00:52:08.810  2447  4020 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.811  2447  2447 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.811  2447  2447 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.812  2447  2447 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-27 00:52:08.812  2447  2447 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.813  2447  2447 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.813  2447  2447 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.813  2447  2447 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@2dac009 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.814  2447  2447 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@2dac009 added [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.815  2447  2447 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4999 [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.815  2447  2447 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4999 millis [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:08.975   521  1742 D ActivityManager: sync unfroze 1782 com.google.process.gservices for 7
+12-27 00:52:09.804   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-27 00:52:09.820   825   905 D EGL_emulation: app_time_stats: avg=9799.61ms min=9799.61ms max=9799.61ms count=1
+12-27 00:52:10.070  7119  7119 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:52:10.073  7119  7119 I AndroidRuntime: Using default boot image
+12-27 00:52:10.073  7119  7119 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:52:10.074  7119  7119 I app_process: Core platform API reporting enabled, enforcing=false
+12-27 00:52:10.075  7119  7119 I app_process: Using CollectorTypeCC GC.
+12-27 00:52:10.111  7119  7119 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:52:10.117  7119  7119 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:52:10.117  7119  7119 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-27 00:52:10.120  7119  7119 W app_process: Unexpected CPU variant for x86: x86_64.
+12-27 00:52:10.120  7119  7119 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 00:52:10.121  7119  7119 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-27 00:52:10.121  7119  7119 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-27 00:52:10.131  7119  7119 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-27 00:52:10.131  7119  7119 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-27 00:52:10.131  7119  7119 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-27 00:52:10.132  7119  7119 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:52:10.133  7119  7119 D UiAutomationConnection: Created on user UserHandle{0}
+12-27 00:52:10.133  7119  7119 I UiAutomation: Initialized for user 0 on display 0
+12-27 00:52:10.133  7119  7119 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-27 00:52:10.131  7119  7119 W main    : type=1400 audit(0.0:157): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:10.131  7119  7119 W main    : type=1400 audit(0.0:158): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:52:10.141   521   891 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-27 00:52:10.141   521   891 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-27 00:52:10.142   521   891 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:10.142   521   521 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-27 00:52:10.143  1565  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:10.144  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:10.144  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:10.145  1617  2298 I A       : NGA disabled due to not being eligible.
+12-27 00:52:10.146  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:10.146   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:10.147  7119  7133 V UiAutomation: Init UiAutomation@21a45e1[id=30, displayId=0, flags=0]
+12-27 00:52:10.147   521  1738 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:10.148  1565  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:10.148  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:10.148  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:10.148  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:10.149   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:10.176   521  6650 D EGL_emulation: app_time_stats: avg=968.13ms min=15.87ms max=1920.40ms count=2
+12-27 00:52:11.146  7119  7119 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-27 00:52:11.147  1565  2490 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-27 00:52:11.148  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:11.148  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:11.148  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:11.148  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:11.149  1565  1933 I AiAiEcho: Predicting[0]: 
+12-27 00:52:11.149  1565  1933 I AiAiEcho: EchoTargets: 
+12-27 00:52:11.149  1565  1933 I AiAiEcho: Filtered by AiAi flag check: 
+12-27 00:52:11.149  1565  1933 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-27 00:52:11.149  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-27 00:52:11.149   825   825 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-27 00:52:11.150   521  1741 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-27 00:52:11.150   521  1741 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:52:11.151  1617  2290 I A       : NGA disabled due to not being eligible.
+12-27 00:52:11.151  1565  1933 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-27 00:52:11.152  7119  7119 D AndroidRuntime: Shutting down VM
+12-27 00:52:11.154   521   521 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:52:11.192   521  6650 D EGL_emulation: app_time_stats: avg=507.50ms min=12.70ms max=1002.30ms count=2
+12-27 00:52:11.992   521   542 I OverlayDisplayAdapter: Dismissing all overlay display devices.
+12-27 00:52:11.992   521   542 W OverlayDisplayAdapter: Malformed overlay display devices setting: none
+12-27 00:52:11.993   521   540 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@eda572c
+12-27 00:52:11.993   521   540 D CoreBackPreview: Window{8078b00 u0 Overlay #1: 1920x1080, 240 dpi}: Setting back callback null
+12-27 00:52:11.994   521   542 I DisplayDeviceRepository: Display device removed: DisplayDeviceInfo{"Overlay #1": uniqueId="overlay:1", 1920 x 1080, modeId 3, renderFrameRate 60.000004, defaultModeId 3, supportedModes [{id=3, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 240, 240.0 x 240.0 dpi, appVsyncOff 0, presDeadline 33333332, touch VIRTUAL, rotation 0, type OVERLAY, deviceProductInfo null, state ON, committedState UNKNOWN, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRESENTATION, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 00:52:11.994   521   542 I LogicalDisplayMapper: Removing display: 3
+12-27 00:52:11.995  6778  6778 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ddf32c
+12-27 00:52:11.995   521   540 W InputManager-JNI: Input channel object '8078b00 Overlay #1: 1920x1080, 240 dpi (client)' was disposed without first being removed with the input manager!
+12-27 00:52:11.996  6778  6797 I CitraNative: [  76.190532] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceDestroyed:633: Secondary Surface Destroyed
+12-27 00:52:11.996   521   542 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-27 00:52:11.996   521   618 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-27 00:52:11.996   521   618 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.997   521   618 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:11.999   521   540 W InputManager-JNI: Input channel object '6f47dc1 io.github.jvisawesome.frosty3d (client)' was disposed without first being removed with the input manager!
+12-27 00:52:11.999   521   540 V WindowManager: Content Recording: Provided surface for recording on display 3 is not present, so do not update the surface
+12-27 00:52:11.999   521   540 V WindowManager: Content Recording: Unable to start recording for display 3 since the surface is not available.
+12-27 00:52:12.000   825   863 V WindowManagerShell: Display removed: 3
+12-27 00:52:12.001   521   891 W WindowManager: Failed looking up window session=Session{cf07d74 6778:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-27 00:52:12.001   521  1732 W WindowManager: Failed looking up window session=Session{cf07d74 6778:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-27 00:52:12.001   521  1732 I WindowManager: setOnBackInvokedCallback(): No window state for package:io.github.jvisawesome.frosty3d
+12-27 00:52:12.002   521  1738 I InputManager: Not applying additional properties for display 3 because the pointer is currently targeting display 0.
+12-27 00:52:12.202   521  1738 D CoreBackPreview: Window{a259b1a u0 io.github.jvisawesome.frosty3d}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d33e941, mPriority=0, mIsAnimationCallback=false}
+12-27 00:52:12.205  6778  6797 W CitraNative: [  76.399900] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
+12-27 00:52:12.205  6778  6797 I CitraNative: [  76.399946] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
+12-27 00:52:13.819  2447  4020 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@2dac009 [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:13.820  2447  2447 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-27 00:52:13.820  2447  4020 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:13.822  2447  4020 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-27 00:52:13.822  2447  4020 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-27 00:52:13.823  2447  4020 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-27 00:52:13.825  2447  7143 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-27 00:52:13.825  2447  7143 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-27 00:52:13.830  2447  7143 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-27 00:52:13.830  2447  7143 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-27 00:52:13.830  2447  4020 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:13.831  2447  4020 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:13.831  2447  4020 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:13.831  2447  4020 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-27 00:52:13.832  2447  4020 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-27 00:52:13.837  2447  7143 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-27 00:52:13.837  2447  7143 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-27 00:52:13.838  2447  4020 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:13.840  1039  1383 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-27 00:52:13.840  1039  1383 D SmsNumberUtils: destAddr is not formatted.
+12-27 00:52:13.840  1039  1383 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-27 00:52:13.843  2447  4020 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-27 00:52:14.348  2447  2447 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-27 00:52:15.022  6778  6797 E CitraNative: [  79.216520] Frontend <Error> common/play_time_manager.cpp:WritePlayTimeFile:69: Failed to open play time file: /sysdata//play_time.bin
+12-27 00:52:15.022  6778  6797 E CitraNative: [  79.216532] Frontend <Error> common/play_time_manager.cpp:Save:134: Failed to update play time database!
+12-27 00:52:15.646   825   825 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-27 00:52:16.023   521   607 D ActivityManager: freezing 1040 com.android.settings
+12-27 00:52:16.024   521   607 D ActivityManager: freezing 3525 com.android.dynsystem:dynsystem
+12-27 00:52:16.024   521   607 D ActivityManager: freezing 3470 com.android.dynsystem
+12-27 00:52:16.025   521   607 D ActivityManager: freezing 2375 com.android.localtransport
+12-27 00:52:16.025   521   607 D ActivityManager: freezing 1905 com.android.keychain
+12-27 00:52:16.041  7146  7146 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-27 00:52:16.041  7146  7146 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 00:52:16.053   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 00:52:16.053  7146  7147 I Gralloc4: mapper 4.x is not supported
+12-27 00:52:16.240     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-27 00:52:16.188   521   542 I OverlayDisplayAdapter: Showing overlay display device #1: name=Overlay #1, modes=[{width=1280, height=960, densityDpi=240}], flags={secure=false, ownContentOnly=false, shouldShowSystemDecorations=false}
+12-27 00:52:16.201   521   540 D CoreBackPreview: Window{327246c u0 Overlay #1: 1280x960, 240 dpi}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@c28a4b1, mPriority=0, mIsAnimationCallback=false}
+12-27 00:52:16.204   521   542 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"Overlay #1": uniqueId="overlay:1", 1280 x 960, modeId 4, renderFrameRate 60.000004, defaultModeId 4, supportedModes [{id=4, width=1280, height=960, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 240, 240.0 x 240.0 dpi, appVsyncOff 0, presDeadline 33333332, touch VIRTUAL, rotation 0, type OVERLAY, deviceProductInfo null, state ON, committedState UNKNOWN, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_PRESENTATION, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=155091305 displayWidth=1280 displayHeight=960 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-27 00:52:16.205   521   542 I LogicalDisplayMapper: Applying layout: [{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}], Previous layout: [{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}]
+12-27 00:52:16.206   521   542 I LogicalDisplayMapper: Setting new display group 0 for display 4, from previous group: null
+12-27 00:52:16.206   521   542 I LogicalDisplayMapper: Adding new display: 4: DisplayInfo{"Overlay #1", displayId 4, displayGroupId 0, FLAG_PRESENTATION, FLAG_TRUSTED, real 1280 x 960, largest app 1280 x 960, smallest app 1280 x 960, appVsyncOff 0, presDeadline 33333332, mode 460.000004, defaultMode 4, modes [{id=4, width=1280, height=960, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type OVERLAY, uniqueId "overlay:1", app 1280 x 960, density 240 (240.0 x 240.0) dpi, layerStack 4, colorMode 0, supportedColorModes [0], deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+12-27 00:52:16.207   521   542 W BrightnessThrottler: DeviceConfig ThermalBrightnessThrottlingData is null
+12-27 00:52:16.207   521   542 W DisplayPowerController2[4]: Screen brightness nits configuration is unavailable; falling back
+12-27 00:52:16.209   521   543 I DisplayDevice: [4] Layerstack set to 4 for overlay:1
+12-27 00:52:16.210   521   542 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-27 00:52:16.210   521   542 I InputManager-JNI: Viewport [1] to add: overlay:1, isActive: true
+12-27 00:52:16.210   521   618 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-27 00:52:16.210   521   618 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.210   521   618 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.210   521   618 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.210   521   618 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.211   521   618 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.211   521   618 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.211   521   618 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.211   521   618 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.211   521   618 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.211   521   618 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-27 00:52:16.211   521   566 V DisplayPowerController2[4]: Brightness [0.0] reason changing to: 'manual', previous reason: '0'.
+12-27 00:52:16.211   521   566 I DisplayPowerController2[4]: BrightnessEvent: disp=4, physDisp=overlay:1, brt=0.0, initBrt=NaN, rcmdBrt=NaN, preBrt=NaN, lux=0.0, preLux=0.0, hbmMax=1.0, hbmMode=off, rbcStrength=-1, thrmMax=1.0, powerFactor=1.0, wasShortTermModelActive=false, flags=, reason=manual, autoBrightness=false, strategy=InvalidBrightnessStrategy
+12-27 00:52:16.224   521   540 I WindowManager: Override config changes=20005df8 {0.0 ?mcc0mnc ?localeList ?layoutDir sw640dp w853dp h640dp 240dpi lrg land ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 960) mAppBounds=Rect(0, 0 - 1280, 960) mMaxBounds=Rect(0, 0 - 1280, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment} for displayId=4
+12-27 00:52:16.225   521   540 V WindowManager: Content Recording: Successfully created a ContentRecordingSession for displayId=4 to mirror content from displayId=0
+12-27 00:52:16.225   521   540 V WindowManager: Content Recording: Display 4 has no content and is on, so start recording for state 2
+12-27 00:52:16.226   825   863 W DisplayController: Skipping Display Configuration change on non-added display.
+12-27 00:52:16.227   521   540 V WindowManager: Content Recording: Display 4 was already recording, so apply transformations if necessary
+12-27 00:52:16.228   521   542 D DisplayManagerService: Ignore redundant display event 4/2 to 10157/1641
+12-27 00:52:16.228   521   542 D DisplayManagerService: Ignore redundant display event 4/2 to 10098/2498
+12-27 00:52:16.228   521   540 V WindowManager: Content Recording: Display 4 state is now (2), so update recording?
+12-27 00:52:16.229   521   540 V WindowManager: Content Recording: Display 4 state is now (2), so update recording?
+12-27 00:52:16.229   825   863 V WindowManagerShell: Display added: 4
+12-27 00:52:16.429  6778  6778 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4fd4106
+12-27 00:52:16.429  6778  6797 I CitraNative: [  80.624311] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceDestroyed:633: Secondary Surface Destroyed
+12-27 00:52:16.430   521  1732 D CoreBackPreview: Window{a259b1a u0 io.github.jvisawesome.frosty3d}: Setting back callback null
+12-27 00:52:16.431   521  1732 W InputManager-JNI: Input channel object 'a259b1a io.github.jvisawesome.frosty3d (client)' was disposed without first being removed with the input manager!
+12-27 00:52:16.465   521  1732 D CoreBackPreview: Window{6e1858a u0 io.github.jvisawesome.frosty3d}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6eaea71, mPriority=0, mIsAnimationCallback=false}
+12-27 00:52:16.486  6778  6797 W CitraNative: [  80.679797] Frontend <Warning> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:596: Second Window does not exist in native.cpp but surface changed. Ignoring.
+12-27 00:52:16.486  6778  6797 I CitraNative: [  80.679805] Frontend <Info> main/jni/native.cpp:Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged:603: Secondary Surface changed
+12-27 00:52:16.511   521   543 V WindowManager: Content Recording: Display 4 has content (true) so pause recording
+12-27 00:52:16.552  6778  6785 W wesome.frosty3d: Cleared Reference was only reachable from finalizer (only reported once)
+12-27 00:52:18.650   825   825 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-27 00:52:18.834   521  1732 D ConnectivityService: requestNetwork for uid/pid:10128/2447 activeRequest: null callbackRequest: 155 [NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-27 00:52:18.835   521   757 D ConnectivityService: NetReassign [156 : null → 100] [c 0] [a 1] [i 0]
+12-27 00:52:18.835   521   750 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-27 00:52:18.835   521   750 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-27 00:52:18.835   521   750 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-27 00:52:18.835   521   750 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-27 00:52:18.836  2447  2447 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-27 00:52:18.836  2447  2569 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-27 00:52:18.836  2447  2569 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-27 00:52:18.838   521   891 D OomAdjuster: Not killing cached processes
+12-27 00:52:18.841   521   891 W ProcessStats: Tracking association SourceState{a036bcf com.google.android.dialer/10128 ImpBg #12062} whose proc state 6 is better than process ProcessState{425652d com.google.android.gms/10131 pkg=com.google.android.gms} proc state 9 (24 skipped)
+12-27 00:52:18.844  5521  5521 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-27 00:52:18.844  5521  5521 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-27 00:52:18.845  5521  5521 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-27 00:52:18.846  5521  5665 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-27 00:52:18.846  5521  5665 E constellation: acwp: Stored private key deleted
+12-27 00:52:18.846  5521  5665 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-27 00:52:18.846  5521  5665 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-27 00:52:18.846  5521  5665 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-27 00:52:18.846  5521  5665 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-27 00:52:18.846  5521  5665 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-27 00:52:18.846  5521  5665 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-27 00:52:18.846  5521  5665 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-27 00:52:18.846  5521  5665 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-27 00:52:18.846  5521  5665 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-27 00:52:18.846  5521  5665 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-27 00:52:18.846  5521  5665 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-27 00:52:18.846  5521  5665 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-27 00:52:18.846  5521  5665 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-27 00:52:18.846  2447  2569 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-27 00:52:18.847  2447  2569 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-27 00:52:18.848  2447  2565 I WM-WorkerWrapper: Worker result RETRY for Work [ id=c986e467-ab5d-40c7-89c6-9b1547ec4554, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-27 00:52:19.803   825   825 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-27 00:52:20.640     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-27 00:52:24.236  7160  7160 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-27 00:52:24.236  7160  7160 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 00:52:24.245   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 00:52:24.432     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-27 00:52:24.246  7160  7161 I Gralloc4: mapper 4.x is not supported
