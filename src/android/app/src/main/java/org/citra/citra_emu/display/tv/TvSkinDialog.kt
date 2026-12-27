@@ -46,9 +46,11 @@ object TvSkinDialog {
             val style = TvSkin.style(activity)
             thumbs.forEach { it.show(TvSkin.stacked(activity), it.style == style) }
         }
-        for (pair in TvSkin.Style.entries.chunked(2)) {
+        // All in one row where there is room, so that the screens' places are in sight below
+        val columns = if (activity.resources.configuration.screenWidthDp >= 600) 4 else 2
+        for (some in TvSkin.Style.entries.chunked(columns)) {
             val row = LinearLayout(context).apply { gravity = Gravity.CENTER }
-            for (style in pair) {
+            for (style in some) {
                 val thumb = Thumb(context, style, FoldLid.lastSkinId(activity))
                 thumb.setOnClickListener {
                     TvSkin.setStyle(activity, style)
