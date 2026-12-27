@@ -14,12 +14,61 @@ tap Allow 889 505
 NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
 tap Next 1155 802
 tap Continue 1019 428
-tap Look and music 1085 77
-tap Cream 612 297
-tap Super Mario 3D Land 513 580
-tap Cartridge art 689 728
-tap Box art 611 543
-tap Super Mario 3D Land 513 580
-tap Cartridge art 689 728
-tap Automatic 354 763
-tap Not A Real Game Anywhere 709 326
+/sdcard/Frosty/config/config.ini
+[Controls]
+motion_device = 
+touch_device = 
+udp_input_address = 
+udp_input_port = 
+udp_pad_index = 
+use_artic_base_controller = 
+combo_button_buttons = 
+button_a = 
+button_b = 
+button_x = 
+button_y = 
+button_l = 
+button_r = 
+button_zl = 
+button_zr = 
+button_start = 
+button_select = 
+button_home = 
+dpad_up = 
+dpad_down = 
+dpad_left = 
+dpad_right = 
+circlepad_up = 
+circlepad_down = 
+circlepad_left = 
+circlepad_right = 
+cstick_up = 
+cstick_down = 
+cstick_left = 
+cstick_right = 
+hotkey_close = 
+hotkey_cycle_layout = 
+hotkey_enable = 
+hotkey_pause_resume = 
+hotkey_q
+tap Settings 1161 77
+tap TV skin 416 405
+tap Glass city 889 313
+NOT FOUND Side by side | on screen: ['TV skin', 'Console', 'Glass city', 'Cream', 'No skin', 'Done']
+tap Done 1118 763
+tap Super Mario 3D Land 122 745
+tap Play 1093 277
+NOT FOUND Settings | on screen: []
+NOT FOUND TV skin | on screen: []
+NOT FOUND Cream | on screen: []
+NOT FOUND Side by side | on screen: []
+NOT FOUND Done | on screen: []
+NOT FOUND Super Mario 3D Land | on screen: []
+NOT FOUND Play | on screen: []
+NOT FOUND Settings | on screen: []
+NOT FOUND TV skin | on screen: []
+NOT FOUND Cream | on screen: []
+NOT FOUND Stacked | on screen: []
+NOT FOUND Done | on screen: []
+NOT FOUND Super Mario 3D Land | on screen: []
+NOT FOUND Play | on screen: []
