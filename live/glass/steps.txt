@@ -14,10 +14,43 @@ tap Allow 889 505
 NOT FOUND OK | on screen: ['Data Folders', 'Select data folders\n(User folder is required)', 'Complete!', 'Back', 'Next']
 tap Next 1155 802
 tap Continue 1019 428
+/sdcard/Frosty/config/config.ini
+[Controls]
+motion_device = 
+touch_device = 
+udp_input_address = 
+udp_input_port = 
+udp_pad_index = 
+use_artic_base_controller = 
+combo_button_buttons = 
+button_a = 
+button_b = 
+button_x = 
+button_y = 
+button_l = 
+button_r = 
+button_zl = 
+button_zr = 
+button_start = 
+button_select = 
+button_home = 
+dpad_up = 
+dpad_down = 
+dpad_left = 
+dpad_right = 
+circlepad_up = 
+circlepad_down = 
+circlepad_left = 
+circlepad_right = 
+cstick_up = 
+cstick_down = 
+cstick_left = 
+cstick_right = 
+hotkey_close = 
+hotkey_cycle_layout = 
+hotkey_enable = 
+hotkey_pause_resume = 
+hotkey_q
 tap Super Mario 3D Land 122 745
-tap Cartridge art 689 728
-tap Box art 611 535
-tap Super Mario 3D Land 122 745
-tap Cartridge art 689 728
-tap Automatic 354 763
-tap Not A Real Game Anywhere 709 538
+tap Play 1093 277
+NOT FOUND menu_secondary_screen_layout|.*Secondary.* | on screen: []
