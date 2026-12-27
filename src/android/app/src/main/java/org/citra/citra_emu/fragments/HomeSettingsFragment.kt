@@ -34,6 +34,7 @@ import org.citra.citra_emu.databinding.DialogSoftwareKeyboardBinding
 import org.citra.citra_emu.databinding.FragmentHomeSettingsBinding
 import org.citra.citra_emu.display.shelf.ShelfOptions
 import org.citra.citra_emu.display.shelf.ShelfPrefs
+import org.citra.citra_emu.display.tv.TvSkinDialog
 import org.citra.citra_emu.features.settings.SettingKeys
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.features.settings.ui.SettingsActivity
@@ -90,6 +91,12 @@ class HomeSettingsFragment : Fragment() {
                 R.string.look_description,
                 R.drawable.ic_palette,
                 { ShelfOptions.show(requireActivity(), null) }
+            ),
+            HomeSetting(
+                R.string.tv_skin_title,
+                R.string.tv_skin_description,
+                R.drawable.ic_tv,
+                { TvSkinDialog.show(requireActivity()) {} }
             ),
             HomeSetting(
                 R.string.artic_base_connect,

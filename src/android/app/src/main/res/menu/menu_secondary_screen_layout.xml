@@ -3,6 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/menu_tv_skin"
+        android:title="@string/tv_skin_title"/>
+    <item
         android:id="@+id/menu_enable_secondary_layout"
         android:title="@string/emulation_secondary_display_enable"
         android:checkable="true"

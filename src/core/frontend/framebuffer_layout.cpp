@@ -2,7 +2,10 @@
 // Licensed under GPLv3 or any later version
 // Refer to the LICENSE.txt file included.
 
+#include <algorithm>
 #include <cmath>
+#include <mutex>
+#include <optional>
 
 #include "common/assert.h"
 #include "common/settings.h"
@@ -338,7 +341,41 @@ FramebufferLayout SeparateWindowsLayout(u32 width, u32 height, bool is_secondary
     return SingleFrameLayout(width, height, is_secondary, upright);
 }
 
+static std::mutex secondary_boxes_mutex;
+static std::optional<SecondaryScreenBoxes> secondary_boxes;
+
+void SetSecondaryScreenBoxes(std::optional<SecondaryScreenBoxes> boxes) {
+    std::scoped_lock lock{secondary_boxes_mutex};
+    secondary_boxes = boxes;
+}
+
+/// The largest area of the given shape in the middle of the box
+static Common::Rectangle<u32> FitInto(const Common::Rectangle<u32>& box, u32 ratio_w, u32 ratio_h) {
+    const u32 fit_w = std::min(box.GetWidth(), box.GetHeight() * ratio_w / ratio_h);
+    const u32 fit_h = std::min(box.GetHeight(), box.GetWidth() * ratio_h / ratio_w);
+    const u32 left = box.left + (box.GetWidth() - fit_w) / 2;
+    const u32 top = box.top + (box.GetHeight() - fit_h) / 2;
+    return {left, top, left + fit_w, top + fit_h};
+}
+
 FramebufferLayout AndroidSecondaryLayout(u32 width, u32 height) {
+    {
+        std::scoped_lock lock{secondary_boxes_mutex};
+        // The boxes belong to a window of a certain size, which may just be changing
+        if (secondary_boxes && secondary_boxes->large.right <= width &&
+            secondary_boxes->large.bottom <= height && secondary_boxes->small.right <= width &&
+            secondary_boxes->small.bottom <= height) {
+            const bool swapped = Settings::values.swap_screen.GetValue();
+            const auto& top = swapped ? secondary_boxes->small : secondary_boxes->large;
+            const auto& bottom = swapped ? secondary_boxes->large : secondary_boxes->small;
+            // A TV always stands upright, so this ignores the setting for sideways games
+            FramebufferLayout res{width, height, true, true, {}, {}, true};
+            res.top_screen = swapped ? FitInto(top, 5, 3) : top;
+            res.bottom_screen = swapped ? FitInto(bottom, 4, 3) : bottom;
+            return res;
+        }
+    }
+
     const Settings::SecondaryDisplayLayout layout =
         Settings::values.secondary_display_layout.GetValue();
     switch (layout) {

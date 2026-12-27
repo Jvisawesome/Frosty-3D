@@ -3,8 +3,10 @@
 // Refer to the LICENSE.txt file included.
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <codecvt>
+#include <optional>
 #include <thread>
 #include <dlfcn.h>
 
@@ -40,6 +42,7 @@
 #include "core/core.h"
 #include "core/frontend/applets/default_applets.h"
 #include "core/frontend/camera/factory.h"
+#include "core/frontend/framebuffer_layout.h"
 #include "core/hle/service/am/am.h"
 #include "core/hle/service/apt/applet_manager.h"
 #include "core/hle/service/apt/apt.h"
@@ -598,6 +601,22 @@ void Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceChanged(JNIEnv* env
     }
 
     LOG_INFO(Frontend, "Secondary Surface changed");
+}
+
+void Java_org_citra_citra_1emu_NativeLibrary_setSecondaryScreenBoxes(JNIEnv* env,
+                                                                     [[maybe_unused]] jobject obj,
+                                                                     jintArray boxes) {
+    if (!boxes || env->GetArrayLength(boxes) != 8) {
+        Layout::SetSecondaryScreenBoxes(std::nullopt);
+        return;
+    }
+    std::array<jint, 8> v{};
+    env->GetIntArrayRegion(boxes, 0, 8, v.data());
+    const auto rect = [&v](std::size_t i) {
+        return Common::Rectangle<u32>{static_cast<u32>(v[i]), static_cast<u32>(v[i + 1]),
+                                      static_cast<u32>(v[i + 2]), static_cast<u32>(v[i + 3])};
+    };
+    Layout::SetSecondaryScreenBoxes(Layout::SecondaryScreenBoxes{rect(0), rect(4)});
 }
 
 void Java_org_citra_citra_1emu_NativeLibrary_secondarySurfaceDestroyed(

@@ -40,6 +40,7 @@ class SkinPickerDialog(
     private val onFoldChanged: (Boolean) -> Unit,
     private val insertWanted: Boolean,
     private val onInsertChanged: (Boolean) -> Unit,
+    private val onTvSkins: () -> Unit,
     private val onPicked: (String) -> Unit
 ) : BottomSheetDialog(context) {
     private val entries = Skin.catalog(context)
@@ -109,6 +110,17 @@ class SkinPickerDialog(
                 lidWanted,
                 onLidChanged
             ),
+            rowParams()
+        )
+        content.addView(
+            row(R.string.tv_skin_title, R.string.tv_skin_description).apply {
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    dismiss()
+                    onTvSkins()
+                }
+            },
             rowParams().apply { bottomMargin = dp(14) }
         )
 
@@ -136,7 +148,16 @@ class SkinPickerDialog(
         description: Int,
         checked: Boolean,
         onChange: (Boolean) -> Unit
-    ) = LinearLayout(context).apply {
+    ) = row(title, description).apply {
+        addView(
+            MaterialSwitch(context).apply {
+                isChecked = checked
+                setOnCheckedChangeListener { _, value -> onChange(value) }
+            }
+        )
+    }
+
+    private fun row(title: Int, description: Int) = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         setPadding(dp(16), dp(10), dp(8), dp(10))
@@ -171,12 +192,6 @@ class SkinPickerDialog(
             }
         )
         addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        addView(
-            MaterialSwitch(context).apply {
-                isChecked = checked
-                setOnCheckedChangeListener { _, value -> onChange(value) }
-            }
-        )
     }
 
     private class Holder(
